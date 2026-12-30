@@ -1,0 +1,10 @@
+---
+import { Checkbox, Button } from '../../../src/index';
+---
+<form style="display:grid;gap:8px;justify-items:start">
+  <Checkbox name="news" label="Send me news" description="Once a month." checked />
+  <Checkbox name="some" label="Some of them" indeterminate />
+  <Checkbox name="off" label="Can’t be changed" disabled />
+  <Checkbox name="terms" required messages={{ valueMissing: 'You need to agree before you can go on.' }}>I agree to the <a href="#terms">terms</a></Checkbox>
+  <Button type="submit">Go on</Button>
+</form>

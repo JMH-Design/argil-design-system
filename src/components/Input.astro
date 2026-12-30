@@ -1,0 +1,14 @@
+---
+// One line to type in. On its own it needs a name for screen readers (aria-label); Field.astro gives it a label, help and
+// errors. Styles: styles/components/field.css.
+//   <Input type="search" name="q" aria-label="Search" />
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends Omit<HTMLAttributes<'input'>, 'type'> {
+  /** Picks the phone's keyboard, the browser's own check and its picker, if it has one. */
+  type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search' | 'number' | 'date' | 'time' | 'datetime-local' | 'month' | 'week';
+}
+
+const { type = 'text', class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<input type={type} class:list={['ds-input', className, classList]} {...rest} />

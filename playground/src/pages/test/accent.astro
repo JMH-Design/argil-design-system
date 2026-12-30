@@ -1,0 +1,9 @@
+---
+// A site's own accent, set once on :root, and a part of the page with another.
+import Page from '../../layouts/Page.astro';
+---
+<Page title="A site's own accent">
+  <style is:global>:root { --ds-color-accent: rgb(255 105 180); } .other { --ds-color-accent: rgb(135 206 235); }</style>
+  <div data-theme="dark"><p id="whole" style="color: var(--ds-color-link)">Pink, inside data-theme="dark".</p></div>
+  <div data-theme="dark" class="other"><p id="own" style="color: var(--ds-color-link)">Blue.</p></div>
+</Page>

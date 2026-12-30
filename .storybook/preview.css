@@ -1,0 +1,6 @@
+/* The stage each story stands on. The parts themselves come from src/. */
+.story-stage { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 784px; margin-inline: auto; padding: 32px; }
+/* A small part keeps its own width. */
+.story-stage > :is(.ds-button, .ds-icon-button, .ds-badge, .ds-avatar, .ds-step-pill, .ds-spinner, .ds-icon) { justify-self: start; }
+/* The documentation pages' previews stand on the design system's own ground. */
+.docs-story { background: var(--ds-color-background); color: var(--ds-color-text-muted); }

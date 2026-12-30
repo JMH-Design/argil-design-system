@@ -1,0 +1,35 @@
+---
+// What Checkbox and Switch share: one box to tick, its label, help and error.
+import type { HTMLAttributes } from 'astro/types';
+import FieldError from './FieldError.astro';
+import type { Messages } from '../lib/messages';
+import { splitRest } from '../lib/rest';
+import { uid } from '../lib/uid';
+
+export interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'role'> {
+  look: 'checkbox' | 'switch';
+  label?: string;
+  name?: string;
+  checked?: boolean;
+  description?: string;
+  error?: string;
+  messages?: Messages;
+  indeterminate?: boolean;
+}
+
+const { look, label, description, error, messages, indeterminate = false, id = uid(`ds-${look}`), class: className, 'class:list': classList, 'aria-describedby': describedBy, ...rest } = Astro.props;
+const { box, control } = splitRest(rest);
+const by = [describedBy, description && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+---
+<ds-field class:list={['ds-check', className, classList]} data-messages={messages && JSON.stringify(messages)} {...box}>
+  <label class="ds-check-row">
+    <input {...control} type="checkbox" class={`ds-${look}`} id={id} role={look === 'switch' ? 'switch' : undefined} aria-describedby={by} aria-invalid={error ? 'true' : undefined} data-indeterminate={indeterminate ? '' : undefined} />
+    <span class="ds-check-label"><slot>{label}</slot>{control['required'] && <span class="ds-field-required" aria-hidden="true"> *</span>}</span>
+  </label>
+  {description && <p class="ds-field-help" id={`${id}-help`}>{description}</p>}
+  <FieldError id={`${id}-error`} error={error} />
+</ds-field>
+
+<script>
+  import '../elements/field';
+</script>

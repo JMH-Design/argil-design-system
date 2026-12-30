@@ -1,0 +1,10 @@
+@layer ds.components {
+  .ds-quote { min-width: 0; margin: 0; }
+  .ds-quote blockquote { margin: 0; }
+  .ds-quote-testimonial > figcaption { margin-bottom: var(--ds-space-16); }
+  .ds-quote-rating { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space-4) var(--ds-space-12); font: var(--ds-text-meta); color: var(--ds-color-text-subtle); }
+  .ds-quote-review .ds-title { margin-top: var(--ds-space-8); font-size: var(--ds-font-size-body); }
+  .ds-quote-review blockquote { margin-top: var(--ds-space-6); }
+  .ds-quote-pull blockquote { font-size: var(--ds-font-size-h3); line-height: var(--ds-font-leading-lead); }
+  .ds-quote-pull > figcaption { margin-top: var(--ds-space-16); }
+}

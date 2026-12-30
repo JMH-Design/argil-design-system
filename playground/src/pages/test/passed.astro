@@ -1,0 +1,24 @@
+---
+// Every part, given a class, a style and an attribute of the page's own.
+import * as Parts from '../../../../src/index';
+import Page from '../../layouts/Page.astro';
+import sea from '../../assets/sea.png';
+const { Accordion, Alert, Avatar, Badge, Button, Byline, Card, Carousel, Checkbox, CodeBlock, Definition, Dialog, DropdownMenu, Fact, Facts, Field, Glass, Grid, Icon, IconButton, Input, Kbd, NavList, Popover, Progress, Quote, RadioGroup, Results, Row, Rows, Select, Separator, SkipLink, Spinner, Stack, StepPill, Steps, Switch, Table, Tabs, Tags, Textarea, Timeline, Tooltip, VisuallyHidden, ZoomImage } = Parts;
+const mine = { 'data-mine': 'yes' }, style = '--mine: 1';
+---
+<Page title="What’s passed">
+  <div id="all" data-count={Object.keys(Parts).length}>
+    <Accordion data-part="Accordion" label="A" class="mine" {style} {...mine} /><Alert data-part="Alert" title="A" class="mine" {style} {...mine} /><Avatar data-part="Avatar" initials="A" class="mine" {style} {...mine} /><Badge data-part="Badge" class="mine" {style} {...mine}>A</Badge>
+    <Button data-part="Button" class="mine" {style} {...mine}>A</Button><Byline data-part="Byline" name="A" class="mine" {style} {...mine} /><Card data-part="Card" class="mine" {style} {...mine}>A</Card><Carousel data-part="Carousel" label="A" images={[{ src: sea, alt: 'A' }]} class="mine" {style} {...mine} />
+    <Checkbox data-part="Checkbox" label="A" class="mine" {style} {...mine} /><CodeBlock data-part="CodeBlock" code="a" class="mine" {style} {...mine} /><Definition data-part="Definition" term="A" meaning="B" class="mine" {style} {...mine} /><Dialog data-part="Dialog" title="A" class="mine" {style} {...mine} />
+    <DropdownMenu data-part="DropdownMenu" label="A" items={[{ id: 'a', label: 'A' }]} class="mine" {style} {...mine} /><Facts data-part="Facts" class="mine" {style} {...mine}><Fact data-part="Fact" label="A" class="mine" {style} {...mine}>B</Fact></Facts><Field data-part="Field" label="A" name="a" class="mine" {style} {...mine} />
+    <Glass data-part="Glass" class="mine" {style} {...mine}>A</Glass><Grid data-part="Grid" class="mine" {style} {...mine}>A</Grid><Icon data-part="Icon" name="x" class="mine" {style} {...mine} /><IconButton data-part="IconButton" label="A" class="mine" {style} {...mine}><Icon name="x" /></IconButton><Input data-part="Input" aria-label="A" class="mine" {style} {...mine} />
+    <Kbd data-part="Kbd" class="mine" {style} {...mine}>A</Kbd><NavList data-part="NavList" label="A" items={[]} class="mine" {style} {...mine} /><Popover data-part="Popover" class="mine" {style} {...mine}>A</Popover><Progress data-part="Progress" label="A" class="mine" {style} {...mine} /><Quote data-part="Quote" name="A" text="B" class="mine" {style} {...mine} />
+    <RadioGroup data-part="RadioGroup" label="A" name="r" options={[{ value: 'a', label: 'A' }]} class="mine" {style} {...mine} /><Results data-part="Results" items={[]} class="mine" {style} {...mine} /><Rows data-part="Rows" class="mine" {style} {...mine}><Row data-part="Row" label="A" class="mine" {style} {...mine} /></Rows>
+    <Select data-part="Select" aria-label="A" options={['A']} class="mine" {style} {...mine} /><Separator data-part="Separator" class="mine" {style} {...mine} /><SkipLink data-part="SkipLink" class="mine" {style} {...mine} /><Spinner data-part="Spinner" class="mine" {style} {...mine} /><Stack data-part="Stack" class="mine" {style} {...mine}>A</Stack>
+    <StepPill data-part="StepPill" number={1} class="mine" {style} {...mine}>A</StepPill><Steps data-part="Steps" items={[]} class="mine" {style} {...mine} /><Switch data-part="Switch" label="A" class="mine" {style} {...mine} /><Table data-part="Table" label="A" columns={['A']} class="mine" {style} {...mine} />
+    <Tabs data-part="Tabs" label="A" items={[{ id: 'a', label: 'A' }]} class="mine" {style} {...mine}><p slot="a">A</p></Tabs><Tags data-part="Tags" items={[]} class="mine" {style} {...mine} /><Textarea data-part="Textarea" aria-label="A" class="mine" {style} {...mine} /><Timeline data-part="Timeline" items={[]} class="mine" {style} {...mine} />
+    <Tooltip data-part="Tooltip" text="A" class="mine" {style} {...mine}><button>B</button></Tooltip><VisuallyHidden data-part="VisuallyHidden" class="mine" {style} {...mine}>A</VisuallyHidden><ZoomImage data-part="ZoomImage" src={sea} alt="A" class="mine" {style} {...mine} />
+  </div>
+  <style>.mine { --reached: yes; }</style>
+</Page>

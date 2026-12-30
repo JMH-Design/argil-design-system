@@ -1,0 +1,16 @@
+/* The block stays grey, and the color is on its mark. */
+@layer ds.components {
+  .ds-alert { --role: var(--ds-color-info); --tint: var(--ds-color-info-subtle); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ds-space-12); --mark: 32px; padding: var(--ds-space-12); padding-inline-end: var(--ds-space-16); border: 1px solid var(--ds-color-border); border-radius: calc(var(--ds-radius-inner) + var(--ds-space-12)); background: var(--ds-color-surface); color: var(--ds-color-text-muted); font: var(--ds-text-control); }
+  .ds-alert-success { --role: var(--ds-color-success); --tint: var(--ds-color-success-subtle); }
+  .ds-alert-warning { --role: var(--ds-color-warning); --tint: var(--ds-color-warning-subtle); }
+  .ds-alert-danger { --role: var(--ds-color-danger); --tint: var(--ds-color-danger-subtle); }
+  .ds-alert-icon { flex: none; display: grid; place-items: center; width: var(--mark); height: var(--mark); border-radius: var(--ds-radius-inner); background: var(--tint); color: var(--role); }
+  /* Its first line is level with the mark. */
+  .ds-alert-text { flex: 1 1 12rem; min-width: 0; padding-block: calc((var(--mark) - 1lh) / 2); }
+  .ds-alert-action { align-self: center; }
+  .ds-alert-title { margin: 0; font: var(--ds-text-control-strong); letter-spacing: 0; color: var(--ds-color-text); }
+  .ds-alert-body { margin-top: var(--ds-space-4); }
+  .ds-alert-body > :where(p) { margin: 0; }
+  .ds-alert-body > :where(p + p) { margin-top: var(--ds-space-8); }
+  @media (forced-colors: active) { .ds-alert { border-color: CanvasText; } }
+}

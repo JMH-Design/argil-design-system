@@ -1,0 +1,14 @@
+---
+// A list between hairlines. Each line is a Row. One that's a link has a block under it when it's pointed at.
+//   <Rows><Row label="Product designer" note="Northwind" meta="2023–2026" /></Rows>
+// Styles: styles/components/rows.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'ul'> {
+  /** ol when their order matters. */
+  as?: 'ul' | 'ol';
+}
+
+const { as: Tag = 'ul', class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<Tag class:list={['ds-rows', className, classList]} role="list" {...rest}><slot /></Tag>

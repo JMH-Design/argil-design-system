@@ -1,0 +1,5 @@
+---
+import { Grid, Card } from '../../../src/index';
+---
+<Grid gap={40} rowGap={12} style="margin-bottom:32px"><p>Side by side, with 40 between.</p><p>One over the other, with 12.</p></Grid>
+<Grid as="ul" columns={3} min={180} gap={16}>{['One', 'Two', 'Three', 'Four'].map((t) => <Card as="li"><p>{t}</p></Card>)}</Grid>

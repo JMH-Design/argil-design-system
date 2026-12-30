@@ -1,0 +1,6 @@
+---
+import { Select } from '../../../src/index';
+---
+<Select aria-label="Country" placeholder="Choose a country" options={[{ label: 'Europe', options: ['Norway', 'Portugal'] }, { label: 'Asia', options: ['Japan', { value: 'np', label: 'Nepal', disabled: true }] }]} />
+<Select aria-label="Size" value="m" options={[{ value: 's', label: 'Small' }, { value: 'm', label: 'Medium' }]} />
+<Select aria-label="Off" disabled options={['Can’t be changed']} />

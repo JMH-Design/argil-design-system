@@ -1,0 +1,51 @@
+---
+// Dated steps down a line, oldest first. Everything shows at once. The line and its dots fill in as you scroll to them,
+// where the browser can do that without a script; elsewhere, and with reduced motion, they start filled.
+//   <Timeline items={[{ date: 'Dec 13', label: 'Found', text: '…' }, { date: 'Dec 23', label: 'Fixed', text: '…', current: true }]} />
+// For more than text, one function draws the rest of each step, and gets the step and its place:
+//   <Timeline items={versions}>{(v) => <img … />}</Timeline>
+// For parts in order with no dates, use Steps. Styles: styles/components/timeline.css.
+import type { HTMLAttributes } from 'astro/types';
+import { drawEach } from '../lib/draw';
+
+export interface Item {
+  /** The date, or the dates it ran. */
+  date: string;
+  /** What happened, in a few words. */
+  label: string;
+  /** A sentence or two. */
+  text?: string;
+  /** The one that holds today, in the accent. */
+  current?: boolean;
+  [extra: string]: unknown;
+}
+export interface Props extends HTMLAttributes<'ol'> {
+  /** The steps, oldest first. */
+  items: Item[];
+  /** Sets what the function draws beside the text where there's room, not under it. */
+  split?: boolean;
+  /** The labels' heading level. They look the same. */
+  level?: 2 | 3 | 4 | 5 | 6;
+}
+export interface Slots {
+  /** One function that draws the rest of each step. It gets the step and its place. */
+  default?: string;
+}
+
+const { items, split = false, level = 3, class: className, 'class:list': classList, ...rest } = Astro.props;
+const Label = `h${level}` as 'h3';
+const steps = await drawEach(Astro.slots, items);
+---
+<ol class:list={['ds-timeline', split && 'ds-timeline-split', className, classList]} role="list" {...rest}>
+  {steps.map((s) => (
+    <li aria-current={s.current ? 'true' : undefined}>
+      <div>
+        <p class="ds-timeline-date">{s.date}</p>
+        <Label class="ds-title">{s.label}</Label>
+        {s.text && <p class="ds-prose">{s.text}</p>}
+      </div>
+      {s.html && <div class="ds-timeline-more" set:html={s.html} />}
+      <span class="ds-timeline-fill" aria-hidden="true" />
+    </li>
+  ))}
+</ol>

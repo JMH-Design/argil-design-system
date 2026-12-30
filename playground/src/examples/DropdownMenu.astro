@@ -1,0 +1,7 @@
+---
+import { DropdownMenu } from '../../../src/index';
+---
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+  <DropdownMenu id="menu" label="Draft 2" items={[{ id: 'rename', label: 'Rename' }, { id: 'copy', label: 'Make a copy' }, { id: 'share', label: 'Share', disabled: true }, { id: 'open', label: 'Open the page', href: '#page' }, 'separator', { id: 'delete', label: 'Delete', danger: true }]} />
+  <DropdownMenu compact label="More for Draft 2" items={[{ id: 'rename', label: 'Rename' }, { id: 'copy', label: 'Make a copy' }]} />
+</div>

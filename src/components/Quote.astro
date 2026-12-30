@@ -1,0 +1,52 @@
+---
+// Someone else's words, and who said them.
+//   <Quote text="…" name="Ada Moreno" role="Content designer" photo={ada} />
+//   <Quote variant="review" rating="5 of 5" name="Sep 25 · Bren" title="Finally" text="…" />
+//   <Quote variant="pull" text="“…”" name="Ada Moreno" role="on her blog" />
+// When the words carry marks or links, put a paragraph inside in place of `text`. Styles: styles/components/quote.css.
+import type { ImageMetadata } from 'astro';
+import type { HTMLAttributes } from 'astro/types';
+import Byline from './Byline.astro';
+
+export interface Props extends Omit<HTMLAttributes<'figure'>, 'role' | 'title'> {
+  /** testimonial: who they are, then their words. review: a customer's, with a rating. pull: one line set large. */
+  variant?: 'testimonial' | 'review' | 'pull';
+  /** The words. */
+  text?: string;
+  /** Who said it. On a review, when, too. */
+  name: string;
+  /** What they do, or where they said it. */
+  role?: string;
+  /** Their photo: an imported image, or an address. */
+  photo?: ImageMetadata | string;
+  /** Shown until the photo loads, or in its place. */
+  initials?: string;
+  /** Puts the role on its own line, for a set whose roles differ in length. */
+  stacked?: boolean;
+  /** A review's stars, in words: "5 of 5". */
+  rating?: string;
+  /** A review's title. */
+  title?: string;
+  /** The title's heading level. */
+  level?: 2 | 3 | 4 | 5 | 6;
+  /** Where the words were published. It isn't shown. */
+  cite?: string;
+}
+export interface Slots {
+  /** The words in a paragraph, in place of text. */
+  default?: string;
+  /** A testimonial's link or button beside the name, such as an IconButton to their profile. */
+  action?: string;
+}
+
+const { variant = 'testimonial', text, name, role, photo, initials, stacked = false, rating, title, level = 4, cite, class: className, 'class:list': classList, ...rest } = Astro.props;
+const Title = `h${level}` as 'h4';
+const review = variant === 'review', pull = variant === 'pull';
+---
+<figure class:list={['ds-quote', `ds-quote-${variant}`, className, classList]} {...rest}>
+  {review && <figcaption class="ds-quote-rating"><span>{rating}</span><span>{name}</span></figcaption>}
+  {review && title && <Title class="ds-title">{title}</Title>}
+  {!review && !pull && <figcaption><Byline variant={stacked ? 'stacked' : 'row'} {...{ name, role, photo, initials }}>{Astro.slots.has('action') && <slot name="action" slot="action" />}</Byline></figcaption>}
+  <blockquote class="ds-prose" cite={cite}><slot><p>{text}</p></slot></blockquote>
+  {pull && <figcaption><Byline variant="line" name={name} role={role} /></figcaption>}
+</figure>

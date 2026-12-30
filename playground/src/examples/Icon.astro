@@ -1,0 +1,5 @@
+---
+import { Icon } from '../../../src/index';
+const names = ['arrow-left', 'arrow-right', 'arrow-down', 'arrow-up-right', 'chevron-left', 'chevron-right', 'chevron-down', 'chevron-up', 'check', 'minus', 'plus', 'x', 'expand', 'dots', 'info', 'success', 'warning', 'danger'] as const;
+---
+<ul role="list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:0;padding:0;list-style:none;font:var(--ds-text-control)">{names.map((n) => <li><Icon name={n} /> {n}</li>)}</ul>

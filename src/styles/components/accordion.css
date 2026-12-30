@@ -1,0 +1,20 @@
+/* A block each, a sliver apart. Open, its arrow is green. It grows open where the browser can animate to a height it
+   works out itself, and opens at once elsewhere. */
+@layer ds.components {
+  .ds-accordion { --ds-ground: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); background: var(--ds-color-surface); color: var(--ds-color-text-muted); transition: background-color var(--ds-duration-hover) var(--ds-ease-snap); }
+  .ds-accordion + .ds-accordion { margin-top: var(--ds-space-4); }
+  .ds-accordion-row { --ds-focus-offset: -3px; display: flex; align-items: center; gap: var(--ds-space-12); min-height: var(--ds-control-lg); padding: var(--ds-space-12) var(--ds-space-20); border-radius: inherit; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--ds-duration-hover) var(--ds-ease-snap); }
+  .ds-accordion-row::-webkit-details-marker { display: none; }
+  .ds-accordion-label { flex: 1; min-width: 0; margin: 0; font: var(--ds-text-control-strong); letter-spacing: 0; color: inherit; }
+  .ds-accordion-note { font: var(--ds-text-data); color: var(--ds-color-text-subtle); }
+  .ds-accordion[open] > .ds-accordion-row { color: var(--ds-color-text); }
+  @media (hover: hover) { .ds-accordion-row:hover { color: var(--ds-color-text); } .ds-accordion:not([open]):has(> .ds-accordion-row:hover) { background: var(--ds-color-raised); } }
+  .ds-accordion-row > .ds-icon { transition: rotate var(--ds-duration-move) var(--ds-ease-snap), color var(--ds-duration-hover) var(--ds-ease-snap); }
+  .ds-accordion[open] > .ds-accordion-row > .ds-icon { rotate: 180deg; color: var(--ds-color-accent); }
+  .ds-accordion-body { padding: var(--ds-space-8) var(--ds-space-20) var(--ds-space-20); }
+  @supports (interpolate-size: allow-keywords) {
+    .ds-accordion { interpolate-size: allow-keywords; }
+    .ds-accordion::details-content { height: 0; overflow: clip; transition: height var(--ds-duration-move) var(--ds-ease-out), content-visibility var(--ds-duration-move) allow-discrete; }
+    .ds-accordion[open]::details-content { height: auto; }
+  }
+}

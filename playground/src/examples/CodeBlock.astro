@@ -1,0 +1,9 @@
+---
+import { CodeBlock } from '../../../src/index';
+---
+<CodeBlock lang="ts" file="src/greet.ts" code={`// Says hello, by name.
+export const greet = (name: string, times = 1) => {
+  const words = \`Hello, \${name}\`;
+  return Array(times).fill(words).join(' and a very long line that goes on past the side of the box to show that it scrolls ');
+};`} />
+<CodeBlock lang="bash" numbers={false} label="Install" code="npm install argil-design-system" />

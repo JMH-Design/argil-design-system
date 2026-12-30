@@ -1,0 +1,62 @@
+---
+// Choose one of a few, all in view. For more than about six, use a Select.
+//   <RadioGroup label="Plan" name="plan" options={[{ value: 'free', label: 'Free' }, { value: 'team', label: 'Team', description: 'Up to 10 people' }]} value="free" />
+// Errors work as in Field. `class` and `style` go on the box around it, everything else on the group.
+// Styles: styles/components/check.css. Script: elements/field.ts.
+import type { HTMLAttributes } from 'astro/types';
+import FieldError from './FieldError.astro';
+import type { Messages } from '../lib/messages';
+import { splitRest } from '../lib/rest';
+import { uid } from '../lib/uid';
+
+export interface Option {
+  /** What the form sends. */
+  value: string;
+  label: string;
+  /** A line under its label. */
+  description?: string;
+  disabled?: boolean;
+}
+export interface Props extends Omit<HTMLAttributes<'fieldset'>, 'role'> {
+  /** What's being chosen. */
+  label: string;
+  /** What the form sends it as. */
+  name: string;
+  options: Option[];
+  /** The one that starts chosen. */
+  value?: string;
+  /** One has to be chosen. */
+  required?: boolean;
+  /** A line of help under the label. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+  /** Your own words for the browser's checks. */
+  messages?: Messages;
+  /** horizontal: side by side, wrapping, for short labels. */
+  orientation?: 'vertical' | 'horizontal';
+}
+
+const { label, name, options, value, required = false, description, error, messages, orientation = 'vertical', id = uid('ds-radio'), class: className, 'class:list': classList, 'aria-describedby': describedBy, ...rest } = Astro.props;
+const { box, control } = splitRest(rest);
+const by = [describedBy, description && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+---
+<ds-field class:list={['ds-radio-group', className, classList]} data-messages={messages && JSON.stringify(messages)} {...box}>
+  <fieldset {...control} id={id} role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={by} aria-required={required ? 'true' : undefined} aria-invalid={error ? 'true' : undefined}>
+    <legend class="ds-label" id={`${id}-label`}>{label}{required && <span class="ds-field-required" aria-hidden="true"> *</span>}</legend>
+    {description && <p class="ds-field-help" id={`${id}-help`}>{description}</p>}
+    <div class:list={['ds-radio-options', `ds-radio-options-${orientation}`]}>
+      {options.map((o, i) => (
+        <label class="ds-check-row">
+          <input type="radio" class="ds-radio" name={name} value={o.value} checked={o.value === value} required={required} disabled={o.disabled} aria-describedby={o.description && `${id}-${i}`} />
+          <span class="ds-check-label">{o.label}{o.description && <small id={`${id}-${i}`}>{o.description}</small>}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <FieldError id={`${id}-error`} error={error} />
+</ds-field>
+
+<script>
+  import '../elements/field';
+</script>

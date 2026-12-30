@@ -1,0 +1,20 @@
+/* Optional. Styles plain HTML (body, headings, paragraphs, links) as the design system does, for a site that wants the
+   whole look. Import it after styles.css. Components don't need it. */
+@layer ds.base {
+  :where(html) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: dark; }
+  :where(body) { margin: 0; background: var(--ds-color-background); color: var(--ds-color-text-muted); font: var(--ds-font-weight-regular) var(--ds-font-size-body)/var(--ds-font-leading-body) var(--ds-font-family-reading); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums; -webkit-font-smoothing: antialiased; }
+  :where(h1, h2, h3, h4) { margin: 0; color: var(--ds-color-text); font-weight: var(--ds-font-weight-title); line-height: var(--ds-font-leading-title); letter-spacing: -.015em; text-wrap: balance; }
+  :where(h1) { font-size: var(--ds-font-size-h1); }
+  :where(h2) { font-size: var(--ds-font-size-h2); }
+  :where(h3) { font-size: var(--ds-font-size-h3); }
+  :where(h4) { font-size: var(--ds-font-size-body); }
+  :where(p, figure, blockquote, dl, dd) { margin: 0; }
+  :where(p) { text-wrap: pretty; }
+  :where(b, strong) { font-weight: var(--ds-font-weight-bold); color: var(--ds-color-text); }
+  :where(img, video, svg) { display: block; max-width: 100%; height: auto; }
+  :where(code, kbd) { font: var(--ds-text-data); color: var(--ds-color-text); }
+  :where(a:not([class])) { color: var(--ds-color-link); text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; transition: text-decoration-color var(--ds-duration-hover) var(--ds-ease-snap); }
+  :where(a:not([class])):hover { text-decoration-color: currentColor; }
+  :where(:focus-visible) { outline: 2px solid var(--ds-color-focus); outline-offset: 3px; border-radius: var(--ds-radius-sm); }
+  ::selection { background: color-mix(in srgb, var(--ds-color-accent) 38%, transparent); color: var(--ds-color-text); }
+}

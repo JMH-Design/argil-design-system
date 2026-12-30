@@ -1,0 +1,39 @@
+/* Checkbox, Switch and RadioGroup. The box itself is drawn with borders, so it shows in high-contrast mode. */
+@layer ds.components {
+  .ds-check, .ds-radio-group { display: block; }
+  .ds-check-row { display: inline-flex; align-items: flex-start; gap: var(--ds-space-12); max-width: 100%; min-height: var(--ds-control-tap); padding-block: var(--ds-space-8); font: var(--ds-font-weight-regular) var(--ds-font-size-body)/var(--ds-font-leading-body) var(--ds-font-family-reading); color: var(--ds-color-text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ds-check-row:has(:disabled) { opacity: .5; cursor: not-allowed; }
+  .ds-check-label { min-width: 0; }
+  .ds-check-label small { display: block; font: var(--ds-text-control); color: var(--ds-color-text-muted); }
+
+  /* Sunk while it's off. On, it comes up, and its mark is green. */
+  .ds-checkbox, .ds-radio, .ds-switch { appearance: none; position: relative; flex: none; display: grid; place-items: center; width: 20px; height: 20px; font: inherit; margin: calc((1lh - 20px) / 2) 0 0; border: 1px solid var(--ds-color-border-control); background: var(--ds-color-sunk); color: var(--ds-color-accent); cursor: inherit; transition: background-color var(--ds-duration-hover) var(--ds-ease-snap), border-color var(--ds-duration-hover) var(--ds-ease-snap); }
+  .ds-checkbox { border-radius: 6px; }
+  .ds-radio { border-radius: var(--ds-radius-full); }
+  @media (hover: hover) { .ds-check-row:hover :is(.ds-checkbox, .ds-radio, .ds-switch):not(:disabled) { border-color: var(--ds-color-border-strong); } }
+  :is(.ds-checkbox, .ds-radio, .ds-switch):checked, .ds-checkbox:indeterminate { background: var(--ds-color-raised); }
+  .ds-checkbox[aria-invalid="true"], [aria-invalid="true"] .ds-radio { border-color: var(--ds-color-danger); }
+
+  .ds-checkbox:checked::before { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+  .ds-checkbox:indeterminate::before { content: ""; width: 10px; height: 0; margin: 0; border: solid currentColor; border-width: 2px 0 0; rotate: none; }
+  .ds-radio:checked::before { content: ""; border: 4px solid currentColor; border-radius: var(--ds-radius-full); }
+
+  /* --at is how far across the thumb is, 0 to 1. The script sets it while it's dragged. Its corners nest in the track's. */
+  .ds-switch { --travel: 18px; --at: 0; --way: 1; width: 44px; height: 26px; margin-top: calc((1lh - 26px) / 2); place-items: center start; border-radius: var(--ds-radius-inner); touch-action: pan-y; }
+  .ds-switch:checked { --at: 1; }
+  .ds-switch:dir(rtl) { --way: -1; }
+  .ds-switch::before { content: ""; margin-inline-start: 3px; border: 9px solid color-mix(in srgb, currentColor calc(var(--at) * 100%), var(--ds-color-text-subtle)); border-radius: calc(var(--ds-radius-inner) - 4px); translate: calc(var(--at) * var(--way) * var(--travel)) 0; transition: translate var(--ds-duration-move) var(--ds-ease-snap), border-color var(--ds-duration-hover) var(--ds-ease-snap); }
+  .ds-switch[data-drag]::before { transition: none; }
+
+  .ds-check > .ds-field-help, .ds-check > .ds-field-error { margin-top: 0; margin-inline-start: 32px; }
+  .ds-check:has(> .ds-check-row > .ds-switch) > :is(.ds-field-help, .ds-field-error) { margin-inline-start: 56px; }
+  .ds-radio-group fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .ds-radio-group legend { padding: 0; }
+  .ds-radio-options { display: flex; flex-direction: column; align-items: flex-start; margin-top: var(--ds-space-4); }
+  .ds-radio-options-horizontal { flex-flow: row wrap; column-gap: var(--ds-space-24); }
+
+  @media (forced-colors: active) {
+    .ds-checkbox:is(:checked, :indeterminate), .ds-switch:checked { --ds-color-text-subtle: HighlightText; border-color: Highlight; background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .ds-radio:checked, .ds-radio:checked::before { border-color: Highlight; }
+  }
+}

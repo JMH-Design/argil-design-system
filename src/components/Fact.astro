@@ -1,0 +1,13 @@
+---
+// One label and its value, inside Facts: words, a link, a list.
+//   <Facts variant="list"><Fact label="Site"><a href="…">example.com</a></Fact></Facts>
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'div'> {
+  /** What the value is. */
+  label: string;
+}
+
+const { label, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<div class:list={['ds-fact', className, classList]} {...rest}><dt class="ds-label">{label}</dt><dd><slot /></dd></div>

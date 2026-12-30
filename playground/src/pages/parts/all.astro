@@ -1,0 +1,8 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Page from '../../layouts/Page.astro';
+const all = Object.entries(import.meta.glob<{ default: AstroComponentFactory }>('../../examples/*.astro', { eager: true })).map(([p, m]) => ({ name: p.split('/').at(-1)!.replace('.astro', ''), Example: m.default }));
+---
+<Page title="Every part" router>
+  {all.map(({ name, Example }) => <section id={`part-${name}`} style="display:grid;grid-template-columns:minmax(0,1fr);gap:20px"><h2 style="font:var(--ds-text-meta);color:var(--ds-color-text-subtle)">{name}</h2><Example /></section>)}
+</Page>

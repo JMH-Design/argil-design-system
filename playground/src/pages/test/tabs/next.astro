@@ -1,0 +1,7 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { Tabs } from '../../../../../src/index';
+---
+<Page title="Tabs, after a navigation" router>
+  <Tabs id="late" label="Late" items={[{ id: 'a', label: 'One' }, { id: 'b', label: 'Two' }]}><p slot="a">First</p><p slot="b">Second</p></Tabs>
+</Page>

@@ -1,0 +1,34 @@
+---
+// One line of a list, inside Rows: a mark, a label with a note under it, and a date or count at the end. With `href` the
+// whole line opens it. For more than text in a part, use the slot of the same name.
+//   <Row href="/work/" label="Northwind" note="Product designer" meta="2026"><img slot="mark" src="…" alt="" /></Row>
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'li'> {
+  label?: string;
+  /** A line under it. */
+  note?: string;
+  /** A date or a count, at the end of the line. */
+  meta?: string;
+  /** What the line opens. */
+  href?: string;
+}
+export interface Slots {
+  /** An icon or a small picture before the label. */
+  mark?: string;
+  label?: string;
+  note?: string;
+  meta?: string;
+}
+
+const { label, note, meta, href, class: className, 'class:list': classList, ...rest } = Astro.props;
+const Label = href ? 'a' : 'span';
+---
+<li class:list={['ds-row', className, classList]} {...rest}>
+  {Astro.slots.has('mark') && <span class="ds-row-mark"><slot name="mark" /></span>}
+  <span class="ds-row-text">
+    <Label class="ds-row-label" href={href}><slot name="label">{label}</slot></Label>
+    {(note || Astro.slots.has('note')) && <span class="ds-row-note"><slot name="note">{note}</slot></span>}
+  </span>
+  {(meta || Astro.slots.has('meta')) && <span class="ds-row-meta"><slot name="meta">{meta}</slot></span>}
+</li>

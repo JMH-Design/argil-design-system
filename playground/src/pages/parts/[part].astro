@@ -1,0 +1,14 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = () => {
+  const all = import.meta.glob<{ default: AstroComponentFactory }>('../../examples/*.astro', { eager: true });
+  return Object.entries(all).flatMap(([path, { default: Example }]) => {
+    const name = path.split('/').at(-1)!.replace('.astro', '');
+    return [{ params: { part: name.toLowerCase() }, props: { name, Example } }, { params: { part: `${name.toLowerCase()}-rtl` }, props: { name, Example, dir: 'rtl' as const } }];
+  });
+};
+const { name, Example, dir } = Astro.props as { name: string; Example: AstroComponentFactory; dir?: 'rtl' };
+---
+<Page title={name} dir={dir} router><Example /></Page>

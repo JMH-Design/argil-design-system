@@ -1,0 +1,19 @@
+---
+// Things one under another, with the same space between them. It sets nothing around itself.
+//   <Stack gap={32}><Tabs … /><Accordion … /></Stack>
+// Styles: styles/components/layout.css.
+import type { HTMLAttributes } from 'astro/types';
+import { space, type Space } from '../lib/space';
+import { joinStyle } from '../lib/style';
+
+export interface Props extends HTMLAttributes<'div'> {
+  /** The space between, as a step from the scale. Left out, it's a paragraph's. */
+  gap?: Space;
+  /** Its element. A list keeps its role. */
+  as?: 'div' | 'section' | 'ul' | 'ol' | 'form';
+}
+
+const { gap, as: Tag = 'div', style, class: className, 'class:list': classList, ...rest } = Astro.props;
+const list = Tag === 'ul' || Tag === 'ol';
+---
+<Tag class:list={['ds-stack', className, classList]} style={joinStyle({ '--gap': gap === undefined ? undefined : space(gap) }, style)} role={list ? 'list' : undefined} {...rest as object}><slot /></Tag>

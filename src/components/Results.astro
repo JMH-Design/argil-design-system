@@ -1,0 +1,24 @@
+---
+// Results, set large: two to four figures in a row, each with a label over it and what it counts under it.
+//   <Results items={[{ label: 'Before', value: '62%' }, { label: 'After', value: '71%', note: 'First three months', highlight: true }]} />
+// Styles: styles/components/facts.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Item {
+  label: string;
+  /** The figure, with its unit. */
+  value: string;
+  /** What it counts, or when. */
+  note?: string;
+  /** The one that matters most, in the accent. One to a set. */
+  highlight?: boolean;
+}
+export interface Props extends HTMLAttributes<'dl'> {
+  items: Item[];
+}
+
+const { items, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<dl class:list={['ds-results', className, classList]} {...rest}>
+  {items.map((r) => <div class:list={['ds-result', r.highlight && 'ds-result-highlight']}><dt class="ds-label">{r.label}</dt><dd>{r.value}{r.note && <small>{r.note}</small>}</dd></div>)}
+</dl>

@@ -1,0 +1,13 @@
+---
+// Words for screen readers alone.
+//   <VisuallyHidden>Page 2 of 5</VisuallyHidden>
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'span'> {
+  /** Its element, such as a heading that the design doesn't show. */
+  as?: 'span' | 'p' | 'h1' | 'h2' | 'h3';
+}
+
+const { as: Tag = 'span', class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<Tag class:list={['ds-visually-hidden', className, classList]} {...rest}><slot /></Tag>

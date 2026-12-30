@@ -1,0 +1,14 @@
+---
+// A key, or keys pressed together.
+//   Press <Kbd>Esc</Kbd> to close.   <Kbd keys={['⌘', 'K']} />
+// Styles: styles/components/badge.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'kbd'> {
+  /** Keys pressed together. For one key, put it inside instead. */
+  keys?: string[];
+}
+
+const { keys, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<kbd class:list={[keys ? 'ds-keys' : 'ds-kbd', className, classList]} {...rest}>{keys ? keys.map((k) => <kbd class="ds-kbd">{k}</kbd>) : <slot />}</kbd>

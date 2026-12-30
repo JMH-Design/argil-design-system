@@ -1,0 +1,18 @@
+---
+// A numbered step as a small block, for a process shown at a glance. For steps with text beside them, use Steps.
+//   <StepPill number={1} current>Listen</StepPill>
+// Styles: styles/components/steps.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'button'> {
+  /** Its place in the order. */
+  number: number | string;
+  /** The step you're on. */
+  current?: boolean;
+  /** Makes it a button, when choosing a step does something. */
+  as?: 'span' | 'button';
+}
+
+const { number, current = false, as: Tag = 'span', type, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<Tag class:list={['ds-step-pill', className, classList]} type={Tag === 'button' ? type ?? 'button' : undefined} aria-current={current ? 'step' : undefined} {...rest}><span class="ds-step-pill-number">{number}</span><slot /></Tag>

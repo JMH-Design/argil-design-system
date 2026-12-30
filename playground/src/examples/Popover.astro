@@ -1,0 +1,8 @@
+---
+import { Popover, NavList, Button } from '../../../src/index';
+---
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+  <Popover id="rivers" button="Rivers"><NavList label="Rivers" hideLabel items={[{ href: '#nile', label: 'Nile', note: '6,650' }, { href: '#amazon', label: 'Amazon', note: '6,400' }]} /></Popover>
+  <Popover id="sheet" variant="sheet" button="All pages"><NavList label="Pages" items={[{ href: '#work', label: 'Work' }, { href: '#about', label: 'About' }]} /></Popover>
+  <Button popovertarget="own">A button of your own</Button><Popover id="own" label="About this" placement="top">A few words, above.</Popover>
+</div>

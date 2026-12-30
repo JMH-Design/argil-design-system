@@ -1,0 +1,34 @@
+---
+// Choose one from a list, with the browser's own menu: a phone's picker, typing to find one, and every key people expect.
+// On its own it needs a name for screen readers (aria-label). In a Field it gets a label, help and errors:
+//   <Field label="Country" name="country" required>{(control) => <Select {...control} placeholder="Choose" options={['Norway', 'Peru']} />}</Field>
+// `class` and `style` go on the box around it, everything else on the select. Styles: styles/components/field.css.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import { splitRest } from '../lib/rest';
+
+export type Option = string | { value: string; label: string; disabled?: boolean };
+export interface Props extends HTMLAttributes<'select'> {
+  /** The choices, or named groups of them: { label: 'Europe', options: ['Norway'] }. */
+  options: (Option | { label: string; options: Option[] })[];
+  /** The one that starts chosen. */
+  value?: string;
+  /** Shown until one is chosen, and can't be chosen again: "Choose a country". */
+  placeholder?: string;
+}
+
+const { options, value, placeholder, class: className, 'class:list': classList, ...rest } = Astro.props;
+const { box, control } = splitRest(rest);
+const full = (o: Option) => (typeof o === 'string' ? { value: o, label: o } : o) as Exclude<Option, string>;
+const groups = options.map((o) => (typeof o === 'object' && 'options' in o ? { group: o.label, options: o.options.map(full) } : { options: [full(o)] }));
+---
+<span class:list={['ds-select', className, classList]} {...box}>
+  <select class="ds-input" {...control}>
+    {placeholder && <option value="" disabled hidden selected={value === undefined || value === ''}>{placeholder}</option>}
+    {groups.map((g) => {
+      const list = g.options.map((o) => <option value={o.value} disabled={o.disabled} selected={o.value === value}>{o.label}</option>);
+      return 'group' in g ? <optgroup label={g.group}>{list}</optgroup> : list;
+    })}
+  </select>
+  <Icon name="chevron-down" />
+</span>

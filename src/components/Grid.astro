@@ -1,0 +1,26 @@
+---
+// Equal columns, as many as fit. It goes by the room it has, not the window, so the same grid works across a page, in a
+// reading column or in a tab.
+//   <Grid as="ul" columns={3} gap={20}>…</Grid>
+// Styles: styles/components/layout.css.
+import type { HTMLAttributes } from 'astro/types';
+import { space, type Space } from '../lib/space';
+import { joinStyle } from '../lib/style';
+
+export interface Props extends HTMLAttributes<'div'> {
+  /** The most across. */
+  columns?: number;
+  /** The narrowest a column gets before there's one fewer, in px. */
+  min?: number;
+  /** The space between, as a step from the scale. */
+  gap?: Space;
+  /** The space between rows, when it isn't the same. With one row, it only shows once the columns stack. */
+  rowGap?: Space;
+  /** Its element. A list keeps its role. */
+  as?: 'div' | 'section' | 'ul' | 'ol';
+}
+
+const { columns = 2, min = 260, gap = 24, rowGap, as: Tag = 'div', style, class: className, 'class:list': classList, ...rest } = Astro.props;
+const list = Tag === 'ul' || Tag === 'ol';
+---
+<Tag class:list={['ds-grid', className, classList]} style={joinStyle({ '--columns': columns, '--min': `${min}px`, '--gap': space(gap), '--row-gap': rowGap === undefined ? undefined : space(rowGap) }, style)} role={list ? 'list' : undefined} {...rest}><slot /></Tag>

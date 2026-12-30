@@ -1,0 +1,172 @@
+---
+// The foundations, drawn from the tokens themselves.
+import '../../../src/styles/index.css';
+import '../../../src/styles/base.css';
+import '../../../src/styles/fonts.css';
+import { contrast } from '../../../scripts/contrast.mjs';
+import { cssName, themes, tokens } from '../../../scripts/tokens.mjs';
+
+interface Token { path: string[]; type: string; description?: string }
+const group = (...start: string[]) => (tokens as Token[]).filter((t) => start.every((p, i) => t.path[i] === p));
+const last = (t: Token) => t.path.at(-1)!;
+const ratio = (name: string, ...ground: string[]) => `${contrast(name, ...ground).toFixed(1)} to 1`;
+const grounds = ['background', 'surface', 'raised'];
+const status = [
+  { name: 'danger', says: 'Couldn’t save', text: 'Check your connection, then try again.' },
+  { name: 'success', says: 'Saved', text: 'Everyone can see the new version.' },
+  { name: 'warning', says: 'Not shared yet', text: 'Only you can open this page.' },
+  { name: 'info', says: 'New version', text: 'It has two new layouts.' },
+];
+const sizes = group('font', 'size');
+const spaces = group('space').filter((t) => /^\d+$/.test(last(t))).sort((a, b) => +last(a) - +last(b));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Foundations</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+<main>
+  <header>
+    <h1>Foundations</h1>
+    <p>{tokens.length} tokens, one dark theme. Every name starts with <code>--ds-</code>.</p>
+  </header>
+
+  <section aria-labelledby="grounds">
+    <h2 id="grounds">Grounds and text</h2>
+    <p>Three grounds, three strengths of text. Each passes 4.5 to 1 on all three.</p>
+    <div class="grid three">
+      {grounds.map((g) => (
+        <div class="ground" style={`background: var(--ds-color-${g})`}>
+          <h3>{g}</h3>
+          {([['text', 'Titles and names'], ['text.muted', 'Reading text'], ['text.subtle', 'Labels and dates']] as const).map(([c, says]) => (
+            <p style={`color: var(--ds-color-${c.replace('.', '-')})`}>{says} <span class="num">{ratio(c, g)}</span></p>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="edges">
+    <h2 id="edges">Edges</h2>
+    <p>Decoration and controls each have their own, and the control edge passes 3 to 1.</p>
+    <div class="grid three">
+      {([['border', 'Decoration only'], ['border.control', 'Fields, checkboxes, switches'], ['border.strong', 'Chosen or pointed at']] as const).map(([c, says]) => (
+        <div>
+          <div class="edge" style={`border-color: var(--ds-color-${c.replace('.', '-')})`}></div>
+          <p class="cap"><b>{c.replace('.', '-')}</b> {says} <span class="num">{ratio(c, 'background')}</span></p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="status">
+    <h2 id="status">Status colors</h2>
+    <p>Four, and each always comes with words.</p>
+    <div class="grid two">
+      {status.map((s) => (
+        <div class="note" style={`--role: var(--ds-color-${s.name}); --tint: var(--ds-color-${s.name}-subtle); --on: var(--ds-color-on-${s.name})`}>
+          <span class="chip">{s.name}</span>
+          <p><b>{s.says}</b> {s.text}</p>
+          <span class="num">{ratio(s.name, `${s.name}-subtle`, 'background')} on its tint, {ratio(`on-${s.name}`, s.name)} on solid</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="own">
+    <h2 id="own">Changing the accent</h2>
+    <p>Set one variable. The link, the tint and the focus ring follow. Press Tab to see each ring.</p>
+    <div class="grid three">
+      {[['As it comes', ''], ['Your own', 'var(--ds-palette-blue-300)'], ['Your own', 'var(--ds-palette-coral-400)']].map(([says, c]) => (
+        <div class="own" data-theme="dark" style={c && `--ds-color-accent: ${c}`}>
+          <p>{says}: <a href="#own">a link</a></p>
+          <button type="button" class="ds-try">Focus me</button>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="type">
+    <h2 id="type">Type</h2>
+    <ul role="list" class="rows">
+      {sizes.map((t) => (
+        <li>
+          <span class={`sample ${['small', 'meta', 'label'].includes(last(t)) ? 'ui' : ''}`} style={`font-size: var(${cssName(t.path)})`}>Clear is kind</span>
+          <span class="cap"><b>{last(t)}</b> {t.description}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="space">
+    <h2 id="space">Space</h2>
+    <ul role="list" class="bars">
+      {spaces.map((t) => <li><span class="num">{last(t)}</span><span class="bar" style={`width: var(${cssName(t.path)})`}></span></li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="shape">
+    <h2 id="shape">Corners and shadows</h2>
+    <div class="grid four">
+      {group('radius').map((t) => <div><div class="shape" style={`border-radius: var(${cssName(t.path)})`}></div><p class="cap"><b>radius-{last(t)}</b> {t.description}</p></div>)}
+      {group('shadow').map((t) => <div><div class="shape lift" style={`box-shadow: var(${cssName(t.path)})`}></div><p class="cap"><b>shadow-{last(t)}</b> {t.description}</p></div>)}
+    </div>
+  </section>
+
+  <section aria-labelledby="motion">
+    <h2 id="motion">Motion</h2>
+    <p>Point at a row, or move to it with Tab. With reduced motion on, every one of them jumps straight to the end.</p>
+    <ul role="list" class="moves">
+      {group('duration').map((t) => <li><button type="button" class="ds-move" style={`--t: var(${cssName(t.path)})`}><span class="cap"><b>{last(t)}</b></span><span class="track"><span class="dot"></span></span></button></li>)}
+    </ul>
+  </section>
+  <p class="cap">{themes.foundation.length} tokens stay the same in any theme. {themes.dark.length} belong to the dark one.</p>
+</main>
+
+<style>
+  main { max-width: var(--ds-width-wide); margin-inline: auto; padding: var(--ds-space-sub) var(--ds-space-gutter); }
+  header p, section > p { max-width: var(--ds-width-read); margin-top: var(--ds-space-12); }
+  section { margin-top: var(--ds-space-section); }
+  .grid { display: grid; gap: var(--ds-space-24); margin-top: var(--ds-space-32); }
+  .three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+  .four { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  .num { white-space: nowrap; font: var(--ds-text-data); font-variant-numeric: lining-nums tabular-nums; color: var(--ds-color-text-subtle); }
+  .cap { margin-top: var(--ds-space-8); font: var(--ds-text-control); }
+  .cap b { font-weight: var(--ds-font-weight-medium); }
+  .ground { padding: var(--ds-space-24); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); }
+  .ground h3 { margin-bottom: var(--ds-space-12); }
+  .ground p { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ds-space-12); }
+  .edge { height: 72px; border: 1px solid; border-radius: var(--ds-radius-lg); }
+  .note { display: grid; gap: var(--ds-space-12); justify-items: start; padding: var(--ds-space-20); border-radius: var(--ds-radius-lg); background: var(--tint); }
+  .note b { color: var(--role); }
+  .note .num { white-space: normal; color: var(--ds-color-text-muted); }
+  .chip { padding: var(--ds-space-4) var(--ds-space-12); border-radius: var(--ds-radius-full); background: var(--role); color: var(--on); font: var(--ds-text-meta-strong); }
+  .own { display: grid; gap: var(--ds-space-16); justify-items: start; padding: var(--ds-space-24); border-radius: var(--ds-radius-lg); background: var(--ds-color-accent-subtle); }
+  .ds-try { min-height: var(--ds-control-md); padding: 0 var(--ds-space-16); border: 1px solid var(--ds-color-border-control); border-radius: var(--ds-radius-full); background: none; color: var(--ds-color-text); font: var(--ds-text-control); }
+  .rows { margin: var(--ds-space-32) 0 0; padding: 0; list-style: none; }
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: var(--ds-space-8) var(--ds-space-24); align-items: baseline; padding-block: var(--ds-space-16); border-top: 1px solid var(--ds-color-border); }
+  .sample { color: var(--ds-color-text); line-height: var(--ds-font-leading-title); }
+  .ui { font-family: var(--ds-font-family-ui); }
+  .rows .cap { margin: 0; }
+  .bars { display: grid; gap: var(--ds-space-8); margin: var(--ds-space-32) 0 0; padding: 0; list-style: none; }
+  .bars li { display: flex; align-items: center; gap: var(--ds-space-16); }
+  .bars .num { width: 3ch; text-align: end; }
+  .bar { height: 12px; border-radius: var(--ds-radius-sm); background: var(--ds-color-accent); }
+  .shape { height: 96px; border: 1px solid var(--ds-color-border); background: var(--ds-color-raised); }
+  .lift { border-color: transparent; border-radius: var(--ds-radius-lg); }
+  .moves { display: grid; gap: var(--ds-space-4); margin: var(--ds-space-24) 0 0; padding: 0; list-style: none; }
+  .ds-move { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: var(--ds-space-16); width: 100%; min-height: var(--ds-control-tap); padding: 0; border: 0; background: none; color: inherit; text-align: start; }
+  .ds-move .cap { margin: 0; }
+  .track { display: block; container-type: inline-size; height: 12px; }
+  .dot { display: block; width: 12px; height: 12px; border-radius: var(--ds-radius-full); background: var(--ds-color-accent); transition: translate var(--t) var(--ds-ease-snap); }
+  .ds-move:is(:hover, :focus-visible) .dot { translate: calc(100cqi - 12px) 0; }
+  @media (max-width: 600px) { .rows li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</body>
+</html>

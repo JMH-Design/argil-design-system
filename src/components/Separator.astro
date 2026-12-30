@@ -1,0 +1,16 @@
+---
+// A line between two things.
+//   <Separator />   <Separator orientation="vertical" />
+// Styles: styles/components/layout.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'hr'> {
+  /** vertical stands between things in a row, as tall as they are. */
+  orientation?: 'horizontal' | 'vertical';
+  /** Leaves it out for screen readers, where the line is only for looks. */
+  decorative?: boolean;
+}
+
+const { orientation = 'horizontal', decorative = false, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<hr class:list={['ds-separator', className, classList]} role={decorative ? 'none' : undefined} aria-orientation={orientation === 'vertical' && !decorative ? 'vertical' : undefined} data-orientation={orientation} {...rest} />

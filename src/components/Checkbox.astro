@@ -1,0 +1,34 @@
+---
+// A box to tick: agreeing to something, or choosing any number of things.
+//   <Checkbox name="terms" label="I agree to the terms" required />
+// For a label with a link in it, put it inside: <Checkbox name="terms" required>I agree to the <a href="…">terms</a></Checkbox>
+// Errors work as in Field. `class` and `style` go on the box around it, everything else on the checkbox.
+// Styles: styles/components/check.css. Script: elements/field.ts.
+import type { HTMLAttributes } from 'astro/types';
+import Check from './Check.astro';
+import type { Messages } from '../lib/messages';
+
+export interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'role'> {
+  /** What ticking it means. */
+  label?: string;
+  /** What the form sends it as, when it's ticked. */
+  name?: string;
+  /** Starts ticked. */
+  checked?: boolean;
+  /** A line of help under it. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+  /** Your own words for the browser's checks. */
+  messages?: Messages;
+  /** Starts half ticked: some of the boxes it stands for are ticked, and some aren't. */
+  indeterminate?: boolean;
+}
+export interface Slots {
+  /** The label, when it has more than text. */
+  default?: string;
+}
+const { ...props } = Astro.props;
+if (!props.label && !Astro.slots.has('default')) throw new Error(`Checkbox "${props.name ?? ''}": it has no label. Pass label="…", or put the words inside.`);
+---
+<Check look="checkbox" {...props}><slot>{props.label}</slot></Check>

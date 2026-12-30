@@ -1,0 +1,13 @@
+/* The code is sunk into its card. A long line scrolls inside the box, and the numbers stay put. They're drawn in CSS, so selecting or copying leaves
+   them out. */
+@layer ds.components {
+  .ds-code { display: block; min-width: 0; border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); overflow: hidden; background: var(--ds-color-surface); }
+  .ds-code-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-16); min-height: var(--ds-control-lg); padding-block: var(--ds-space-8); padding-inline: var(--ds-space-20) var(--ds-space-8); }
+  .ds-code-name { min-width: 0; font: var(--ds-text-data); color: var(--ds-color-text-subtle); overflow-wrap: anywhere; }
+  .ds-code pre { margin: 0 var(--ds-space-6) var(--ds-space-6); max-height: 32rem; padding-block: var(--ds-space-16); border-radius: calc(var(--ds-radius-lg) - var(--ds-space-6)); background: var(--ds-color-sunk); overflow: auto; font: var(--ds-text-data); font-variant-numeric: normal; tab-size: 2; direction: ltr; text-align: left; color: var(--ds-color-code-text); }
+  .ds-code pre:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -3px; }
+  .ds-code code { display: block; width: max-content; min-width: 100%; padding-inline: 14px; font: inherit; color: inherit; counter-reset: ds-line; }
+  .ds-code-numbers code { padding-inline-start: 0; }
+  .ds-code-numbers .line::before { counter-increment: ds-line; content: counter(ds-line); position: sticky; left: 0; display: inline-block; box-sizing: content-box; width: var(--digits, 2ch); margin-right: var(--ds-space-16); padding-left: 14px; background: linear-gradient(var(--ds-color-sunk), var(--ds-color-sunk)) var(--ds-color-surface); color: var(--ds-color-text-subtle); text-align: right; user-select: none; }
+  @media (scripting: none) { .ds-code-copy { display: none; } }
+}

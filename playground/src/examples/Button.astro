@@ -1,0 +1,12 @@
+---
+import { Button, Icon } from '../../../src/index';
+---
+<div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center">
+  <Button>Send</Button><Button variant="soft">Copy</Button><Button variant="danger">Delete</Button><Button variant="text" href="#work">All work <Icon slot="icon-end" name="arrow-right" /></Button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center">
+  <Button size="sm">Send</Button><Button size="sm" variant="soft">Copy</Button><Button variant="soft" aria-pressed="true">Pressed</Button><Button href="https://example.com/" newTab variant="soft">Another site <Icon slot="icon-end" name="arrow-up-right" /></Button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center">
+  <Button disabled>Off</Button><Button href="#nope" disabled id="off-link">A link that’s off</Button><Button loading>Sending</Button><Button loading variant="soft">Saving</Button>
+</div>

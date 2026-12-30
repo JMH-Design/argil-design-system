@@ -1,0 +1,43 @@
+---
+// A button: anything you press that has words. With `href` it's a link that looks the same.
+//   <Button type="submit">Send</Button>
+//   <Button href="/work/" variant="text">All work <Icon slot="icon-end" name="arrow-right" /></Button>
+// Icons go in the slots `icon` (before the words) and `icon-end` (after): any SVG or icon component.
+// Turned off, a link loses its address, so neither the mouse nor the keyboard opens it.
+// To show it working, set `loading`; in script: button.disabled = true; button.ariaBusy = 'true'.
+// Styles: styles/components/button.css.
+import type { HTMLAttributes } from 'astro/types';
+import { isOff, linkAttributes } from '../lib/link';
+
+export interface Props extends Omit<HTMLAttributes<'a'>, 'type'>, Omit<HTMLAttributes<'button'>, 'type'> {
+  /** Where it goes. With it, the button is a link. */
+  href?: string | URL | null;
+  /** fill: the main action, one to a screen. soft: the others, and a toggle (aria-pressed). text: moving between pages. danger: deletes something. */
+  variant?: 'fill' | 'soft' | 'text' | 'danger';
+  /** sm sits inside a line of text or a bar. Its tap area stays full size. */
+  size?: 'md' | 'sm';
+  /** Can't be pressed, on a link too. */
+  disabled?: boolean | null;
+  /** Can't be pressed because it's working: a spinner takes the icon's place. */
+  loading?: boolean;
+  /** Opens the link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
+  /** How that's said, in your language. */
+  newTabLabel?: string;
+  /** On a real button: submit sends the form it's in. */
+  type?: 'button' | 'submit' | 'reset';
+}
+export interface Slots {
+  /** Its words. */
+  default: string;
+  /** An icon before them. */
+  icon?: string;
+  /** An icon after them. */
+  'icon-end'?: string;
+}
+
+const { href, variant = 'fill', size = 'md', disabled, loading = false, newTab = false, newTabLabel = 'opens in a new tab', type = 'button', 'aria-disabled': ariaDisabled, class: className, 'class:list': classList, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const own = href ? linkAttributes(href, isOff(disabled, ariaDisabled) || loading, newTab) : { type, disabled: disabled || loading, 'aria-disabled': ariaDisabled };
+---
+<Tag class:list={['ds-button', `ds-button-${variant}`, size === 'sm' && 'ds-button-sm', className, classList]} aria-busy={loading ? 'true' : undefined} {...own as object} {...rest as object}><slot name="icon" /><slot />{href && newTab && <span class="ds-visually-hidden"> ({newTabLabel})</span>}<slot name="icon-end" /></Tag>

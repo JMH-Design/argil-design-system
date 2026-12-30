@@ -1,0 +1,36 @@
+---
+// A table. The first cell of each row names the row.
+//   <Table label="Rivers" columns={['River', 'Length']} rows={[['Nile', '6,650 km'], ['Amazon', '6,400 km']]} />
+// For cells with more than text, put the <tr>s inside in place of `rows`: a <th scope="row">, then a <td> each, with
+// data-label="Length" for its name on a phone. Styles: styles/components/table.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'table'> {
+  /** Names it for screen readers. */
+  label: string;
+  /** The column heads. */
+  columns: string[];
+  /** Each row's cells, as text. */
+  rows?: (string | number)[][];
+  /** Where it's narrow. stack: each row becomes a short block, its values under their heads. scroll: it keeps its columns and slides sideways, for numbers people compare. */
+  narrow?: 'stack' | 'scroll';
+  /** Sets it in the reading face, for a table that's part of a story. */
+  reading?: boolean;
+}
+export interface Slots {
+  /** Rows of your own, in place of `rows`. */
+  default?: string;
+}
+
+const { label, columns, rows = [], narrow = 'stack', reading = false, class: className, 'class:list': classList, ...rest } = Astro.props;
+// Roles are written out because stacking the cells (display: block) takes them away in some browsers.
+---
+<div class:list={['ds-table-box', `ds-table-${narrow}`]} {...(narrow === 'scroll' ? { tabindex: 0, role: 'region', 'aria-label': label } : {})}>
+  <table class:list={['ds-table', reading && 'ds-table-reading', className, classList]} role="table" aria-label={label} {...rest}>
+    <thead role="rowgroup"><tr role="row">{columns.map((c) => <th scope="col" role="columnheader">{c}</th>)}</tr></thead>
+    <tbody role="rowgroup">
+      {rows.map(([name, ...cells]) => <tr role="row"><th scope="row" role="rowheader">{name}</th>{cells.map((c, i) => <td role="cell" data-label={columns[i + 1]}>{c}</td>)}</tr>)}
+      <slot />
+    </tbody>
+  </table>
+</div>

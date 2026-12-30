@@ -1,0 +1,11 @@
+---
+// Text that looks like markup, in every part that takes text. Nothing in it may run or be drawn as an element.
+import Page from '../../layouts/Page.astro';
+import { Accordion, Alert, Badge, Byline, Checkbox, CodeBlock, Definition, Dialog, DropdownMenu, Facts, Field, NavList, Quote, RadioGroup, Results, Row, Rows, Select, Steps, Table, Tabs, Tags, Timeline, Tooltip } from '../../../../src/index';
+const x = '<img class="ran" src="x" onerror="window.ran=1">';
+---
+<Page title="Text that looks like markup">
+  <Accordion label={x} note={x} /><Alert title={x} /><Badge>{x}</Badge><Byline name={x} role={x} /><Checkbox label={x} description={x} error={x} /><CodeBlock code={x} lang="html" file={x} /><Definition term={x} meaning={x} kind={x} /><Dialog button={x} title={x} /><DropdownMenu label={x} items={[{ id: x, label: x }]} />
+  <Facts items={[{ label: x, value: x }]} /><Field label={x} name="a" description={x} error={x} value={x} /><NavList label={x} items={[{ href: '#', label: x, note: x }]} /><Quote name={x} text={x} role={x} /><Quote variant="review" name={x} text={x} title={x} rating={x} /><RadioGroup label={x} name="r" description={x} options={[{ value: x, label: x, description: x }]} />
+  <Results items={[{ label: x, value: x, note: x }]} /><Rows><Row label={x} note={x} meta={x} /></Rows><Select aria-label="A" options={[x]} /><Steps items={[{ label: x, text: x }]} /><Table label={x} columns={[x, x]} rows={[[x, x]]} /><Tabs label={x} items={[{ id: 'a', label: x }]}>{() => 'A'}</Tabs><Tags items={[x]} /><Timeline items={[{ date: x, label: x, text: x }]} /><Tooltip text={x}><button>B</button></Tooltip>
+</Page>

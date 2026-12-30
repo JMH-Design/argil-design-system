@@ -1,0 +1,49 @@
+---
+// A box over the page that has to be dealt with first: confirming, or a short form. The browser keeps the keyboard in
+// it, closes it on Esc and returns the focus.
+//   <Dialog button="Delete" title="Delete this draft?">It can’t be undone.
+//     <form slot="footer" method="dialog"><Button type="submit" value="cancel" variant="soft">Keep it</Button><Button type="submit" value="delete" variant="danger">Delete</Button></form>
+//   </Dialog>
+// A button of your own can open it, if you give it an id: <Button commandfor="my-dialog" command="show-modal">
+// In script: dialog.showModal(), dialog.close(), and its `close` event, where dialog.returnValue is the value of the button that closed it.
+// Styles: styles/components/dialog.css. Script, for older browsers and Safari's focus: elements/dialog.ts.
+import type { HTMLAttributes } from 'astro/types';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import { uid } from '../lib/uid';
+
+export interface Props extends Omit<HTMLAttributes<'dialog'>, 'title'> {
+  /** What it's about, or what it asks. */
+  title: string;
+  /** Draws the button that opens it, with these words. */
+  button?: string;
+  /** 400, 560 or 800px wide, where there's room. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Off: pressing beside it doesn't close it, for a form that would lose what's typed. Esc and the X still do. */
+  dismissible?: boolean;
+  /** The X's name, in your language. */
+  closeLabel?: string;
+}
+export interface Slots {
+  /** What it says. */
+  default?: string;
+  /** Its buttons. */
+  footer?: string;
+}
+
+const { title, button, size = 'md', dismissible = true, closeLabel = 'Close', id = uid('ds-dialog'), class: className, 'class:list': classList, ...rest } = Astro.props;
+const opens = { commandfor: id, command: 'show-modal', 'aria-haspopup': 'dialog' } as object, closes = { commandfor: id, command: 'close' } as object;
+---
+{button && <Button variant="soft" {...opens}>{button}</Button>}
+<dialog id={id} class:list={['ds-dialog', `ds-dialog-${size}`, className, classList]} aria-labelledby={`${id}-title`} {...{ closedby: dismissible ? 'any' : 'closerequest' }} {...rest}>
+  <h2 class="ds-title ds-dialog-title" id={`${id}-title`}>{title}</h2>
+  {Astro.slots.has('default') && <div class="ds-dialog-body ds-prose"><slot /></div>}
+  {Astro.slots.has('footer') && <div class="ds-dialog-footer"><slot name="footer" /></div>}
+  {/* Last, so that opening puts the focus on what the dialog is for. */}
+  <IconButton class="ds-dialog-close" label={closeLabel} {...closes}><Icon name="x" /></IconButton>
+</dialog>
+
+<script>
+  import '../elements/dialog';
+</script>

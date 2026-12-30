@@ -1,0 +1,77 @@
+---
+// A form field: a label, something to type in, help, and an error. It ties them together for screen readers.
+//   <Field label="Email" name="email" type="email" description="Only used to reply." required />
+//   <Field label="Message" name="message" multiline />
+// For any other control, put a function inside. It gets the attributes that tie the control to the label, help and error:
+//   <Field label="Country" name="country">{(control) => <Select {...control} options={countries} />}</Field>
+//
+// Errors. When a form is sent, the browser's own checks (required, type, pattern, minlength) show here in place of its
+// bubble, and the first field to fix gets the focus. An error goes away as soon as it's typed in. The words are the
+// browser's, in the reader's language; `messages` changes them. For an error from a server, pass `error`, or set it in
+// script: document.querySelector('ds-field').error = 'That address is taken.'
+// Without scripts, the browser shows its own bubble.
+//
+// `class` and `style` go on the box. Everything else, `id` too, goes on the control.
+// Styles: styles/components/field.css. Script: elements/field.ts.
+import type { ComponentProps, HTMLAttributes } from 'astro/types';
+import FieldError from './FieldError.astro';
+import Input from './Input.astro';
+import Textarea from './Textarea.astro';
+import type { Messages } from '../lib/messages';
+import { splitRest } from '../lib/rest';
+import { uid } from '../lib/uid';
+
+export interface Props extends Omit<HTMLAttributes<'input'>, 'type'> {
+  /** What to type, in a word or two. */
+  label: string;
+  /** What the form sends it as. */
+  name: string;
+  /** Picks the phone's keyboard, the browser's own check and its picker, if it has one. */
+  type?: ComponentProps<typeof Input>['type'];
+  /** A line of help under it. For a link or other markup, use the slot of the same name. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+  /** Your own words for the browser's checks: { valueMissing: 'We need an address to reply to.' } */
+  messages?: Messages;
+  /** Several lines, in place of one. */
+  multiline?: boolean;
+  /** How many lines tall it starts, with multiline. */
+  rows?: number;
+  /** vertical: the label above. horizontal: beside, from 600px up, for short labels. --ds-field-label-width sets its column. */
+  orientation?: 'vertical' | 'horizontal';
+  /** Keeps the label for screen readers only, where the page already asks the question. */
+  hideLabel?: boolean;
+}
+export interface Slots {
+  /** A function that draws another control. It gets the attributes to put on it. */
+  default?: string;
+  /** Help with markup in it, in place of the option. */
+  description?: string;
+}
+
+const {
+  label, name, type = 'text', description, error, messages, multiline = false, rows, orientation = 'vertical', hideLabel = false,
+  required, id = uid('ds-field'), class: className, 'class:list': classList, 'aria-describedby': describedBy, ...rest
+} = Astro.props;
+const { box, control: passed } = splitRest(rest);
+const helped = Boolean(description) || Astro.slots.has('description');
+const control = {
+  ...passed, id: id as string, name, required,
+  'aria-describedby': [describedBy, helped && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ') || undefined,
+  'aria-invalid': error ? ('true' as const) : undefined,
+};
+const own = Astro.slots.has('default') ? await Astro.slots.render('default', [control]) : undefined;
+---
+<ds-field class:list={['ds-field', `ds-field-${orientation}`, className, classList]} data-messages={messages && JSON.stringify(messages)} {...box}>
+  <div class="ds-field-row">
+    <label class:list={['ds-label', 'ds-field-label', { 'ds-visually-hidden': hideLabel }]} for={id}>{label}{required && <span class="ds-field-required" aria-hidden="true"> *</span>}</label>
+    {own !== undefined ? <Fragment set:html={own} /> : multiline ? <Textarea rows={rows} {...(control as object)} /> : <Input type={type} {...control} />}
+  </div>
+  {helped && <p class="ds-field-help" id={`${id}-help`}><slot name="description">{description}</slot></p>}
+  <FieldError id={`${id}-error`} error={error} />
+</ds-field>
+
+<script>
+  import '../elements/field';
+</script>

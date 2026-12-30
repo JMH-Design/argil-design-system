@@ -1,0 +1,12 @@
+---
+import { Field, Button, Select } from '../../../src/index';
+---
+<form style="display:grid;gap:24px;justify-items:stretch">
+  <Field label="Name" name="name" required autocomplete="name" />
+  <Field label="Email" name="email" type="email" description="Only used to reply." required messages={{ valueMissing: 'We need an address to reply to.' }} autocomplete="email" />
+  <Field label="Country" name="country">{(control: object) => <Select {...control} placeholder="Choose" options={['Norway', 'Peru', 'Japan']} />}</Field>
+  <Field label="Message" name="message" multiline />
+  <Field label="Username" name="user" value="ada" error="That name is taken." />
+  <Field label="City" name="city" orientation="horizontal" description="The label can sit beside it." />
+  <div><Button type="submit">Send</Button></div>
+</form>

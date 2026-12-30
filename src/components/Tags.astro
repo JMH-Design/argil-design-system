@@ -1,0 +1,22 @@
+---
+// The topics something covers, as a row of badges.
+//   <Tags label="Topics" items={['Gardening', 'Soil']} />
+// For badges with an icon, put each one inside, in an <li>: <Tags label="Tools"><li><Badge>…</Badge></li></Tags>
+// Styles: styles/components/badge.css.
+import type { HTMLAttributes } from 'astro/types';
+import Badge from './Badge.astro';
+
+export interface Props extends HTMLAttributes<'ul'> {
+  /** A word or two each. */
+  items?: string[];
+  /** Names the set for screen readers, when nothing on the page does. */
+  label?: string;
+}
+export interface Slots {
+  /** Badges of your own, each in an <li>, after any items. */
+  default?: string;
+}
+
+const { items = [], label, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<ul class:list={['ds-tags', className, classList]} role="list" aria-label={label} {...rest}>{items.map((t) => <li><Badge>{t}</Badge></li>)}<slot /></ul>

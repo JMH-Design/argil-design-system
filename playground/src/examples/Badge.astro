@@ -1,0 +1,7 @@
+---
+import { Badge, Icon } from '../../../src/index';
+---
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+  <Badge>Draft</Badge><Badge variant="accent">New</Badge><Badge variant="success" dot>Live</Badge><Badge variant="warning" dot>Waiting</Badge><Badge variant="danger" dot>Failed</Badge><Badge variant="info">Beta</Badge>
+  <Badge href="https://example.com/" variant="success" dot newTab>See it live</Badge><Badge><Icon slot="icon" name="check" />Checked</Badge>
+</div>

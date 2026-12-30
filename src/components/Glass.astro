@@ -1,0 +1,32 @@
+---
+// Reeded glass with a light behind it, for the top of a card or a page. The light crosses as you scroll. What you put
+// inside sits over it, at the bottom, where the light has faded out, so text there stays readable.
+//   <Glass style="--ds-glass-light: var(--ds-color-info)"><h2>Northwind</h2></Glass>
+// Yours to set: --ds-glass-light, --ds-glass-shade (a second, deeper light) and --ds-glass-ground, in any CSS color.
+// It's decoration: screen readers don't hear of it. With reduced motion it's still. Without scripts or WebGL it's drawn
+// in plain CSS. The idea of a light behind reeded glass was inspired by tenity.com; the code is our own.
+// Styles: styles/components/glass.css. Script: elements/glass.ts.
+import type { HTMLAttributes } from 'astro/types';
+import { joinStyle } from '../lib/style';
+
+export interface Props extends HTMLAttributes<'div'> {
+  /** How wide each rod of glass is, in px. */
+  rod?: number;
+  /** Which way the light crosses. Alternate it down a page of cards. */
+  direction?: 'left' | 'right';
+}
+export interface Slots {
+  /** What sits over it. */
+  default?: string;
+}
+
+const { rod = 34, direction = 'right', style, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<ds-glass class:list={['ds-glass', className, classList]} style={joinStyle({ '--rod': `${rod}px` }, style)} data-direction={direction} {...rest}>
+  <canvas class="ds-glass-canvas" aria-hidden="true"></canvas>
+  <div class="ds-glass-over"><slot /></div>
+</ds-glass>
+
+<script>
+  import '../elements/glass';
+</script>

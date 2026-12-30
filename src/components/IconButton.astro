@@ -1,0 +1,36 @@
+---
+// A button with an icon and no words. With `href` it's a link. `label` is its name for screen readers; to show it
+// to everyone, put the button in a Tooltip:
+//   <Tooltip text="Copy link"><IconButton label="Copy link"><svg>…</svg></IconButton></Tooltip>
+// Styles: styles/components/button.css.
+import type { HTMLAttributes } from 'astro/types';
+import { isOff, linkAttributes } from '../lib/link';
+
+export interface Props extends Omit<HTMLAttributes<'a'>, 'type'>, Omit<HTMLAttributes<'button'>, 'type'> {
+  /** What it does or where it goes, in words. */
+  label: string;
+  /** Where it goes. With it, the button is a link. */
+  href?: string | URL | null;
+  /** plain: on the page. solid: a raised block, for one that stands alone. glass: on top of a picture. */
+  variant?: 'plain' | 'solid' | 'glass';
+  /** md is 40px, as tall as a Button. sm is 32px, for beside text. Both take a 44px tap. */
+  size?: 'md' | 'sm';
+  /** Can't be pressed, on a link too. */
+  disabled?: boolean | null;
+  /** Opens the link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
+  /** How that's said, in your language. */
+  newTabLabel?: string;
+  /** On a real button: submit sends the form it's in. */
+  type?: 'button' | 'submit' | 'reset';
+}
+export interface Slots {
+  /** The icon: any SVG or icon component. */
+  default: string;
+}
+
+const { label, href, variant = 'plain', size = 'md', disabled, newTab = false, newTabLabel = 'opens in a new tab', type = 'button', 'aria-disabled': ariaDisabled, class: className, 'class:list': classList, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const own = href ? linkAttributes(href, isOff(disabled, ariaDisabled), newTab) : { type, disabled, 'aria-disabled': ariaDisabled };
+---
+<Tag class:list={['ds-icon-button', `ds-icon-button-${variant}`, size === 'sm' && 'ds-icon-button-sm', className, classList]} aria-label={href && newTab ? `${label} (${newTabLabel})` : label} {...own as object} {...rest as object}><slot /></Tag>

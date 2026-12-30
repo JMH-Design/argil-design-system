@@ -1,0 +1,10 @@
+---
+import { IconButton, Icon, Tooltip } from '../../../src/index';
+import sea from '../assets/sea.png';
+---
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+  <Tooltip text="Add a page"><IconButton label="Add a page"><Icon name="plus" /></IconButton></Tooltip>
+  <IconButton label="Add a page" variant="solid"><Icon name="plus" /></IconButton>
+  <span style={`padding:12px;border-radius:12px;background:url(${sea.src}) center/cover`}><IconButton label="Open" variant="glass" href="#open"><Icon name="arrow-up-right" /></IconButton></span>
+  <IconButton label="Add a page" size="sm"><Icon name="plus" /></IconButton><IconButton label="Add a page" disabled><Icon name="plus" /></IconButton>
+</div>

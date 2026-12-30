@@ -1,0 +1,39 @@
+/* Dialog, and the viewer ZoomImage opens. */
+@layer ds.components {
+  html:has(:is(.ds-dialog, .ds-zoom-view):modal) { overflow: hidden; }
+  .ds-dialog { --ds-ground: var(--ds-color-surface); --pad: 28px; width: min(560px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: var(--pad); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); overflow: auto; overscroll-behavior: contain; background: var(--ds-color-surface); color: var(--ds-color-text-muted); box-shadow: var(--ds-shadow-popup); }
+  .ds-dialog-sm { width: min(400px, calc(100vw - 32px)); }
+  .ds-dialog-lg { width: min(800px, calc(100vw - 32px)); }
+  .ds-dialog-title { padding-inline-end: var(--ds-space-48); }
+  .ds-dialog-body { margin-top: var(--ds-space-16); }
+  .ds-dialog-footer { margin-top: var(--ds-space-32); }
+  .ds-dialog-footer, .ds-dialog-footer > :where(form) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-8); }
+  .ds-dialog-footer > :where(form) { flex: 1; margin: 0; }
+  .ds-dialog-close { --ds-focus-offset: -3px; position: absolute; inset-block-start: 20px; inset-inline-end: 20px; }
+
+  .ds-dialog, .ds-zoom-view { opacity: 0; transition: opacity var(--ds-duration-exit) var(--ds-ease-exit), overlay var(--ds-duration-exit) allow-discrete, display var(--ds-duration-exit) allow-discrete; }
+  :is(.ds-dialog, .ds-zoom-view)[open] { opacity: 1; transition: opacity var(--ds-duration-move) var(--ds-ease-snap), overlay var(--ds-duration-move) allow-discrete, display var(--ds-duration-move) allow-discrete; }
+  @starting-style { :is(.ds-dialog, .ds-zoom-view)[open] { opacity: 0; } }
+  /* It comes up from the side of the button that asked for it. The script sets --from. */
+  .ds-dialog { --from: 0px; scale: .98; translate: var(--from) 10px; transition: opacity var(--ds-duration-exit) var(--ds-ease-exit), scale var(--ds-duration-exit) var(--ds-ease-exit), translate var(--ds-duration-exit) var(--ds-ease-exit), overlay var(--ds-duration-exit) allow-discrete, display var(--ds-duration-exit) allow-discrete; }
+  .ds-dialog[open] { scale: none; translate: none; transition: opacity var(--ds-duration-press) var(--ds-ease-snap), scale var(--ds-duration-move) var(--ds-ease-snap), translate var(--ds-duration-move) var(--ds-ease-snap), overlay var(--ds-duration-move) allow-discrete, display var(--ds-duration-move) allow-discrete; }
+  @starting-style { .ds-dialog[open] { opacity: 0; scale: .98; translate: var(--from) 10px; } }
+  .ds-dialog::backdrop { background: var(--ds-color-scrim); }
+
+  .ds-zoom { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--ds-radius-lg); background: none; color: inherit; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .ds-zoom > img { display: block; width: 100%; height: auto; border-radius: inherit; box-shadow: var(--ds-shadow-media); }
+  /* Says the picture opens. A finger always sees it; a mouse sees it on the picture it's over. */
+  .ds-zoom-mark { position: absolute; inset-inline-end: var(--ds-space-12); inset-block-end: var(--ds-space-12); display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--ds-radius-inner); background: var(--ds-color-glass); color: var(--ds-color-text); font-size: .875rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity var(--ds-duration-hover) var(--ds-ease-snap); }
+  @media (hover: hover) { .ds-zoom:not(:hover, :focus-visible) > .ds-zoom-mark { opacity: 0; } }
+
+  .ds-zoom-view { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: env(safe-area-inset-top) var(--ds-space-16) max(var(--ds-space-16), env(safe-area-inset-bottom)); border: 0; background: var(--ds-zoom-ground, var(--ds-color-background)); color: var(--ds-color-text); }
+  .ds-zoom-view[open] { display: flex; flex-direction: column; }
+  .ds-zoom-view::backdrop { background: var(--ds-color-background); }
+  .ds-zoom-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-16); min-height: 52px; font: var(--ds-text-control); color: var(--ds-color-text-muted); }
+  .ds-zoom-bar .ds-icon-button { --ds-focus-offset: -3px; margin-inline-end: -10px; }
+  /* As large as the window, whatever the file's own size. */
+  .ds-zoom-stage { --ds-focus-offset: -2px; flex: 1; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; container-type: size; }
+  .ds-zoom-stage > img { flex: none; width: min(100cqw, 100cqh * var(--ratio)); height: auto; max-width: none; aspect-ratio: var(--ratio); margin: auto; background: var(--stand-in) var(--stand-in-place, center / contain) no-repeat; }
+  /* On a phone held upright, a wide picture fills the height and is swiped across: fitted to the width, it's too small. */
+  @media (max-width: 600px) and (orientation: portrait) { .ds-zoom-wide > img { width: calc(100cqh * var(--ratio)); } }
+}

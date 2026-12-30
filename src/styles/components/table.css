@@ -1,0 +1,21 @@
+/* Hairlines between rows and nothing else. It goes by the room it has: where that's narrow it stacks, or slides sideways. */
+@layer ds.components {
+  .ds-table-box { container-type: inline-size; }
+  .ds-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--ds-text-control); font-variant-numeric: tabular-nums lining-nums; color: var(--ds-color-text-muted); }
+  .ds-table-reading { font: var(--ds-font-weight-regular) var(--ds-font-size-body)/var(--ds-font-leading-body) var(--ds-font-family-reading); font-variant-numeric: oldstyle-nums; }
+  .ds-table :is(th, td) { padding: var(--ds-space-16) 0; padding-inline-end: var(--ds-space-24); border-bottom: 1px solid var(--ds-color-border); vertical-align: top; font-weight: inherit; text-align: start; }
+  .ds-table thead th { padding-top: 0; font: var(--ds-text-meta); color: var(--ds-color-text-subtle); }
+  .ds-table tbody th { color: var(--ds-color-text); }
+  .ds-table-scroll { --ds-focus-offset: -2px; overflow-x: auto; }
+  .ds-table-scroll > .ds-table { width: max-content; min-width: 100%; }
+  .ds-table-scroll :is(th, td) { max-width: 20rem; }
+  @container (max-width: 599px) {
+    .ds-table-stack > .ds-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ds-table-stack > .ds-table, .ds-table-stack > .ds-table > tbody, .ds-table-stack > .ds-table > tbody > tr, .ds-table-stack > .ds-table > tbody > tr > * { display: block; }
+    .ds-table-stack tbody > tr { padding-block: var(--ds-space-20); border-bottom: 1px solid var(--ds-color-border); }
+    .ds-table-stack tbody > tr > * { padding: 0; border: 0; }
+    .ds-table-stack td { margin-top: var(--ds-space-12); }
+    /* The second one keeps a screen reader from hearing the head twice. */
+    .ds-table-stack td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font: var(--ds-text-meta); color: var(--ds-color-text-subtle); }
+  }
+}

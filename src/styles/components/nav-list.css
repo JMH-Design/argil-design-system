@@ -1,0 +1,19 @@
+@layer ds.components {
+  .ds-nav { min-width: 0; }
+  .ds-nav ds-nav-list { position: relative; isolation: isolate; display: block; }
+  .ds-nav ul { margin: 0; padding: 0; list-style: none; }
+  .ds-nav-label { margin-bottom: var(--ds-space-8); padding-inline: var(--ds-space-12); }
+  .ds-nav-link { display: flex; align-items: center; gap: var(--ds-space-12); min-height: 36px; padding: var(--ds-space-6) var(--ds-space-12); border: 1px solid transparent; border-radius: var(--ds-radius-inner); font: var(--ds-text-control); color: var(--ds-color-text-muted); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color var(--ds-duration-hover) var(--ds-ease-snap), background-color var(--ds-duration-hover) var(--ds-ease-snap); }
+  .ds-nav-link > span { flex: 1; min-width: 0; }
+  .ds-nav-link small { font: var(--ds-text-data); line-height: 1; color: var(--ds-color-text-subtle); }
+  @media (hover: hover) { .ds-nav-link:hover { color: var(--ds-color-text); background: var(--ds-color-surface); } }
+  .ds-nav-link[aria-current] { border-color: var(--ds-color-border); background: var(--ds-color-raised); box-shadow: var(--ds-shadow-raised); color: var(--ds-color-accent); }
+  /* With `spy` there's one block, which slides to the part you're reading. */
+  [data-block] .ds-nav-link[aria-current] { border-color: transparent; background: none; box-shadow: none; }
+  @media (pointer: coarse) { .ds-nav-link { min-height: var(--ds-control-tap); } }
+  .ds-nav-line .ds-nav-label { padding-inline: 0; }
+  .ds-nav-line ul { border-inline-start: 1px solid var(--ds-color-border); }
+  .ds-nav-line .ds-nav-link { margin-inline-start: -1px; padding-inline: var(--ds-space-16) 0; border-width: 0; border-inline-start-width: 1px; border-radius: 0; background: none; box-shadow: none; }
+  .ds-nav-line .ds-nav-link[aria-current] { border-inline-start-color: var(--ds-color-border-strong); }
+  @media (forced-colors: active) { .ds-nav-link[aria-current] { outline: 1px solid Highlight; outline-offset: -1px; } }
+}

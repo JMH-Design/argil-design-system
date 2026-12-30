@@ -1,0 +1,6 @@
+---
+// The error line under a control. Shared by Field, Checkbox, Switch and RadioGroup; elements/field.ts writes in it.
+interface Props { id: string; error?: string }
+const { id, error } = Astro.props;
+---
+<p class="ds-field-error" id={id} hidden={!error}><span class="ds-field-mark" aria-hidden="true">!</span><span data-error>{error}</span></p>

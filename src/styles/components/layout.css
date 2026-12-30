@@ -1,0 +1,15 @@
+/* Stack, Grid, Card and Separator, and the small-caps label several parts share. */
+@layer ds.components {
+  .ds-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap, 1.1em); margin: 0; }
+  .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--min), (100% - (var(--columns) - 1) * var(--gap)) / var(--columns))), 1fr)); gap: var(--row-gap, var(--gap)) var(--gap); margin: 0; }
+  :is(ul, ol):is(.ds-stack, .ds-grid) { padding: 0; list-style: none; }
+
+  .ds-card { --pad: var(--ds-card-padding, clamp(20px, 3.2vw, 32px)); min-width: 0; padding: var(--pad); border: 1px solid transparent; border-radius: var(--ds-radius-lg); }
+  .ds-card-raised { --ds-ground: var(--ds-color-surface); border-color: var(--ds-color-border); background: var(--ds-color-surface); }
+  .ds-card-bar { display: flex; align-items: center; min-height: var(--ds-control-lg); margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding: var(--ds-space-8) var(--pad); }
+
+  .ds-label { margin: 0; font: var(--ds-font-weight-regular) var(--ds-font-size-label)/var(--ds-font-leading-ui) var(--ds-font-family-ui); font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--ds-color-text-subtle); }
+
+  .ds-separator { flex: none; width: auto; height: 0; margin: 0; border: 0 solid var(--ds-color-border); border-block-start-width: 1px; }
+  .ds-separator[data-orientation="vertical"] { align-self: stretch; width: 0; height: auto; min-height: 1em; border-width: 0; border-inline-start-width: 1px; }
+}

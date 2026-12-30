@@ -1,0 +1,14 @@
+---
+// Lets keyboard users jump past the header. Make it the first thing in <body>; it shows once Tab reaches it.
+//   <SkipLink href="#main" />
+// Styles: styles/components/button.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'a'> {
+  /** The id of the page's main part, with a #. */
+  href?: string;
+}
+
+const { href = '#main', class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<a class:list={['ds-skip-link', className, classList]} href={href} {...rest}><slot>Skip to content</slot></a>

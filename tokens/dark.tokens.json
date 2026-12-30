@@ -1,0 +1,506 @@
+{
+  "$description": "The dark theme: what each raw color is used for. A light theme would be a second file with the same names.",
+  "color": {
+    "$type": "color",
+    "$description": "Colors named by job. on-x is the text that sits on x.",
+    "background": {
+      "$value": "{palette.sand.950}",
+      "$description": "The page."
+    },
+    "sunk": {
+      "$value": {
+        "colorSpace": "hsl",
+        "components": [
+          30,
+          30,
+          2
+        ],
+        "alpha": 0.4
+      },
+      "$description": "Where you type or slide, a step below whatever it sits on."
+    },
+    "surface": {
+      "$value": "{palette.sand.900}",
+      "$description": "A card or a panel."
+    },
+    "raised": {
+      "$value": "{palette.sand.850}",
+      "$description": "What you press, and the block under what you chose."
+    },
+    "hover": {
+      "$value": "{palette.sand.800}",
+      "$description": "Something raised, pointed at."
+    },
+    "text": {
+      "$root": {
+        "$value": "{palette.sand.100}",
+        "$description": "Titles, names and key facts."
+      },
+      "muted": {
+        "$value": "{palette.sand.300}",
+        "$description": "Reading text."
+      },
+      "subtle": {
+        "$value": "{palette.sand.500}",
+        "$description": "Labels and dates."
+      }
+    },
+    "border": {
+      "$root": {
+        "$value": {
+          "colorSpace": "hsl",
+          "components": [
+            40,
+            30,
+            90
+          ],
+          "alpha": 0.08
+        },
+        "$description": "A hairline that only decorates. Too faint to mark a control."
+      },
+      "control": {
+        "$value": "{palette.sand.600}",
+        "$description": "The edge of a field, checkbox, radio or switch: at least 3 to 1 on every ground. A button needs none, its words show where it is."
+      },
+      "strong": {
+        "$value": "{palette.sand.500}",
+        "$description": "A pointed-at edge."
+      }
+    },
+    "primary": {
+      "$value": "{palette.sand.100}",
+      "$description": "The main action's fill."
+    },
+    "on-primary": {
+      "$value": "{palette.sand.950}"
+    },
+    "accent": {
+      "$value": "{palette.green.400}",
+      "$description": "The one accent: focus, links, and the words of what's on, chosen or done. Never a large fill."
+    },
+    "on-accent": {
+      "$value": "{palette.sand.950}"
+    },
+    "accent-subtle": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4549,
+          0.7412,
+          0.549
+        ],
+        "hex": "#74bd8c",
+        "alpha": 0.14
+      },
+      "$description": "A quiet fill behind text about it.",
+      "$extensions": {
+        "design-system.css": "color-mix(in srgb, var(--ds-color-accent) 14%, transparent)"
+      }
+    },
+    "link": {
+      "$value": "{color.accent}"
+    },
+    "focus": {
+      "$value": "{color.accent}"
+    },
+    "danger": {
+      "$value": "{palette.coral.400}",
+      "$description": "Something is wrong, or can't be undone. Always with words."
+    },
+    "on-danger": {
+      "$value": "{palette.sand.950}",
+      "$description": "Text and icons on a solid fill of it."
+    },
+    "danger-subtle": {
+      "$value": {
+        "colorSpace": "hsl",
+        "components": [
+          8,
+          78,
+          69
+        ],
+        "alpha": 0.14
+      },
+      "$description": "A quiet fill behind text about it.",
+      "$extensions": {
+        "design-system.css": "color-mix(in srgb, var(--ds-color-danger) 14%, transparent)"
+      }
+    },
+    "success": {
+      "$value": "{palette.green.400}",
+      "$description": "It worked. Always with words."
+    },
+    "on-success": {
+      "$value": "{palette.sand.950}",
+      "$description": "Text and icons on a solid fill of it."
+    },
+    "success-subtle": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4549,
+          0.7412,
+          0.549
+        ],
+        "hex": "#74bd8c",
+        "alpha": 0.14
+      },
+      "$description": "A quiet fill behind text about it.",
+      "$extensions": {
+        "design-system.css": "color-mix(in srgb, var(--ds-color-success) 14%, transparent)"
+      }
+    },
+    "warning": {
+      "$value": "{palette.amber.300}",
+      "$description": "Worth a look before going on. Always with words."
+    },
+    "on-warning": {
+      "$value": "{palette.sand.950}",
+      "$description": "Text and icons on a solid fill of it."
+    },
+    "warning-subtle": {
+      "$value": {
+        "colorSpace": "hsl",
+        "components": [
+          44,
+          72,
+          66
+        ],
+        "alpha": 0.14
+      },
+      "$description": "A quiet fill behind text about it.",
+      "$extensions": {
+        "design-system.css": "color-mix(in srgb, var(--ds-color-warning) 14%, transparent)"
+      }
+    },
+    "info": {
+      "$value": "{palette.blue.300}",
+      "$description": "Good to know."
+    },
+    "on-info": {
+      "$value": "{palette.sand.950}",
+      "$description": "Text and icons on a solid fill of it."
+    },
+    "info-subtle": {
+      "$value": {
+        "colorSpace": "hsl",
+        "components": [
+          210,
+          62,
+          73
+        ],
+        "alpha": 0.14
+      },
+      "$description": "A quiet fill behind text about it.",
+      "$extensions": {
+        "design-system.css": "color-mix(in srgb, var(--ds-color-info) 14%, transparent)"
+      }
+    },
+    "glass": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0392,
+          0.0353,
+          0.0314
+        ],
+        "alpha": 0.5
+      },
+      "$description": "A control on top of a picture, with an 8px blur."
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "hsl",
+        "components": [
+          30,
+          6,
+          7
+        ],
+        "alpha": 0.8
+      },
+      "$description": "Behind a dialog."
+    },
+    "code": {
+      "text": {
+        "$value": "{color.text.muted}"
+      },
+      "punctuation": {
+        "$value": "{color.text.subtle}"
+      },
+      "comment": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4157,
+            0.6,
+            0.3333
+          ],
+          "hex": "#6a9955"
+        }
+      },
+      "keyword": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3373,
+            0.6118,
+            0.8392
+          ],
+          "hex": "#569cd6"
+        }
+      },
+      "control": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7725,
+            0.5255,
+            0.7529
+          ],
+          "hex": "#c586c0"
+        }
+      },
+      "type": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3059,
+            0.7882,
+            0.6902
+          ],
+          "hex": "#4ec9b0"
+        }
+      },
+      "function": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.8627,
+            0.6667
+          ],
+          "hex": "#dcdcaa"
+        }
+      },
+      "name": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6118,
+            0.8627,
+            0.9961
+          ],
+          "hex": "#9cdcfe"
+        }
+      },
+      "string": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8078,
+            0.5686,
+            0.4706
+          ],
+          "hex": "#ce9178"
+        }
+      },
+      "number": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7098,
+            0.8078,
+            0.6588
+          ],
+          "hex": "#b5cea8"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "raised": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "hsl",
+            "components": [
+              40,
+              30,
+              90
+            ],
+            "alpha": 0.06
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": {
+            "colorSpace": "hsl",
+            "components": [
+              30,
+              30,
+              2
+            ],
+            "alpha": 0.5
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "What you press or chose: a lit top edge, and a little lift."
+    },
+    "pressed": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "hsl",
+            "components": [
+              30,
+              30,
+              2
+            ],
+            "alpha": 0.3
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": true
+        }
+      ],
+      "$description": "The same, pushed down."
+    },
+    "media": {
+      "$value": {
+        "color": {
+          "colorSpace": "hsl",
+          "components": [
+            40,
+            30,
+            90
+          ],
+          "alpha": 0.08
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "$description": "A faint line around a picture."
+    },
+    "lifted": {
+      "$value": {
+        "color": {
+          "colorSpace": "hsl",
+          "components": [
+            30,
+            30,
+            2
+          ],
+          "alpha": 0.8
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 24,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 48,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -32,
+          "unit": "px"
+        }
+      },
+      "$description": "A screen lifted off the page."
+    },
+    "popup": {
+      "$value": {
+        "color": {
+          "colorSpace": "hsl",
+          "components": [
+            30,
+            30,
+            2
+          ],
+          "alpha": 0.7
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 24,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 48,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -16,
+          "unit": "px"
+        }
+      },
+      "$description": "Menus, popovers and dialogs."
+    }
+  }
+}

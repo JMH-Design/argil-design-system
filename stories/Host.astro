@@ -1,0 +1,14 @@
+---
+// Draws whichever example or part a story names. The Storybook plugin takes one component for each file of stories.
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+interface Props { example?: string; part?: string; [option: string]: unknown }
+type Files = Record<string, { default: AstroComponentFactory }>;
+const examples = import.meta.glob('../playground/src/examples/*.astro', { eager: true }) as Files;
+const parts = import.meta.glob('../src/components/*.astro', { eager: true }) as Files;
+const { example, part, ...options } = Astro.props;
+const Shown = (example ? examples[`../playground/src/examples/${example}.astro`] : parts[`../src/components/${part}.astro`])?.default;
+if (!Shown) throw new Error(`There's no ${example ?? part} to show.`);
+// Storybook hands over an option that's been emptied as ''.
+const given = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== ''));
+---
+<div class="story-stage">{example ? <Shown /> : Astro.slots.has('default') ? <Shown {...given}><slot /></Shown> : <Shown {...given} />}</div>

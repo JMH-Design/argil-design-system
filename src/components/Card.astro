@@ -1,0 +1,25 @@
+---
+// A box around one thing: a chart, a form, a quote. It sets no space between what's inside; put a Stack in it for that.
+//   <Card label="Results" as="section">…</Card>
+// --ds-card-padding changes its padding. Styles: styles/components/layout.css.
+import type { HTMLAttributes } from 'astro/types';
+import { uid } from '../lib/uid';
+
+export interface Props extends HTMLAttributes<'div'> {
+  /** raised: a lighter ground and a hairline. plain: the shape alone, for a box that paints its own. */
+  variant?: 'raised' | 'plain';
+  /** Names it, in a row along its top. */
+  label?: string;
+  /** The label's element: a heading when it belongs in the page's outline. */
+  labelAs?: 'p' | 'h2' | 'h3' | 'h4';
+  /** Its element. A section or article with a label takes it as its name. */
+  as?: 'div' | 'section' | 'article' | 'li';
+}
+
+const { variant = 'raised', label, labelAs: Label = 'p', as: Tag = 'div', class: className, 'class:list': classList, ...rest } = Astro.props;
+const names = label && (Tag === 'section' || Tag === 'article') ? uid('ds-card') : undefined;
+---
+<Tag class:list={['ds-card', `ds-card-${variant}`, className, classList]} aria-labelledby={names} {...rest as object}>
+  {label && <div class="ds-card-bar"><Label class="ds-label" id={names}>{label}</Label></div>}
+  <slot />
+</Tag>

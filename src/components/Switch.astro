@@ -1,0 +1,27 @@
+---
+// Turns a setting on or off, at once. In a form that has a Save button, use a Checkbox.
+//   <Switch name="motion" label="Reduce motion" checked />
+// Press it, or drag it. `class` and `style` go on the box around it, everything else on the switch.
+// Styles: styles/components/check.css. Scripts: elements/field.ts, and elements/switch.ts for the dragging.
+import type { HTMLAttributes } from 'astro/types';
+import Check from './Check.astro';
+
+export interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'role'> {
+  /** What's on when it's on. It doesn't change with the switch. */
+  label: string;
+  /** What the form sends it as, when it's on. */
+  name?: string;
+  /** Starts on. */
+  checked?: boolean;
+  /** A line of help under it. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+}
+const { ...props } = Astro.props;
+---
+<Check look="switch" {...props} />
+
+<script>
+  import '../elements/switch';
+</script>

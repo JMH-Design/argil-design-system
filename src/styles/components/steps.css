@@ -1,0 +1,22 @@
+/* Steps: the number and the label stand to the side, and the text runs beside them.
+   Where it's narrow, the text drops under its label. */
+@layer ds.components {
+  .ds-steps { container-type: inline-size; display: grid; gap: var(--ds-space-40); margin: 0; padding: 0; list-style: none; }
+  .ds-steps > li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: baseline; row-gap: var(--ds-space-8); }
+  .ds-steps-number { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-inner); background: var(--ds-color-surface); font: var(--ds-text-data); font-variant-numeric: lining-nums; color: var(--ds-color-text-muted); }
+  .ds-steps .ds-prose { grid-column: 1 / -1; }
+  @container (min-width: 600px) {
+    .ds-steps > li { grid-template-columns: 2.75rem minmax(0, 13rem) minmax(0, 1fr); column-gap: 0; }
+    .ds-steps .ds-prose { grid-column: 3; padding-inline-start: var(--ds-space-32); }
+  }
+
+  .ds-step-pill { position: relative; display: inline-flex; align-items: center; gap: var(--ds-space-8); min-height: 32px; margin: 0; padding: 0; padding-inline: 5px var(--ds-space-12); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-inner); background: var(--ds-color-surface); color: var(--ds-color-text-muted); font: var(--ds-text-control); }
+  .ds-step-pill-number { display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 4px; background: var(--ds-color-sunk); font: var(--ds-font-weight-regular) .6875rem/1 var(--ds-font-family-mono); color: inherit; }
+  button.ds-step-pill { background: var(--ds-color-raised); box-shadow: var(--ds-shadow-raised); color: var(--ds-color-text); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--ds-duration-hover) var(--ds-ease-snap), color var(--ds-duration-hover) var(--ds-ease-snap), scale var(--ds-duration-press) var(--ds-ease-snap), translate var(--ds-duration-press) var(--ds-ease-snap); }
+  button.ds-step-pill::after { content: ""; position: absolute; inset: -7px 0; }
+  @media (hover: hover) { button.ds-step-pill:hover { background: var(--ds-color-hover); } }
+  button.ds-step-pill:active { scale: .985; translate: 0 1px; box-shadow: var(--ds-shadow-pressed); }
+  .ds-step-pill[aria-current] { background: var(--ds-color-raised); box-shadow: var(--ds-shadow-raised); color: var(--ds-color-accent); }
+  @media (prefers-reduced-motion: reduce) { button.ds-step-pill:active { scale: none; translate: none; } }
+  @media (forced-colors: active) { .ds-step-pill[aria-current] { border-color: Highlight; outline: 1px solid Highlight; } }
+}

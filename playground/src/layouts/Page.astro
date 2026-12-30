@@ -1,0 +1,27 @@
+---
+// The page every fixture and example sits on.
+import '../../../src/styles/index.css';
+import '../../../src/styles/base.css';
+import '../../../src/styles/fonts.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props { title: string; dir?: 'ltr' | 'rtl'; router?: boolean }
+const { title, dir, router = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en" dir={dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{title}</title>
+  <link rel="icon" href="data:," />
+  {router && <ClientRouter />}
+</head>
+<body>
+  <main id="main"><h1>{title}</h1><slot /></main>
+  <style>
+    main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-40); max-width: var(--ds-width-read); margin-inline: auto; padding: var(--ds-space-40) var(--ds-space-gutter); }
+  </style>
+</body>
+</html>

@@ -1,0 +1,10 @@
+---
+import { Dialog, Button, Field } from '../../../src/index';
+---
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+  <Dialog button="Delete" size="sm" title="Delete this draft?" id="delete">
+    <p>It can’t be undone.</p>
+    <form slot="footer" method="dialog"><Button type="submit" value="cancel" variant="soft">Keep it</Button><Button type="submit" value="delete" variant="danger">Delete</Button></form>
+  </Dialog>
+  <Dialog button="Rename" title="Rename" dismissible={false} id="rename"><form method="dialog"><Field label="Name" name="name" value="Draft 2" /></form></Dialog>
+</div>

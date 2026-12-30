@@ -1,0 +1,8 @@
+---
+import { RadioGroup, Button } from '../../../src/index';
+---
+<form style="display:grid;gap:24px;justify-items:start">
+  <RadioGroup label="Plan" name="plan" description="You can change it later." value="team" options={[{ value: 'free', label: 'Free' }, { value: 'team', label: 'Team', description: 'Up to 10 people' }, { value: 'big', label: 'Enterprise', disabled: true }]} />
+  <RadioGroup label="Size" name="size" orientation="horizontal" required options={[{ value: 's', label: 'Small' }, { value: 'm', label: 'Medium' }, { value: 'l', label: 'Large' }]} />
+  <Button type="submit">Go on</Button>
+</form>

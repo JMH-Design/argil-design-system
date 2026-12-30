@@ -1,0 +1,66 @@
+/* Popover, DropdownMenu, Tooltip and Definition: cards the browser puts over everything, beside what opened them. Where it
+   can't place them (no anchor positioning), they open in the middle of the window. */
+/* The last resort for a card with no room beside its button: the middle of the window, still under or over it. */
+@position-try --ds-below { position-area: block-end span-all; justify-self: center; margin-inline: 16px; }
+@position-try --ds-above { position-area: block-start span-all; justify-self: center; margin-inline: 16px; }
+@layer ds.components {
+  .ds-popover, .ds-tooltip-card { box-sizing: border-box; max-width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--ds-color-border); background: var(--ds-color-raised); }
+  .ds-popover { --ds-ground: var(--ds-color-raised); min-width: 180px; padding: var(--ds-space-12); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-popup); color: var(--ds-color-text-muted); font: var(--ds-text-control); }
+  /* It's raised itself, so what's lit in it is a step lighter. */
+  .ds-popover .ds-nav-link { min-height: var(--ds-control-tap); }
+  .ds-popover .ds-nav-link:is(:hover, [aria-current]) { border-color: transparent; background: var(--ds-color-hover); box-shadow: none; }
+  .ds-popover .ds-nav-link small { color: var(--ds-color-text-muted); }
+
+  /* It settles toward its button: down onto one under it, up onto one over it. */
+  .ds-popover, .ds-tooltip-card { --off: -4px; opacity: 0; translate: 0 var(--off); transition: opacity var(--ds-duration-exit) var(--ds-ease-exit), translate var(--ds-duration-exit) var(--ds-ease-exit), overlay var(--ds-duration-exit) allow-discrete, display var(--ds-duration-exit) allow-discrete; }
+  :is(.ds-popover, .ds-tooltip-card):popover-open { opacity: 1; translate: none; transition: opacity var(--ds-duration-press) var(--ds-ease-snap), translate var(--ds-duration-move) var(--ds-ease-snap), overlay var(--ds-duration-move) allow-discrete, display var(--ds-duration-move) allow-discrete; }
+  @starting-style { :is(.ds-popover, .ds-tooltip-card):popover-open { opacity: 0; translate: 0 var(--off); } }
+  :is(.ds-popover, .ds-tooltip-card)[data-placement^="top"] { --off: 4px; }
+
+  @supports (position-area: block-end) {
+    .ds-popover, .ds-tooltip-card { inset: auto; margin: var(--ds-space-8) var(--ds-space-16); position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --ds-below, --ds-above; }
+    /* The margin keeps it 16px inside the window. There's none at the edge that lines up with the button. Never an offset
+       here: with one, the browser stops moving the card to fit. */
+    :is(.ds-popover, .ds-tooltip-card)[data-placement$="-start"] { margin-inline-start: 0; }
+    :is(.ds-popover, .ds-tooltip-card)[data-placement$="-end"] { margin-inline-end: 0; }
+    :is(.ds-popover, .ds-tooltip-card)[data-placement="bottom"] { position-area: block-end; }
+    :is(.ds-popover, .ds-tooltip-card)[data-placement="bottom-start"] { position-area: block-end span-inline-end; }
+    :is(.ds-popover, .ds-tooltip-card)[data-placement="bottom-end"] { position-area: block-end span-inline-start; }
+    :is(.ds-popover, .ds-tooltip-card)[data-placement="top"] { position-area: block-start; }
+    :is(.ds-popover, .ds-tooltip-card)[data-placement="top-start"] { position-area: block-start span-inline-end; }
+    :is(.ds-popover, .ds-tooltip-card)[data-placement="top-end"] { position-area: block-start span-inline-start; }
+  }
+
+  /* A sheet. The page behind it holds still. Only the root: hidden on body too, body would scroll, and drop a pinned header. */
+  .ds-popover-sheet { --off: 0px; --ds-ground: var(--ds-color-background); inset: var(--ds-sheet-top, 0px) 0 0; width: auto; max-width: none; height: auto; max-height: none; margin: 0; padding: var(--ds-space-8) var(--ds-space-gutter) max(var(--ds-space-32), env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: var(--ds-color-background); box-shadow: none; }
+  @supports (anchor-name: --a) { .ds-popover-sheet { top: max(0px, anchor(bottom, 0px)); } }
+  html:has(.ds-popover-sheet:popover-open) { overflow: hidden; }
+
+  .ds-menu { display: inline-block; }
+  .ds-menu-list { isolation: isolate; padding: var(--ds-space-6); border-radius: calc(var(--ds-radius-inner) + var(--ds-space-6)); }
+  /* The block follows the pointer and the arrow keys. */
+  .ds-menu-list > .ds-block { border-color: transparent; background: var(--ds-color-hover); box-shadow: none; transition-duration: var(--ds-duration-hover); }
+  .ds-menu-list > .ds-separator { margin: var(--ds-space-6) var(--ds-space-12); }
+  .ds-menu-item { --ds-focus-offset: -2px; display: flex; align-items: center; width: 100%; min-height: var(--ds-control-md); margin: 0; padding: var(--ds-space-6) var(--ds-space-12); border: 0; border-radius: var(--ds-radius-inner); background: none; color: var(--ds-color-text); font: var(--ds-text-control); text-align: start; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ds-menu-list:not([data-block]) > .ds-menu-item:focus { background: var(--ds-color-hover); }
+  .ds-menu-item-danger { color: var(--ds-color-danger); }
+  .ds-menu-item[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+  @media (pointer: coarse) { .ds-menu-item { min-height: var(--ds-control-tap); } }
+
+  .ds-tooltip { display: inline-flex; vertical-align: middle; }
+  .ds-tooltip-card { width: max-content; max-width: min(280px, calc(100vw - 32px)); padding: var(--ds-space-6) var(--ds-space-12); border-radius: var(--ds-radius-inner); color: var(--ds-color-text); font: var(--ds-text-meta); text-align: center; }
+
+  .ds-definition { display: inline; }
+  .ds-term { text-decoration: underline dotted var(--ds-color-border-strong) 1px; text-underline-offset: .2em; cursor: help; border-radius: var(--ds-radius-sm); transition: color var(--ds-duration-hover) var(--ds-ease-snap), text-decoration-color var(--ds-duration-hover) var(--ds-ease-snap); }
+  .ds-term:hover { color: var(--ds-color-text); }
+  /* Open, the word is green, like anything that's on. */
+  .ds-term[aria-expanded="true"] { color: var(--ds-color-accent); }
+  .ds-definition-card { width: 340px; padding: var(--ds-space-16) var(--ds-space-20); font: var(--ds-font-weight-regular) var(--ds-font-size-body)/var(--ds-font-leading-body) var(--ds-font-family-reading); font-style: normal; letter-spacing: normal; text-align: start; }
+  .ds-definition-card > * { display: block; }
+  .ds-definition-card b { font-weight: var(--ds-font-weight-medium); color: var(--ds-color-text); }
+  .ds-definition-card i { margin-inline-start: var(--ds-space-6); font-weight: var(--ds-font-weight-regular); color: var(--ds-color-text-subtle); }
+
+  /* Without scripts, pointing at it or reaching it with Tab still opens it. */
+  @media (scripting: none) { :is(.ds-tooltip, .ds-definition):is(:hover, :focus-within) > [popover] { display: block; position: fixed; z-index: var(--ds-layer-tooltip); opacity: 1; translate: none; } }
+  @media (forced-colors: active) { .ds-menu-item:focus { outline: 1px solid Highlight; outline-offset: -1px; } }
+}

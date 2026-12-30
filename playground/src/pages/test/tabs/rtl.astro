@@ -1,0 +1,7 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { Tabs } from '../../../../../src/index';
+---
+<Page title="Tabs, right to left" dir="rtl">
+  <Tabs id="rtl" label="Set" items={[{ id: 'a', label: 'One' }, { id: 'b', label: 'Two' }, { id: 'c', label: 'Three' }]}><p slot="a">1</p><p slot="b">2</p><p slot="c">3</p></Tabs>
+</Page>

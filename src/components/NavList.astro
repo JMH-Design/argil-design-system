@@ -1,0 +1,42 @@
+---
+// Links to places, a line each, with the one you're at lit: a sidebar, or "On this page".
+//   <NavList label="Guides" items={[{ href: '/color/', label: 'Color' }]} current="/color/" />
+//   <NavList label="On this page" spy variant="line" items={[{ href: '#why', label: 'Why' }]} />
+// Styles: styles/components/nav-list.css. Script, for `spy` alone: elements/nav-list.ts.
+import type { HTMLAttributes } from 'astro/types';
+import { uid } from '../lib/uid';
+
+export interface Item {
+  href: string;
+  label: string;
+  /** Small print at the end of the line, such as a count. */
+  note?: string;
+}
+export interface Props extends HTMLAttributes<'nav'> {
+  items: Item[];
+  /** The href of the page you're on. */
+  current?: string;
+  /** For links to parts of this page: lights the one you're reading as you scroll. */
+  spy?: boolean;
+  /** block: the lit one sits on a block. line: they hang on a hairline, which brightens beside the lit one. */
+  variant?: 'block' | 'line';
+  /** Names it, over the list and for screen readers. */
+  label: string;
+  /** Keeps the label for screen readers only. */
+  hideLabel?: boolean;
+}
+
+const { items, current, spy = false, variant = 'block', label, hideLabel = false, class: className, 'class:list': classList, ...rest } = Astro.props;
+const id = uid('ds-nav');
+const Spy = spy ? 'ds-nav-list' : Fragment;
+---
+<nav class:list={['ds-nav', `ds-nav-${variant}`, className, classList]} aria-labelledby={id} {...rest}>
+  <Spy>
+    <p class:list={['ds-label', 'ds-nav-label', hideLabel && 'ds-visually-hidden']} id={id}>{label}</p>
+    <ul role="list">{items.map((i) => <li><a class="ds-nav-link" href={i.href} aria-current={i.href === current ? 'page' : undefined}><span>{i.label}</span>{i.note && <small>{i.note}</small>}</a></li>)}</ul>
+  </Spy>
+</nav>
+
+<script>
+  import '../elements/nav-list';
+</script>

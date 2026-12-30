@@ -1,0 +1,29 @@
+---
+// A few words about a control, shown when it's pointed at or reached with Tab. Never the only place something's said: a
+// finger can't open it.
+//   <Tooltip text="Copy link"><IconButton label="Copy link">…</IconButton></Tooltip>
+// What's inside has to be a control, so that the keyboard can reach it. For a word's meaning, use Definition.
+// Styles: styles/components/popover.css. Script: elements/tooltip.ts.
+import type { HTMLAttributes } from 'astro/types';
+import { joinStyle } from '../lib/style';
+import { uid } from '../lib/uid';
+
+export interface Props extends HTMLAttributes<'span'> {
+  /** What it says. */
+  text: string;
+  /** Where it sits. Where there's no room, it flips. */
+  placement?: 'top' | 'bottom';
+}
+export interface Slots {
+  /** The control. */
+  default: string;
+}
+
+const { text, placement = 'top', style, class: className, 'class:list': classList, ...rest } = Astro.props;
+const id = uid('ds-tooltip');
+---
+<ds-tooltip class:list={['ds-tooltip', className, classList]} style={joinStyle({ 'anchor-name': `--${id}` }, style)} {...rest}><slot /><span class="ds-tooltip-card" id={id} role="tooltip" popover="manual" data-placement={placement} style={`position-anchor:--${id}`}>{text}</span></ds-tooltip>
+
+<script>
+  import '../elements/tooltip';
+</script>

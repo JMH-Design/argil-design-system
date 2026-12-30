@@ -1,0 +1,40 @@
+---
+// Code, colored when the site is built, with line numbers and a Copy button.
+//   <CodeBlock lang="css" file="styles/site.css" code={css} />
+// The numbers aren't copied or selected. Styles: styles/components/code.css. Script, to copy: elements/code.ts.
+import type { ComponentProps, HTMLAttributes } from 'astro/types';
+import { Code } from 'astro:components';
+import type { ShikiTransformer } from 'shiki';
+import Button from './Button.astro';
+import { codeTheme } from '../lib/code-theme';
+
+export interface Props extends Omit<HTMLAttributes<'div'>, 'lang'> {
+  /** The code, as text. */
+  code: string;
+  /** What it's written in: any language Astro's Code knows. */
+  lang?: ComponentProps<typeof Code>['lang'];
+  /** The file it's from, shown in the bar in place of the language. */
+  file?: string;
+  /** Its name for screen readers. Left out, it's the file or the language. */
+  label?: string;
+  /** Numbers the lines. Off for a line or two. */
+  numbers?: boolean;
+  /** The button's words, in your language. */
+  labels?: { copy?: string; copied?: string; selected?: string };
+}
+
+const { code, lang = 'astro', file, label, numbers = true, labels, class: className, 'class:list': classList, style, ...rest } = Astro.props;
+const { copy = 'Copy', copied = 'Copied', selected = 'Selected' } = labels ?? {};
+const text = code.replace(/^\n+|\s+$/g, '');
+const name = file ?? (typeof lang === 'string' ? lang : lang.name ?? '');
+// The box, its scrolling and its ground are ours, so the highlighter's own go.
+const plain: ShikiTransformer = { pre(node) { delete node.properties.style; } };
+---
+<ds-code class:list={['ds-code', numbers && 'ds-code-numbers', className, classList]} style={style} data-copied={copied} data-selected={selected} {...rest}>
+  <div class="ds-code-bar"><span class="ds-code-name">{name}</span><Button variant="soft" size="sm" class="ds-code-copy">{copy}</Button><span class="ds-visually-hidden" role="status"></span></div>
+  <Code code={text} lang={lang} theme={codeTheme} transformers={[plain]} role="region" aria-label={label ?? name} style={`--digits:${String(text.split('\n').length).length}ch`} />
+</ds-code>
+
+<script>
+  import '../elements/code';
+</script>

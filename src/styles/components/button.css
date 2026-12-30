@@ -1,0 +1,81 @@
+/* Button, IconButton, Spinner and SkipLink. Every edge is a real border, even one you can't see: high-contrast mode
+   draws borders and drops fills. */
+@layer ds.components {
+  .ds-button {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-8); min-height: var(--ds-control-md); margin: 0; padding: 0 var(--ds-space-16);
+    border: 1px solid transparent; border-radius: var(--ds-radius-md); background: var(--fill, none); color: var(--ink); font: var(--ds-text-control-strong); text-decoration: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--ds-duration-hover) var(--ds-ease-snap), border-color var(--ds-duration-hover) var(--ds-ease-snap), color var(--ds-duration-hover) var(--ds-ease-snap), box-shadow var(--ds-duration-hover) var(--ds-ease-snap), scale var(--ds-duration-press) var(--ds-ease-snap), translate var(--ds-duration-press) var(--ds-ease-snap);
+  }
+  .ds-button:not(.ds-button-text) { box-shadow: var(--ds-shadow-raised); }
+  .ds-button-fill { --fill: var(--ds-color-primary); --ink: var(--ds-color-on-primary); }
+  .ds-button-soft { --fill: var(--ds-color-raised); --ink: var(--ds-color-text); border-color: var(--ds-color-border); }
+  /* A tint and not a solid, so it doesn't outshine the main button beside it. */
+  .ds-button-danger { --fill: var(--ds-color-danger-subtle); --ink: var(--ds-color-danger); }
+  .ds-button-text { --ink: var(--ds-color-text-muted); min-height: 0; padding: 0; border: 0; border-radius: var(--ds-radius-sm); }
+  .ds-button-sm:not(.ds-button-text) { min-height: var(--ds-control-sm); padding-inline: var(--ds-space-12); border-radius: var(--ds-radius-inner); }
+  @media (hover: hover) {
+    .ds-button-fill:hover { background: color-mix(in srgb, var(--fill) 90%, var(--ds-color-background)); }
+    .ds-button-soft:hover { background: var(--ds-color-hover); }
+    .ds-button-danger:hover { background: color-mix(in srgb, var(--ds-color-danger) 18%, transparent); }
+    .ds-button-text:hover { color: var(--ds-color-text); }
+    /* The icon leans the way it points. */
+    .ds-button:hover [data-icon$="-right"] { translate: 2px 0; }
+    .ds-button:hover [data-icon$="-left"] { translate: -2px 0; }
+    .ds-button:hover [data-icon="arrow-down"] { translate: 0 2px; }
+    .ds-button:hover [data-icon="arrow-up-right"] { translate: 1px -1px; }
+  }
+  .ds-button [data-icon] { transition: translate var(--ds-duration-move) var(--ds-ease-snap); }
+  /* A press pushes it down into the page. */
+  .ds-button:not(.ds-button-text):active { scale: .985; translate: 0 1px; box-shadow: var(--ds-shadow-pressed); }
+  /* A toggle that's on stays down, and its words say so. */
+  .ds-button-soft[aria-pressed="true"] { background: var(--ds-color-sunk); color: var(--ds-color-accent); box-shadow: var(--ds-shadow-pressed); }
+  /* What a finger can hit is 44px tall, whatever the size. */
+  .ds-button::after { content: ""; position: absolute; inset: -3px 0; }
+  .ds-button-text::after { inset: -12px -4px; }
+  .ds-button-sm:not(.ds-button-text)::after { inset: -9px 0; }
+  .ds-button:is(:disabled, [aria-disabled="true"]) { opacity: .5; scale: none; translate: none; cursor: not-allowed; pointer-events: none; }
+  /* Busy isn't off: its words are news, so they stay readable. */
+  .ds-button[aria-busy="true"]:not(.ds-button-text) { opacity: 1; border-color: var(--ds-color-border); background: var(--ds-color-raised); color: var(--ds-color-text); }
+
+  .ds-icon-button {
+    position: relative; flex: none; display: inline-grid; place-items: center; width: var(--ds-control-md); height: var(--ds-control-md); margin: 0; padding: 0; border: 1px solid transparent; border-radius: var(--ds-radius-md);
+    background: none; color: var(--ds-color-text-muted); font-size: 1.25rem; line-height: 1; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: color var(--ds-duration-hover) var(--ds-ease-snap), background-color var(--ds-duration-hover) var(--ds-ease-snap), scale var(--ds-duration-press) var(--ds-ease-snap), translate var(--ds-duration-press) var(--ds-ease-snap);
+  }
+  .ds-icon-button::after { content: ""; position: absolute; inset: -3px; }
+  .ds-icon-button > svg { display: block; width: 1em; height: 1em; }
+  .ds-icon-button-solid { border-color: var(--ds-color-border); background: var(--ds-color-raised); color: var(--ds-color-text); box-shadow: var(--ds-shadow-raised); }
+  .ds-icon-button-glass { background: var(--ds-color-glass); color: var(--ds-color-text); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .ds-icon-button-sm { width: 32px; height: 32px; border-radius: var(--ds-radius-inner); font-size: 1.125rem; }
+  .ds-icon-button-sm::after { inset: -7px; }
+  @media (hover: hover) { .ds-icon-button:hover { background: var(--ds-color-raised); color: var(--ds-color-text); } .ds-icon-button-solid:hover { background: var(--ds-color-hover); } }
+  .ds-icon-button:active { scale: .97; translate: 0 1px; }
+  .ds-icon-button:is(:disabled, [aria-disabled="true"]) { opacity: .5; scale: none; cursor: not-allowed; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { :is(.ds-button, .ds-icon-button):active { scale: none; translate: none; } .ds-button:hover [data-icon] { translate: none; } }
+
+  /* Four blocks, and a light that goes round them. One element draws all four, itself and three shadows, so a busy button
+     can have it in its icon's place with nothing added to the page. It slows down with reduced motion, and doesn't stop:
+     still, it would say that nothing's happening. */
+  .ds-spinner { display: inline-block; vertical-align: middle; line-height: 0; }
+  .ds-spinner::before, .ds-button[aria-busy="true"]::before {
+    --on: var(--ds-color-accent); --mid: color-mix(in srgb, var(--on) 50%, transparent); --off: color-mix(in srgb, var(--on) 18%, transparent); --step: calc(var(--size, 1em) * .56);
+    content: ""; flex: none; display: inline-block; width: calc(var(--size, 1em) * .44); height: calc(var(--size, 1em) * .44); margin: 0 var(--step) var(--step) 0; border-radius: 26%; animation: ds-blocks .96s linear infinite;
+  }
+  .ds-spinner-sm { --size: 16px; }
+  .ds-spinner-md { --size: 24px; }
+  .ds-spinner-lg { --size: 40px; }
+  .ds-button[aria-busy="true"] > [data-icon] { display: none; }
+  /* Its own place, then the one beside it, across from it and under it. */
+  @keyframes ds-blocks {
+    0%, 100% { background: var(--on); box-shadow: var(--step) 0 var(--off), var(--step) var(--step) var(--off), 0 var(--step) var(--mid); }
+    25% { background: var(--mid); box-shadow: var(--step) 0 var(--on), var(--step) var(--step) var(--off), 0 var(--step) var(--off); }
+    50% { background: var(--off); box-shadow: var(--step) 0 var(--mid), var(--step) var(--step) var(--on), 0 var(--step) var(--off); }
+    75% { background: var(--off); box-shadow: var(--step) 0 var(--off), var(--step) var(--step) var(--mid), 0 var(--step) var(--on); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-spinner::before, .ds-button[aria-busy="true"]::before { animation-duration: 4s; } }
+
+  .ds-skip-link { position: fixed; z-index: var(--ds-layer-tooltip); inset-block-start: var(--ds-space-12); inset-inline-start: var(--ds-space-16); padding: var(--ds-space-12) var(--ds-space-20); border-radius: var(--ds-radius-md); background: var(--ds-color-primary); color: var(--ds-color-on-primary); font: var(--ds-text-control-strong); text-decoration: none; }
+  .ds-skip-link:not(:focus) { opacity: 0; pointer-events: none; translate: 0 -200%; }
+
+  @media (forced-colors: active) { .ds-button-soft[aria-pressed="true"] { border-color: Highlight; outline: 1px solid Highlight; } :is(.ds-spinner, .ds-button[aria-busy="true"])::before { --on: CanvasText; forced-color-adjust: none; } .ds-skip-link { border: 1px solid; } }
+}

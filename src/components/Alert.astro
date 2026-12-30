@@ -1,0 +1,32 @@
+---
+// A message about what's on the page: something went wrong, something's worth knowing.
+//   <Alert variant="danger" title="Couldn’t save">Check your connection, then try again.</Alert>
+// One that's there from the start needs nothing more. One your script adds should be announced: role="status", or
+// role="alert" if it can't wait. Styles: styles/components/alert.css.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+export interface Props extends Omit<HTMLAttributes<'div'>, 'title'> {
+  /** What kind of news it is. */
+  variant?: 'info' | 'success' | 'warning' | 'danger';
+  /** The news, in a few words. */
+  title: string;
+  /** The title's element: a heading when it belongs in the page's outline. */
+  titleAs?: 'p' | 'h2' | 'h3' | 'h4';
+}
+export interface Slots {
+  /** What to do about it. */
+  default?: string;
+  /** Your own icon, in place of the variant's. */
+  icon?: string;
+  /** A button or a link, at the end. */
+  action?: string;
+}
+
+const { variant = 'info', title, titleAs: Title = 'p', class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<div class:list={['ds-alert', `ds-alert-${variant}`, className, classList]} {...rest}>
+  <span class="ds-alert-icon"><slot name="icon"><Icon name={variant} /></slot></span>
+  <div class="ds-alert-text"><Title class="ds-alert-title">{title}</Title>{Astro.slots.has('default') && <div class="ds-alert-body"><slot /></div>}</div>
+  {Astro.slots.has('action') && <div class="ds-alert-action"><slot name="action" /></div>}
+</div>

@@ -1,0 +1,35 @@
+---
+// A small box beside the button that opens it: a few links, a few settings. The page stays usable behind it. The browser
+// closes it on Esc or a press elsewhere. No script.
+//   <Popover button="Rivers" placement="bottom-start"><NavList label="Rivers" items={rivers} /></Popover>
+// As a sheet it's as wide as the window, and runs from under its button to the bottom of the screen: for a phone's menu.
+// To start it under a whole header, name the header in CSS (anchor-name: --header) and point the sheet at it:
+//   <Popover variant="sheet" id="menu" label="Menu" style="position-anchor:--header">…</Popover>
+// Where a browser has no anchor positioning, a sheet starts at --ds-sheet-top.
+// A button of your own can open it, if you give it an id: <Button popovertarget="my-popover">
+// Styles: styles/components/popover.css.
+import type { HTMLAttributes } from 'astro/types';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { joinStyle } from '../lib/style';
+import { uid } from '../lib/uid';
+
+export interface Props extends Omit<HTMLAttributes<'div'>, 'popover'> {
+  /** Draws the button that opens it, with these words. */
+  button?: string;
+  /** Names it for screen readers, when what's inside has no name of its own. */
+  label?: string;
+  /** card: a small box beside its button. sheet: as wide as the window, down to its foot, with the page behind held still. */
+  variant?: 'card' | 'sheet';
+  /** Where a card sits. start and end line up with the button's edges. Where there's no room, it flips. */
+  placement?: 'bottom-start' | 'bottom' | 'bottom-end' | 'top-start' | 'top' | 'top-end';
+}
+export interface Slots {
+  /** What's in it. */
+  default: string;
+}
+
+const { button, label, variant = 'card', placement = 'bottom-start', id = uid('ds-popover'), style, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+{button && <Button variant="soft" popovertarget={id} style={`anchor-name:--${id}`}>{button}<Icon slot="icon-end" name="chevron-down" /></Button>}
+<div id={id} popover="auto" class:list={['ds-popover', variant === 'sheet' && 'ds-popover-sheet', className, classList]} data-placement={variant === 'sheet' ? undefined : placement} role={label ? 'dialog' : undefined} aria-label={label} style={joinStyle({ 'position-anchor': button ? `--${id}` : undefined }, style)} {...rest}><slot /></div>

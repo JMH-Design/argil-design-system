@@ -1,0 +1,14 @@
+---
+// Several lines to type in. It grows with what's typed where the browser can do that, and can be dragged taller elsewhere.
+// Styles: styles/components/field.css.
+//   <Textarea name="notes" aria-label="Notes" rows={5} />
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'textarea'> {
+  /** How many lines tall it starts. */
+  rows?: number;
+}
+
+const { rows = 3, value, class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<textarea rows={rows} class:list={['ds-input', 'ds-textarea', className, classList]} {...rest}>{value}</textarea>

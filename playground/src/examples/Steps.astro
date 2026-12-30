@@ -1,0 +1,5 @@
+---
+import { Steps } from '../../../src/index';
+---
+<Steps level={2} items={[{ label: 'Listen', text: 'Pull the research together, and write down what people said, not what we heard.' }, { label: 'Draft', text: 'Make the smallest thing that could be wrong.' }, { label: 'Test', text: 'Find out.' }]} />
+<Steps level={2} items={[{ label: 'With more in it', why: 'A function drew this.' }]}>{(s: { why: string }) => <p><b>{s.why}</b></p>}</Steps>

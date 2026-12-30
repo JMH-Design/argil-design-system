@@ -1,0 +1,29 @@
+---
+// How far along something is: an upload, a long form. When there's no telling, use a Spinner.
+//   <Progress label="Uploading" value={64} />
+// In script: progress.value = 80. The blocks, the number and what a screen reader says all follow.
+// `class`, `style` and other attributes go on the box around it.
+// Styles: styles/components/progress.css. Script: elements/progress.ts.
+import type { HTMLAttributes } from 'astro/types';
+import { uid } from '../lib/uid';
+
+export interface Props extends HTMLAttributes<'div'> {
+  /** What's under way: "Uploading". */
+  label: string;
+  /** How much is done, 0 to 100. */
+  value?: number;
+  /** Keeps the label and the number for screen readers only. */
+  hideLabel?: boolean;
+}
+
+const { label, value = 0, hideLabel = false, class: className, 'class:list': classList, ...rest } = Astro.props;
+const id = uid('ds-progress'), done = Math.round(Math.min(100, Math.max(0, value))), BLOCKS = 24;
+---
+<ds-progress class:list={['ds-progress', className, classList]} {...rest}>
+  <div class:list={['ds-progress-words', hideLabel && 'ds-visually-hidden']}><span id={id}>{label}</span><span class="ds-progress-number" aria-hidden="true">{done}%</span></div>
+  <div class="ds-progress-blocks" role="progressbar" aria-labelledby={id} aria-valuemin="0" aria-valuemax="100" aria-valuenow={done} style={`--done:${done}`}>{Array.from({ length: BLOCKS }, (_, i) => <i style={`--i:${i}`} />)}</div>
+</ds-progress>
+
+<script>
+  import '../elements/progress';
+</script>

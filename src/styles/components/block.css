@@ -1,0 +1,8 @@
+/* The block that slides under what's chosen. Its host holds it, and keeps it behind the words. Script: elements/block.ts. */
+@layer ds.components {
+  .ds-block { position: absolute; z-index: -1; top: 0; left: 0; border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-inner); background: var(--ds-color-raised); box-shadow: var(--ds-shadow-raised); pointer-events: none; transition: translate var(--ds-duration-move) var(--ds-ease-snap), width var(--ds-duration-move) var(--ds-ease-snap), height var(--ds-duration-move) var(--ds-ease-snap); }
+  /* Nothing chosen, or nowhere to be yet. */
+  :not([data-block]) > .ds-block { opacity: 0; }
+  /* High-contrast mode drops fills, so there the chosen item has its own edge. */
+  @media (forced-colors: active) { .ds-block { display: none; } }
+}

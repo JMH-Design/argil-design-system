@@ -1,0 +1,29 @@
+---
+// A word or two on a small block: a status, a count, a topic. With `href` it opens what it's about.
+//   <Badge variant="success" dot>Live</Badge>
+// Color never says it alone: the words have to. For a row of topics, use Tags. Styles: styles/components/badge.css.
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'a'> {
+  /** What it's saying. neutral names something; the rest are statuses. */
+  variant?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  /** A dot before the words, in the variant's color. */
+  dot?: boolean;
+  /** What it opens. */
+  href?: string | URL | null;
+  /** Opens the link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
+  /** How that's said, in your language. */
+  newTabLabel?: string;
+}
+export interface Slots {
+  /** Its words. */
+  default: string;
+  /** An icon before them. */
+  icon?: string;
+}
+
+const { variant = 'neutral', dot = false, href, newTab = false, newTabLabel = 'opens in a new tab', class: className, 'class:list': classList, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class:list={['ds-badge', `ds-badge-${variant}`, className, classList]} href={href || undefined} {...(href && newTab ? { target: '_blank', rel: 'noopener' } : {})} {...rest}>{dot && <span class="ds-badge-dot" aria-hidden="true" />}<slot name="icon" /><slot />{href && newTab && <span class="ds-visually-hidden"> ({newTabLabel})</span>}</Tag>

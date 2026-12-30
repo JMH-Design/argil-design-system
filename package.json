@@ -1,0 +1,85 @@
+{
+  "name": "argil-design-system",
+  "version": "0.1.0",
+  "description": "Argil, a dark, accessible design system for reading and writing, built for Astro.",
+  "keywords": [
+    "argil",
+    "astro",
+    "astro-component",
+    "withastro",
+    "design-system",
+    "ui",
+    "components",
+    "dark",
+    "accessible",
+    "design-tokens"
+  ],
+  "license": "MIT",
+  "author": "JMH-Design",
+  "homepage": "https://jmh-design.github.io/argil-design-system/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JMH-Design/argil-design-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JMH-Design/argil-design-system/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "src",
+    "tokens",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./src/elements/*.ts",
+    "**/*.astro"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/index.css",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./base.css": "./src/styles/base.css",
+    "./fonts.css": "./src/styles/fonts.css",
+    "./tokens/foundation.json": "./tokens/foundation.tokens.json",
+    "./tokens/dark.json": "./tokens/dark.tokens.json"
+  },
+  "scripts": {
+    "dev": "astro dev --root playground",
+    "build": "astro build --root playground",
+    "tokens": "node scripts/build-tokens.mjs",
+    "test": "node --test 'test/*.test.mjs'",
+    "check:tokens": "node scripts/build-tokens.mjs --check",
+    "check:types": "astro check",
+    "check": "npm run check:tokens && npm test && npm run check:types && npm run build && npm run build:storybook && npm run test:browser",
+    "test:browser": "node --test --test-concurrency=4 'test/browser/*.test.mjs'",
+    "storybook": "storybook dev -p 6016 --no-open --ci",
+    "build:storybook": "storybook build --disable-telemetry -o storybook-static"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@storybook-astro/framework": "^2.2.0",
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/builder-vite": "^11.1.2",
+    "astro": "^7.5.4",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35",
+    "storybook": "^11.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
+  }
+}

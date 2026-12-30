@@ -1,0 +1,11 @@
+/* Progress: a row of blocks that fill one by one. */
+@layer ds.components {
+  .ds-progress { display: block; min-width: 0; }
+  .ds-progress-words { display: flex; justify-content: space-between; gap: var(--ds-space-16); margin-bottom: var(--ds-space-8); font: var(--ds-text-control); color: var(--ds-color-text-muted); }
+  .ds-progress-number { font: var(--ds-text-data); font-variant-numeric: tabular-nums; }
+  .ds-progress-blocks { --count: 24; display: flex; gap: 3px; }
+  /* Each works out its own share: all, none, or for the one it has reached, a part. */
+  .ds-progress-blocks > i { --lit: clamp(0, var(--done) / 100 * var(--count) - var(--i), 1); flex: 1; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--ds-color-accent) calc(var(--lit) * 78%), var(--ds-color-raised)); transition: background-color var(--ds-duration-move) var(--ds-ease-snap); }
+  .ds-progress-blocks[aria-valuenow="100"] > i { background: var(--ds-color-accent); }
+  @media (forced-colors: active) { .ds-progress-blocks > i { forced-color-adjust: none; border: 1px solid CanvasText; background: color-mix(in srgb, Highlight calc(var(--lit) * 100%), Canvas); } }
+}

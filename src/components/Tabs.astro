@@ -1,0 +1,69 @@
+---
+// Tabs: two to five views of one thing, one at a time. Each panel goes in the slot named by its tab's id:
+//   <Tabs label="Delivery" items={[{ id: 'standard', label: 'Standard' }, { id: 'express', label: 'Express' }]}>
+//     <p slot="standard">…</p>
+//     <p slot="express">…</p>
+//   </Tabs>
+// Or one function draws them all, and gets the tab and its place:
+//   <Tabs label="River" items={rivers}>{(river) => <p>{river.length}</p>}</Tabs>
+//
+// Keys: Left and Right move between tabs and open them, Home and End go to the first and last, Tab goes into the panel.
+// A search on the page finds words in a closed panel and opens it, where the browser can. Without scripts, every panel
+// shows, one after another, each under its tab's name.
+// In script: tabs.select('express') opens one, and a `ds-tabs-change` event says which opened ({ detail: { id } }).
+// Styles: styles/components/tabs.css. Script: elements/tabs.ts.
+import type { HTMLAttributes } from 'astro/types';
+import { uid } from '../lib/uid';
+
+export interface Item {
+  /** Its name in code, and its slot's. With `linked`, its #link too. */
+  id: string;
+  /** What the tab says. */
+  label: string;
+  /** Can't be opened. */
+  disabled?: boolean;
+  [extra: string]: unknown;
+}
+export interface Props extends HTMLAttributes<'div'> {
+  /** Names the set for screen readers: "Delivery". */
+  label: string;
+  /** A tab for each panel. */
+  items: Item[];
+  /** The id of the tab that's open first. Left out, it's the first that can be. */
+  selected?: string;
+  /** Puts the open tab in the page's address, so a link to #its-id opens it. Then each id has to be the only one on the page. */
+  linked?: boolean;
+}
+export interface Slots {
+  /** One function that draws every panel. To write each out instead, put it in the slot named by its tab's id. */
+  default?: string;
+}
+
+const { label, items, selected, linked = false, class: className, 'class:list': classList, ...rest } = Astro.props;
+const stop = (why: string): never => { throw new Error(`Tabs "${label}": ${why}`); };
+if (!items?.length) stop('it has no items. Give it at least one: items={[{ id, label }]}.');
+const twice = items.find((t, i) => items.findIndex((o) => o.id === t.id) !== i);
+if (twice) stop(`two tabs have the id "${twice.id}".`);
+const open = selected === undefined ? items.find((t) => !t.disabled)?.id ?? items[0]?.id : items.some((t) => t.id === selected) ? selected : stop(`selected is "${selected}", which isn't one of its tabs.`);
+
+const set = uid('ds-tabs');
+const panels: (Item & { html: string; panel: string })[] = [];
+// One after another, so ids counted out inside them follow the page's order.
+for (const [i, item] of items.entries()) {
+  const own = Astro.slots.has(item.id);
+  if (!own && !Astro.slots.has('default')) stop(`there's no panel for "${item.id}". Put one in slot="${item.id}".`);
+  panels.push({ ...item, html: await Astro.slots.render(own ? item.id : 'default', [item, i]), panel: linked ? item.id : `${set}-${item.id}` });
+}
+---
+<ds-tabs class:list={['ds-tabs', className, classList]} data-linked={linked ? '' : undefined} {...rest}>
+  <div class="ds-tabs-scroll">
+    <div class="ds-tabs-list" role="tablist" aria-label={label}>
+      {panels.map((t) => <button type="button" class="ds-tab" role="tab" id={`${t.panel}-tab`} data-id={t.id} aria-controls={t.panel} aria-selected={t.id === open ? 'true' : 'false'} tabindex={t.id === open ? 0 : -1} disabled={t.disabled}>{t.label}</button>)}
+    </div>
+  </div>
+  {panels.map((t) => <div class="ds-tabs-panel" role="tabpanel" id={t.panel} aria-labelledby={`${t.panel}-tab`} data-label={t.label} tabindex="0" hidden={t.id === open ? undefined : 'until-found'} set:html={t.html} />)}
+</ds-tabs>
+
+<script>
+  import '../elements/tabs';
+</script>

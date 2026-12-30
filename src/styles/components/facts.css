@@ -1,0 +1,19 @@
+/* Facts and Results. */
+@layer ds.components {
+  .ds-facts { margin: 0; }
+  .ds-facts dd { margin: var(--ds-space-4) 0 0; font: var(--ds-font-weight-medium) var(--ds-font-size-body)/var(--ds-font-leading-body) var(--ds-font-family-reading); color: var(--ds-color-text); }
+  .ds-facts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: var(--ds-space-24); padding-top: var(--ds-space-20); border-top: 1px solid var(--ds-color-border); }
+  .ds-facts-wrap { display: flex; flex-wrap: wrap; gap: var(--ds-space-16) var(--ds-space-40); }
+  .ds-facts-list { container-type: inline-size; border-top: 1px solid var(--ds-color-border); }
+  .ds-facts-list > .ds-fact { padding-block: var(--ds-space-16); border-bottom: 1px solid var(--ds-color-border); }
+  .ds-facts-list dd { font-weight: var(--ds-font-weight-regular); color: var(--ds-color-text-muted); }
+  @container (min-width: 480px) { .ds-facts-list > .ds-fact { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: var(--ds-space-20); align-items: baseline; } .ds-facts-list dd { margin: 0; } }
+
+  .ds-results { display: flex; flex-wrap: wrap; gap: var(--ds-space-8); margin: 0; }
+  /* A block for each figure. One left over on a line of its own fills it. */
+  .ds-result { flex: 1 1 150px; min-width: 0; padding: var(--ds-space-16) var(--ds-space-20) var(--ds-space-20); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); background: var(--ds-color-surface); }
+  .ds-card .ds-result { background: var(--ds-color-raised); }
+  .ds-result dd { margin: var(--ds-space-6) 0 0; font: var(--ds-font-weight-title) var(--ds-font-size-h2)/var(--ds-font-leading-title) var(--ds-font-family-reading); letter-spacing: -.015em; color: var(--ds-color-text); font-variant-numeric: lining-nums tabular-nums; }
+  .ds-result small { display: block; margin-top: var(--ds-space-6); font: var(--ds-text-control); letter-spacing: 0; color: var(--ds-color-text-subtle); }
+  .ds-result-highlight dd { color: var(--ds-color-accent); }
+}

@@ -1,0 +1,29 @@
+---
+// A row you press to open what's under it. The browser does the work (<details>): it opens by keyboard, a page search
+// finds its text, and it needs no script. Several in a row join into one box. For reference people look up one piece at a
+// time, not for a story: readers skip what they can't see.
+//   <Accordion label="Shipping" note="3 options" group="faq">…</Accordion>
+// Styles: styles/components/accordion.css.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+export interface Props extends Omit<HTMLAttributes<'details'>, 'name'> {
+  /** What's inside, in a few words. */
+  label: string;
+  /** Small print at the end of the row: a count, a date. */
+  note?: string;
+  /** Starts open. */
+  open?: boolean;
+  /** Of those with the same group, one is open at a time. */
+  group?: string;
+  /** Makes the label a heading of this level, when it belongs in the page's outline. */
+  level?: 2 | 3 | 4 | 5 | 6;
+}
+
+const { label, note, open = false, group, level, class: className, 'class:list': classList, ...rest } = Astro.props;
+const Label = (level ? `h${level}` : 'span') as 'h3';
+---
+<details class:list={['ds-accordion', className, classList]} open={open} name={group} {...rest}>
+  <summary class="ds-accordion-row"><Label class="ds-accordion-label">{label}</Label>{note && <span class="ds-accordion-note">{note}</span>}<Icon name="chevron-down" /></summary>
+  <div class="ds-accordion-body"><slot /></div>
+</details>

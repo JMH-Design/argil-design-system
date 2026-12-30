@@ -1,0 +1,92 @@
+---
+// A row that slides past, one step at a time: swipe, scroll, or use the arrows and dots. It never moves by itself.
+//   <Carousel label="Harbor photos" images={[{ src: photo, alt: '…' }]} ratio="4 / 3" />
+// Or boxes, two at a time where there's room, drawn by one function that gets the item and its place:
+//   <Carousel label="What people say" items={quotes} labels={{ item: 'Quote' }}>{(q) => <Card><Quote {...q} /></Card>}</Carousel>
+// Without scripts it's a strip you scroll. With nowhere to go, there are no arrows or dots.
+// Styles: styles/components/carousel.css. Script: elements/carousel.ts.
+import type { ImageMetadata } from 'astro';
+import type { HTMLAttributes } from 'astro/types';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import Tooltip from './Tooltip.astro';
+import { drawEach } from '../lib/draw';
+import { joinStyle } from '../lib/style';
+
+export interface Photo {
+  /** An imported image, which is made in each size it's needed in, or an address. */
+  src: ImageMetadata | string;
+  /** What's in it. */
+  alt: string;
+  /** The part to keep when it's cropped to the frame, as CSS object-position. */
+  position?: string;
+  /** How wide it's shown, when that isn't the frame's width: a wide picture cropped to a tall frame. */
+  sizes?: string;
+  /** What pressing it opens, and that in words, which show when it's pointed at. */
+  link?: { href: string; label: string; newTab?: boolean };
+}
+export interface Labels {
+  /** What one is called. */
+  item?: string;
+  previous?: string;
+  next?: string;
+  /** Its place. {n} and {count} are filled in; {to} is the last one in view, when there's more than one. */
+  place?: string;
+  places?: string;
+  /** What a screen reader calls the whole thing, and one of its parts. */
+  carousel?: string;
+  slide?: string;
+}
+export interface Props extends HTMLAttributes<'div'> {
+  /** Names the set for screen readers: "Harbor photos". */
+  label: string;
+  /** Pictures, one to a frame. */
+  images?: Photo[];
+  /** In place of images: what each box is drawn from. The function inside draws them. */
+  items?: Record<string, unknown>[];
+  /** The frame's shape for pictures, width / height. */
+  ratio?: string;
+  /** How wide the frame is shown, for picking a file. */
+  sizes?: string;
+  /** Its words, in your language. */
+  labels?: Labels;
+}
+export interface Slots {
+  /** With items: one function that draws every box. With images: the icon on a picture that opens something, in place of the arrow. As a function, it gets the picture and its place. */
+  default?: string;
+}
+
+const { label, images = [], items = [], ratio = '4 / 3', sizes = '(min-width: 760px) 720px, 100vw', labels, style, class: className, 'class:list': classList, ...rest } = Astro.props;
+const words = { item: images.length ? 'Photo' : 'Item', previous: 'Previous', next: 'Next', place: '{n} of {count}', places: '{n} to {to} of {count}', carousel: 'carousel', slide: 'slide', ...labels };
+const boxes = images.length ? [] : await drawEach(Astro.slots, items);
+// One after another, as drawEach does.
+const icons: string[] = [];
+if (Astro.slots.has('default')) for (const [n, p] of images.entries()) icons.push(p.link ? (await Astro.slots.render('default', [p, n])).trim() : '');
+const count = images.length + boxes.length, many = count > 1;
+const place = (n: number) => words.place.replace('{n}', String(n + 1)).replace('{count}', String(count));
+const slide = (n: number) => (many ? { role: 'group' as const, 'aria-roledescription': words.slide, 'aria-label': place(n) } : {});
+---
+<ds-carousel class:list={['ds-carousel', images.length ? 'ds-carousel-frame' : 'ds-carousel-boxes', className, classList]} style={joinStyle({ '--ratio': images.length ? ratio : undefined }, style)} {...(many ? { role: 'group', 'aria-roledescription': words.carousel, 'aria-label': label } : {})} data-place={words.place} data-places={words.places} data-item={words.item} {...rest}>
+  <div class="ds-carousel-strip" {...(many ? { tabindex: 0, role: 'group', 'aria-label': label } : {})}>
+    {images.map((p, n) => (
+      <div class="ds-carousel-photo" {...slide(n)}>
+        {typeof p.src === 'string' ? <img src={p.src} alt={p.alt} loading="lazy" decoding="async" draggable="false" style={p.position && `object-position:${p.position}`} /> : <Image src={p.src} alt={p.alt} widths={[480, 960, 1440]} sizes={p.sizes ?? sizes} loading="lazy" draggable="false" style={p.position && `object-position:${p.position}`} />}
+        {p.link && <Tooltip class="ds-carousel-link" text={p.link.label}><IconButton variant="glass" size="sm" {...p.link}>{icons[n] ? <Fragment set:html={icons[n]} /> : <Icon name="arrow-up-right" />}</IconButton></Tooltip>}
+      </div>
+    ))}
+    {boxes.map((b, n) => <div class="ds-carousel-box" {...slide(n)} set:html={b.html} />)}
+  </div>
+  {many && (
+    <div class="ds-carousel-nav" hidden>
+      <IconButton size="sm" label={`${words.previous}: ${words.item}`} data-step="-1"><Icon name="chevron-left" /></IconButton>
+      {Array.from({ length: count }, (_, n) => <button type="button" class="ds-carousel-dot" data-to={n} aria-label={`${words.item} ${place(n)}`} aria-current={n === 0 ? 'true' : undefined} />)}
+      <IconButton size="sm" label={`${words.next}: ${words.item}`} data-step="1"><Icon name="chevron-right" /></IconButton>
+    </div>
+    <p class="ds-visually-hidden" role="status"></p>
+  )}
+</ds-carousel>
+
+<script>
+  import '../elements/carousel';
+</script>

@@ -1,0 +1,31 @@
+---
+// A word in a sentence, and what it means. Point at it, or press it by mouse, finger or keyboard. Mark a term's first use
+// on a page, not every one.
+//   <p>We wrote <Definition term="Eval" meaning="A test of how well a model does a task.">evals</Definition> first.</p>
+// It's a span with a button's role, because a real button can't wrap onto a second line like the words around it. Screen
+// readers get the meaning with the word, without opening anything.
+// Styles: styles/components/popover.css. Script: elements/definition.ts.
+import type { HTMLAttributes } from 'astro/types';
+import { uid } from '../lib/uid';
+
+export interface Props extends HTMLAttributes<'span'> {
+  /** The word, as a dictionary has it. */
+  term: string;
+  /** What it means, in a sentence. */
+  meaning: string;
+  /** What kind of word it is: "noun". */
+  kind?: string;
+}
+export interface Slots {
+  /** The word as it reads in the sentence, such as a plural. Left out, it's the term. */
+  default?: string;
+}
+
+const { term, meaning, kind, class: className, 'class:list': classList, ...rest } = Astro.props;
+const id = uid('ds-definition');
+---
+<ds-definition class:list={['ds-definition', className, classList]} {...rest}><span class="ds-term" role="button" tabindex="0" aria-expanded="false" aria-describedby={`${id}-meaning`} style={`anchor-name:--${id}`}><slot>{term}</slot></span><span class="ds-popover ds-definition-card" id={id} popover="manual" data-placement="bottom-start" style={`position-anchor:--${id}`}><b>{term}{kind && <i>{kind}</i>}</b><span id={`${id}-meaning`}>{meaning}</span></span></ds-definition>
+
+<script>
+  import '../elements/definition';
+</script>

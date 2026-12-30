@@ -1,0 +1,22 @@
+/* Badge, Tags and Kbd. */
+@layer ds.components {
+  /* Flat, small and with no edge, so it doesn't look like something to press. The color is on the words and the dot. */
+  .ds-badge { --role: var(--ds-color-text-muted); position: relative; display: inline-flex; align-items: center; gap: var(--ds-space-6); max-width: 100%; min-height: 24px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; background: var(--ds-color-surface); color: var(--role); font: var(--ds-text-meta-strong); text-decoration: none; }
+  :is(.ds-card, .ds-dialog, .ds-popover) .ds-badge { background: var(--ds-color-hover); }
+  .ds-badge-accent { --role: var(--ds-color-accent); }
+  .ds-badge-success { --role: var(--ds-color-success); }
+  .ds-badge-warning { --role: var(--ds-color-warning); }
+  .ds-badge-danger { --role: var(--ds-color-danger); }
+  .ds-badge-info { --role: var(--ds-color-info); }
+  .ds-badge-dot { flex: none; border: 3px solid currentColor; border-radius: var(--ds-radius-full); }
+  /* One that opens something is raised, like a button. */
+  a.ds-badge { border-color: var(--ds-color-border); background: var(--ds-color-raised); box-shadow: var(--ds-shadow-raised); transition: background-color var(--ds-duration-hover) var(--ds-ease-snap); }
+  a.ds-badge::after { content: ""; position: absolute; inset: -11px 0; }
+  @media (hover: hover) { a.ds-badge:hover { background: var(--ds-color-hover); } }
+  @media (forced-colors: active) { .ds-badge { border-color: CanvasText; } }
+
+  .ds-tags { display: flex; flex-wrap: wrap; gap: var(--ds-space-6); margin: 0; padding: 0; list-style: none; }
+
+  .ds-kbd { display: inline-block; min-width: 1.75em; padding: 0 var(--ds-space-6); border: 1px solid var(--ds-color-border); border-bottom-width: 2px; border-radius: 5px; background: var(--ds-color-raised); color: var(--ds-color-text); font: var(--ds-text-data); text-align: center; }
+  .ds-keys { display: inline-flex; gap: var(--ds-space-4); font: inherit; }
+}

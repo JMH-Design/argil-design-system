@@ -1,0 +1,18 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { Tabs } from '../../../../../src/index';
+const five = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((label) => ({ id: label.toLowerCase(), label }));
+---
+<Page title="Tabs" router>
+  <a href="/test/tabs/next/" id="next">Next page</a>
+  <Tabs id="plain" class="from-page" data-test="passed" label="Delivery" items={[{ id: 'a', label: 'Standard' }, { id: 'off', label: 'Not yet', disabled: true }, { id: 'b', label: 'Express' }]}>
+    <p slot="a">Only words, nothing to press.</p>
+    <p slot="off">Never seen.</p>
+    <div slot="b"><a href="#x" id="inside">A link inside</a>
+      <Tabs id="nested" label="Inside" items={[{ id: 'a', label: 'One' }, { id: 'b', label: 'Two' }]}><p slot="a">Inner one</p><p slot="b">Inner two</p></Tabs>
+    </div>
+  </Tabs>
+  <Tabs id="linked" linked selected="colors" label="Linked" items={[{ id: 'sizes', label: 'Sizes' }, { id: 'colors', label: 'Colors' }]}><p slot="sizes">Sizes text</p><p slot="colors">Colors text</p></Tabs>
+  <Tabs id="many" label="Days" items={five}>{(d: { label: string }, i: number) => <p>{i + 1}: {d.label}</p>}</Tabs>
+  <style>.from-page { outline: 3px solid rgb(1, 2, 3); }</style>
+</Page>

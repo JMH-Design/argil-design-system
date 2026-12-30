@@ -1,0 +1,5 @@
+---
+import { Carousel, Icon } from '../../../src/index';
+import dunes from '../assets/dunes.png'; import doorway from '../assets/doorway.png'; import sea from '../assets/sea.png';
+---
+<Carousel label="Places" images={[{ src: dunes, alt: 'Dunes at dusk' }, { src: doorway, alt: 'A lit doorway', position: '50% 30%', link: { href: '#doorway', label: 'More about the doorway' } }, { src: sea, alt: 'A calm sea', link: { href: '#sea', label: 'More about the sea' } }]}>{(photo: { alt: string }) => <Icon name={photo.alt === 'A calm sea' ? 'info' : 'arrow-up-right'} />}</Carousel>

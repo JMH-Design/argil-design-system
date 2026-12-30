@@ -1,0 +1,24 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { Button, Field, Input, Textarea } from '../../../../../src/index';
+---
+<Page title="Field" router>
+  <a href="/test/field/next/" id="next">Next page</a>
+  <form id="form">
+    <Field label="Name" name="name" required class="from-page" style="--from: 1" data-test="passed" />
+    <p id="own-help">From the page</p>
+    <Field label="Email" name="email" type="email" id="email" description="Only used to reply." aria-describedby="own-help" required messages={{ typeMismatch: 'That needs an @.' }} autocomplete="email" />
+    <Field label="Message" name="message" multiline minlength={5} rows={4} />
+    <Field label="Country" name="country" required>{(control: Record<string, unknown>) => <select class="ds-input" {...control}><option value="">Choose</option><option>Norway</option></select>}</Field>
+    <Field label="Rich help" name="rich"><a slot="description" href="#form">A link</a></Field>
+    <Field label="From the server" name="taken" error="That name is taken." value="jo" />
+    <Field label="Beside" name="beside" orientation="horizontal" description="Help starts where the typing does." />
+    <Field label="Unseen" name="unseen" hideLabel placeholder="Search" />
+    <Field label="Off" name="off" disabled value="Can’t be changed" />
+    <Field label="Fixed" name="fixed" readonly value="Read only" />
+    <div><Button type="submit">Send</Button> <Button type="reset" variant="soft">Reset</Button></div>
+  </form>
+  <Input aria-label="Alone" id="alone" class="mine" />
+  <Textarea aria-label="Alone, tall" id="alone-tall" value={'<b>text</b>'} />
+  <style>.from-page { outline: 3px solid rgb(1, 2, 3); }</style>
+</Page>

@@ -1,0 +1,31 @@
+@layer ds.components {
+  .ds-carousel { display: block; position: relative; min-width: 0; }
+  .ds-carousel-frame { aspect-ratio: var(--ratio); border-radius: var(--ds-radius-lg); overflow: hidden; background: var(--ds-color-surface); box-shadow: var(--ds-shadow-media); }
+  .ds-carousel-strip { --ds-focus-offset: -3px; position: relative; display: flex; height: 100%; border-radius: inherit; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .ds-carousel-photo { position: relative; flex: 0 0 100%; overflow: hidden; container-type: size; scroll-snap-align: start; scroll-snap-stop: always; }
+  .ds-carousel-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ds-carousel-boxes { container-type: inline-size; }
+  .ds-carousel-boxes .ds-carousel-strip { gap: var(--ds-space-24); }
+  .ds-carousel-box { flex: 0 0 calc((100% - var(--ds-space-24)) / 2); min-width: 0; display: grid; scroll-snap-align: start; scroll-snap-stop: always; }
+  @container (max-width: 699px) { .ds-carousel-box { flex-basis: 100%; } }
+
+  /* A linked photo's button sits in the corner, and its press reaches over the whole photo, and so does its tooltip:
+     ::after is the frame's size, moved back by the button's place and its border. */
+  .ds-carousel-link { position: absolute; top: 12px; right: 12px; }
+  .ds-carousel-link > .ds-icon-button::after { inset: -13px -13px auto auto; width: 100cqw; height: 100cqh; }
+  .ds-carousel-link > .ds-icon-button:active { scale: none; }
+
+  /* The marks, in a small block of glass at the photo's foot. Each is a 24px target round its 6px mark, and the one you're at is green. */
+  .ds-carousel-nav { position: absolute; left: 50%; bottom: var(--ds-space-12); translate: -50% 0; display: flex; align-items: center; max-width: calc(100% - 24px); padding: 2px; border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); background: var(--ds-color-glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .ds-carousel-nav[hidden], .ds-carousel-dot[hidden] { display: none; }
+  .ds-carousel-boxes .ds-carousel-nav { position: static; translate: none; width: max-content; margin: var(--ds-space-16) auto 0; }
+  .ds-carousel-nav .ds-icon-button { color: var(--ds-color-text); }
+  .ds-carousel-nav .ds-icon-button::after { inset: -6px 0; }
+  .ds-carousel-nav .ds-icon-button:dir(rtl) > svg { rotate: 180deg; }
+  .ds-carousel-dot { --ds-focus-offset: -3px; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ds-color-text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ds-carousel-dot::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: currentColor; opacity: .55; transition: width var(--ds-duration-move) var(--ds-ease-snap), opacity var(--ds-duration-move) var(--ds-ease-snap); }
+  @media (hover: hover) { .ds-carousel-dot:hover::before { opacity: .85; } }
+  .ds-carousel-dot[aria-current] { width: 30px; color: var(--ds-color-accent); }
+  .ds-carousel-dot[aria-current]::before { width: 14px; opacity: 1; }
+  @media (forced-colors: active) { .ds-carousel-dot::before { background: ButtonText; opacity: 1; } .ds-carousel-dot[aria-current]::before { background: Highlight; } }
+}

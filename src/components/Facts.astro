@@ -1,0 +1,22 @@
+---
+// Labels and their values.
+//   <Facts items={[{ label: 'Role', value: 'Product designer' }, { label: 'Year', value: '2026' }]} />
+// For a value with more in it, such as a link, put a Fact inside. Both can go in one set, items first.
+// Styles: styles/components/facts.css.
+import type { HTMLAttributes } from 'astro/types';
+import Fact from './Fact.astro';
+
+export interface Props extends HTMLAttributes<'dl'> {
+  /** Each label and its value, as text. */
+  items?: { label: string; value: string | number }[];
+  /** row: across, as many as fit, under a line. wrap: the same with no line, for inside a Card. list: one under another, between hairlines. */
+  variant?: 'row' | 'wrap' | 'list';
+}
+export interface Slots {
+  /** A Fact for each value that's more than text. */
+  default?: string;
+}
+
+const { items = [], variant = 'row', class: className, 'class:list': classList, ...rest } = Astro.props;
+---
+<dl class:list={['ds-facts', `ds-facts-${variant}`, className, classList]} {...rest}>{items.map((i) => <Fact label={i.label}>{i.value}</Fact>)}<slot /></dl>

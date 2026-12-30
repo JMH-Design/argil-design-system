@@ -1,0 +1,30 @@
+/* The design system. It styles nothing of yours: only :root variables and classes that start with ds-.
+   Everything is in a layer, so any style you write outside a layer wins without !important. With Tailwind, name the
+   order once, before both imports:  @layer theme, base, ds, components, utilities;  */
+@layer ds.tokens, ds.base, ds.components, ds.utilities;
+@import "./tokens.css";
+@import "./core.css";
+@import "./components/accordion.css";
+@import "./components/alert.css";
+@import "./components/avatar.css";
+@import "./components/badge.css";
+@import "./components/block.css";
+@import "./components/button.css";
+@import "./components/carousel.css";
+@import "./components/check.css";
+@import "./components/code.css";
+@import "./components/dialog.css";
+@import "./components/facts.css";
+@import "./components/field.css";
+@import "./components/glass.css";
+@import "./components/icon.css";
+@import "./components/layout.css";
+@import "./components/nav-list.css";
+@import "./components/popover.css";
+@import "./components/progress.css";
+@import "./components/quote.css";
+@import "./components/rows.css";
+@import "./components/steps.css";
+@import "./components/table.css";
+@import "./components/tabs.css";
+@import "./components/timeline.css";

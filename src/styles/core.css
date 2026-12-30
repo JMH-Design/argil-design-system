@@ -1,0 +1,25 @@
+/* What every component shares, so none of them needs base.css or writes its own focus ring. At zero specificity: a
+   component, or your own class, can change any of it. */
+@layer ds.components {
+  :where([class^="ds-"], [class*=" ds-"]), :where([class^="ds-"], [class*=" ds-"])::before, :where([class^="ds-"], [class*=" ds-"])::after { box-sizing: border-box; }
+
+  /* The browser draws its own pieces (a select's arrow, a scrollbar) dark in our parts, and leaves the page's alone. */
+  :where([class^="ds-"], [class*=" ds-"]) { color-scheme: dark; }
+
+  /* One focus ring. A component that clips its contents sets --ds-focus-offset below zero, to draw it inside. */
+  :where([class^="ds-"], [class*=" ds-"]):focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: var(--ds-focus-offset, 3px); }
+  @media (forced-colors: active) {
+    :where([class^="ds-"], [class*=" ds-"]):focus-visible { outline-color: Highlight; }
+  }
+
+  /* The type inside a part, so it looks the same on a page without base.css. */
+  .ds-title { margin: 0; font: var(--ds-font-weight-title) var(--ds-font-size-h3)/var(--ds-font-leading-title) var(--ds-font-family-reading); letter-spacing: -.015em; color: var(--ds-color-text); text-wrap: balance; }
+  .ds-prose { margin: 0; font: var(--ds-font-weight-regular) var(--ds-font-size-body)/var(--ds-font-leading-body) var(--ds-font-family-reading); color: var(--ds-color-text-muted); text-wrap: pretty; }
+  .ds-prose > :where(p) { margin: 0; }
+  .ds-prose > :where(p + p) { margin-top: .8em; }
+}
+
+@layer ds.utilities {
+  /* Words for screen readers alone. */
+  .ds-visually-hidden:not(:focus, :focus-within, :active) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

@@ -1,0 +1,6 @@
+---
+import { Facts, Fact, Card } from '../../../src/index';
+---
+<Facts items={[{ label: 'Role', value: 'Product designer' }, { label: 'Team', value: 'Four people' }, { label: 'Year', value: 2026 }]} />
+<Card><Facts variant="wrap" items={[{ label: 'Role', value: 'Product designer' }, { label: 'Year', value: 2026 }]} /></Card>
+<Facts variant="list" items={[{ label: 'Problem', value: 'Alerts failed without a word.' }]}><Fact label="Site"><a href="#site">example.com</a></Fact></Facts>

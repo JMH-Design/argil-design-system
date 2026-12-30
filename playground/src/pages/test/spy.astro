@@ -1,0 +1,9 @@
+---
+import Page from '../../layouts/Page.astro';
+import { NavList } from '../../../../src/index';
+const parts = [['one', 'One', 900], ['two', 'Two', 900], ['three', 'Three', 200], ['four', 'Four', 120]] as const;
+---
+<Page title="On this page">
+  <div style="position:sticky;top:0"><NavList label="On this page" spy variant="line" items={parts.map(([id, label]) => ({ href: `#${id}`, label }))} /><NavList label="The same, on a block" spy items={parts.map(([id, label]) => ({ href: `#${id}`, label }))} /></div>
+  {parts.map(([id, label, high]) => <section id={id} style={`height:${high}px`}><h2>{label}</h2></section>)}
+</Page>

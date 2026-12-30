@@ -1,0 +1,26 @@
+---
+// A person's photo in a circle, or their initials until it loads, or in its place.
+//   <Avatar src={photo} initials="AM" alt="Ada Moreno" />
+// Beside their name, leave out `alt`: the name already says who it is. Styles: styles/components/avatar.css.
+import type { ImageMetadata } from 'astro';
+import type { HTMLAttributes } from 'astro/types';
+import { Image } from 'astro:assets';
+
+export interface Props extends HTMLAttributes<'span'> {
+  /** An imported image, which is made small for you, or an address. */
+  src?: ImageMetadata | string;
+  /** Who it is, when nothing beside it says. */
+  alt?: string;
+  /** Two letters. */
+  initials?: string;
+  /** 28, 40 or 64px. */
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { src, alt, initials, size = 'md', class: className, 'class:list': classList, ...rest } = Astro.props;
+const px = { sm: 28, md: 40, lg: 64 }[size];
+---
+<span class:list={['ds-avatar', `ds-avatar-${size}`, className, classList]} role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : 'true'} {...rest}>
+  {initials}
+  {typeof src === 'string' ? <img src={src} alt="" width={px} height={px} loading="lazy" decoding="async" /> : src && <Image src={src} alt="" width={px} height={px} densities={[2, 3]} />}
+</span>

@@ -1,0 +1,5 @@
+---
+import { Timeline } from '../../../src/index';
+---
+<Timeline level={2} items={[{ date: 'Dec 13', label: 'Found', text: 'A reader couldn’t open the menu by keyboard.' }, { date: 'Dec 20', label: 'Understood', text: 'It closed as soon as the focus moved.' }, { date: 'Dec 23', label: 'Fixed', text: 'It stays open now.', current: true }]} />
+<Timeline split level={2} items={[{ date: '2025', label: 'First', more: 'Beside it, where there’s room.' }]}>{(s: { more: string }) => <p>{s.more}</p>}</Timeline>

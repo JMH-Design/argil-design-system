@@ -1,0 +1,31 @@
+@layer ds.components {
+  .ds-timeline { margin: 0; padding: 0; list-style: none; }
+  .ds-timeline > li { position: relative; padding-block-end: var(--ds-space-48); padding-inline-start: var(--ds-space-32); }
+  .ds-timeline > li:last-child { padding-block-end: 0; }
+  /* As written here the line is filled in: how it stays with reduced motion, and in a browser without scroll-driven
+     animation. The blocks and lines are borders, so they show in high-contrast mode. */
+  .ds-timeline > li::before { content: ""; position: absolute; inset-inline-start: 0; top: 5px; width: 11px; height: 11px; box-sizing: border-box; border: 6px solid var(--ds-color-border-strong); border-radius: var(--ds-radius-sm); }
+  .ds-timeline > li:not(:last-child)::after, .ds-timeline-fill { content: ""; position: absolute; inset-inline-start: 5px; top: 21px; bottom: 2px; border-inline-start: 1px solid var(--ds-color-border); }
+  .ds-timeline-fill { z-index: 1; border-color: var(--ds-color-border-strong); transform-origin: top; }
+  .ds-timeline > li:last-child > .ds-timeline-fill { display: none; }
+  .ds-timeline > [aria-current]::before { border-color: var(--ds-color-accent); }
+  /* Scrolling fills it. The line's end keeps level with one place in the window, and each block fills as it gets there. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ds-timeline > li { view-timeline: --ds-step block; view-timeline-inset: 0 35%; }
+      /* Written out, never as the shorthand: some build tools fold the timeline into that, which browsers reject. */
+      .ds-timeline > li::before, .ds-timeline-fill { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --ds-step; }
+      .ds-timeline > li::before { animation-name: ds-timeline-dot; animation-range: entry-crossing 5px entry-crossing 29px; }
+      .ds-timeline-fill { animation-name: ds-timeline-line; animation-range: entry-crossing 21px entry-crossing calc(100% - 2px); }
+    }
+  }
+  @keyframes ds-timeline-dot { from { border-width: 2px; border-color: var(--ds-color-border-strong); } }
+  @keyframes ds-timeline-line { from { transform: scaleY(0); } }
+  .ds-timeline-date { margin: 0 0 var(--ds-space-6); font: var(--ds-text-data); color: var(--ds-color-text-subtle); }
+  .ds-timeline .ds-prose { margin-top: var(--ds-space-8); }
+  .ds-timeline-more { margin-top: var(--ds-space-20); }
+  @media (min-width: 768px) {
+    .ds-timeline-split > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: var(--ds-space-32); }
+    .ds-timeline-split .ds-timeline-more { margin-top: 0; }
+  }
+}

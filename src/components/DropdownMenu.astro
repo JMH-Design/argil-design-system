@@ -1,0 +1,51 @@
+---
+// A short list of actions that opens from a button: rename, copy, delete. For a list of places, use a Popover with a NavList.
+//   <DropdownMenu label="Draft" items={[{ id: 'rename', label: 'Rename' }, 'separator', { id: 'delete', label: 'Delete', danger: true }]} />
+// Hear what was chosen: menu.addEventListener('ds-menu-select', (e) => e.detail.id)
+// Keys: Down opens it, arrows move, Home and End go to the first and last, a letter finds one, Esc closes it.
+// Without scripts it opens, and only the links in it do something, so give each action another way in.
+// Styles: styles/components/popover.css. Script: elements/menu.ts.
+import type { HTMLAttributes } from 'astro/types';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import { uid } from '../lib/uid';
+
+export interface Item {
+  /** What your script hears when it's chosen. */
+  id: string;
+  label: string;
+  /** Where it goes, for one that's a link. */
+  href?: string;
+  disabled?: boolean;
+  /** Deletes something. */
+  danger?: boolean;
+}
+export interface Props extends HTMLAttributes<'div'> {
+  /** What the actions are on. The button says it. */
+  label: string;
+  items: (Item | 'separator')[];
+  /** The button is three dots, and the label is for screen readers. */
+  compact?: boolean;
+  /** Where it sits. Where there's no room, it flips. */
+  placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+}
+
+const { label, items, compact = false, placement = 'bottom-start', class: className, 'class:list': classList, ...rest } = Astro.props;
+const id = uid('ds-menu');
+const button = { id: `${id}-button`, popovertarget: id, 'aria-haspopup': 'menu' as const, style: `anchor-name:--${id}` };
+---
+<ds-menu class:list={['ds-menu', className, classList]} {...rest}>
+  {compact ? <IconButton variant="solid" label={label} {...button}><Icon name="dots" /></IconButton> : <Button variant="soft" {...button}>{label}<Icon slot="icon-end" name="chevron-down" /></Button>}
+  <div class="ds-popover ds-menu-list" id={id} popover="auto" role="menu" aria-labelledby={`${id}-button`} data-placement={placement} style={`position-anchor:--${id}`}>
+    {items.map((i) => {
+      if (i === 'separator') return <hr class="ds-separator" role="separator" />;
+      const own = { role: 'menuitem' as const, class: `ds-menu-item${i.danger ? ' ds-menu-item-danger' : ''}`, 'data-id': i.id, 'aria-disabled': i.disabled ? ('true' as const) : undefined };
+      return i.href && !i.disabled ? <a href={i.href} {...own}>{i.label}</a> : <button type="button" {...own}>{i.label}</button>;
+    })}
+  </div>
+</ds-menu>
+
+<script>
+  import '../elements/menu';
+</script>

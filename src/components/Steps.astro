@@ -1,0 +1,36 @@
+---
+// Numbered parts in order: a number and a label, with the text beside them.
+//   <Steps items={[{ label: 'Listen', text: 'Pull the research together.' }, { label: 'Draft', text: '…' }]} />
+// For more than text, one function draws what goes beside each label, and gets the step and its place:
+//   <Steps items={fixes}>{(fix) => <p>{fix.why}</p>}</Steps>
+// For steps with dates, use Timeline. Styles: styles/components/steps.css.
+import type { HTMLAttributes } from 'astro/types';
+import { drawEach } from '../lib/draw';
+
+export interface Item {
+  /** What this part is, in a few words. */
+  label: string;
+  /** A sentence or two. */
+  text?: string;
+  [extra: string]: unknown;
+}
+export interface Props extends HTMLAttributes<'ol'> {
+  /** The parts, in order. */
+  items: Item[];
+  /** The labels' heading level. They look the same. */
+  level?: 2 | 3 | 4 | 5 | 6;
+}
+export interface Slots {
+  /** One function that draws what goes beside each label, in place of its text. */
+  default?: string;
+}
+
+const { items, level = 3, class: className, 'class:list': classList, ...rest } = Astro.props;
+const Label = `h${level}` as 'h3';
+const steps = await drawEach(Astro.slots, items);
+---
+<ol class:list={['ds-steps', className, classList]} role="list" {...rest}>
+  {steps.map((s, i) => (
+    <li><span class="ds-steps-number" aria-hidden="true">{i + 1}</span><Label class="ds-title">{s.label}</Label><div class="ds-prose">{s.html !== undefined ? <Fragment set:html={s.html} /> : <p>{s.text}</p>}</div></li>
+  ))}
+</ol>

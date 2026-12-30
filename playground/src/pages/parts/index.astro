@@ -1,0 +1,6 @@
+---
+import Page from '../../layouts/Page.astro';
+import { NavList } from '../../../../src/index';
+const names = Object.keys(import.meta.glob('../../examples/*.astro')).map((p) => p.split('/').at(-1)!.replace('.astro', '')).sort();
+---
+<Page title="Parts" router><NavList label={`${names.length} examples`} items={names.map((n) => ({ href: `/parts/${n.toLowerCase()}/`, label: n }))} /></Page>

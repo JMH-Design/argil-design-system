@@ -1,0 +1,4 @@
+---
+import { Carousel, Card, Quote } from '../../../src/index';
+---
+<Carousel label="What people say" labels={{ item: 'Quote' }} items={[{ text: 'It reads like a book.', name: 'Ada Moreno' }, { text: 'I found it in a minute.', name: 'Jo Sand' }, { text: 'Nothing jumped around.', name: 'Bren Ito' }]}>{(q: { text: string; name: string }) => <Card><Quote {...q} /></Card>}</Carousel>
