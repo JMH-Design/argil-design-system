@@ -16,8 +16,10 @@ It's at version 0.1, so details can still change. The [changelog](CHANGELOG.md) 
 Needs Astro 7.
 
 ```sh
-npm install github:JMH-Design/argil-design-system
+npm install --allow-git=root github:JMH-Design/argil-design-system
 ```
+
+From version 12, npm only installs from GitHub when you allow it, which is what `--allow-git=root` does.
 
 Import the styles once, in your layout:
 
