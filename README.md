@@ -52,6 +52,20 @@ A page only loads the scripts of the components on it. One with nothing but butt
 
 Every component takes `class`, `style` and any HTML attribute. On a form control, `class` and `style` go on the box around it and the rest goes on the control itself.
 
+## With a coding agent
+
+The package brings what an agent needs to read. Add this to your project's `AGENTS.md` or `CLAUDE.md`:
+
+```md
+The interface is built with argil-design-system. Before you write any of it, read node_modules/argil-design-system/AGENTS.md.
+```
+
+- [AGENTS.md](AGENTS.md): which component to use when, the rules, and where agents trip.
+- [llms-full.txt](llms-full.txt): every component's options and every token, made from the code.
+- [examples/](examples/): whole pages to start from.
+
+In a [small test](https://github.com/JMH-Design/argil-design-system/blob/main/evals/README.md) on pages they hadn't seen, agents reading it made 2 mistakes in 22 pages. With only the README of 0.1.0 it was 47 in 18.
+
 ## Components
 
 | | |

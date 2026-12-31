@@ -1,0 +1,8 @@
+---
+// The example pages from examples/, for the browser tests.
+import type { GetStaticPaths } from 'astro';
+export const getStaticPaths = (() => Object.keys(import.meta.glob('../../../../examples/*.astro')).map((path) => ({ params: { example: path.split('/').at(-1)!.replace('.astro', '') } }))) satisfies GetStaticPaths;
+const pages = import.meta.glob<{ default: typeof import('../../../../examples/settings.astro').default }>('../../../../examples/*.astro', { eager: true });
+const Page = pages[`../../../../examples/${Astro.params.example}.astro`]!.default;
+---
+<Page />

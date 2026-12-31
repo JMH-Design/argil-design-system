@@ -1,0 +1,72 @@
+---
+// An overview: figures at the top, then one list seen three ways, with a status in each row.
+import 'argil-design-system/styles.css';
+import 'argil-design-system/base.css';
+import 'argil-design-system/fonts.css';
+import { Badge, Button, Results, SkipLink, Table, Tabs } from 'argil-design-system';
+
+type Status = 'Sent' | 'Draft' | 'Failed';
+const letters: { subject: string; to: string; date: string; status: Status }[] = [
+  { subject: 'Spring programme', to: 'Members', date: 'Mar 4', status: 'Sent' },
+  { subject: 'Volunteers needed', to: 'Neighbours', date: 'Mar 2', status: 'Failed' },
+  { subject: 'Opening hours', to: 'Everyone', date: 'Feb 27', status: 'Sent' },
+  { subject: 'A thank you', to: 'Donors', date: 'Feb 25', status: 'Draft' },
+];
+// Color never says it alone: the badge's words do.
+const look = { Sent: 'success', Draft: 'neutral', Failed: 'danger' } as const;
+const views: { id: string; label: string; show: Status[] }[] = [
+  { id: 'all', label: 'All', show: ['Sent', 'Draft', 'Failed'] },
+  { id: 'sent', label: 'Sent', show: ['Sent'] },
+  { id: 'to-do', label: 'To do', show: ['Draft', 'Failed'] },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letters</title>
+  </head>
+  <body>
+    <SkipLink href="#main" />
+    <main id="main">
+      <header>
+        <h1>Letters</h1>
+        <Button href="/letters/new/">Write a letter</Button>
+      </header>
+
+      <Results items={[
+        { label: 'Readers', value: '1,204', note: '38 more than in February' },
+        { label: 'Opened', value: '61%', note: 'In March so far', highlight: true },
+        { label: 'Replies', value: '47' },
+      ]} />
+
+      <section aria-labelledby="latest">
+        <h2 id="latest">Latest</h2>
+        {/* One function draws every panel, and gets the tab. */}
+        <Tabs label="Letters" items={views}>
+          {(view: (typeof views)[number]) => (
+            <Table label={`Letters: ${view.label}`} columns={['Subject', 'To', 'Date', 'Status']}>
+              {letters.filter((l) => view.show.includes(l.status)).map((l) => (
+                // Written out for the badge. Plain text only needs the table's rows option. Keep the roles and data-label:
+                // they carry the table on a phone, where each row becomes a block.
+                <tr role="row">
+                  <th scope="row" role="rowheader">{l.subject}</th>
+                  <td role="cell" data-label="To">{l.to}</td>
+                  <td role="cell" data-label="Date">{l.date}</td>
+                  <td role="cell" data-label="Status"><Badge variant={look[l.status]}>{l.status}</Badge></td>
+                </tr>
+              ))}
+            </Table>
+          )}
+        </Tabs>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-48); max-width: var(--ds-width-wide); margin-inline: auto; padding: var(--ds-space-64) var(--ds-space-gutter); }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-16); }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-20); }
+</style>

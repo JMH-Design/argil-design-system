@@ -1,0 +1,94 @@
+# Argil Design System
+
+> Argil, a dark, accessible design system for reading and writing, built for Astro. 46 components, set through CSS variables, with scripts only where the browser needs help.
+
+Install it with `npm install argil-design-system`. The same files are in the package, so an agent working in a project can read them from `node_modules/argil-design-system/`.
+
+## Start here
+
+- [AGENTS.md](https://jmh-design.github.io/argil-design-system/AGENTS.md): how to build a page with it. Which component to use when, the rules of the look, and the mistakes to avoid.
+- [llms-full.txt](https://jmh-design.github.io/argil-design-system/llms-full.txt): every component's options, slots and an example, and every token.
+
+## Example pages
+
+- [article.astro](https://jmh-design.github.io/argil-design-system/examples/article.astro): A long read: a byline, a list of its sections that follows the reader, code, a pull quote and a defined word.
+- [overview.astro](https://jmh-design.github.io/argil-design-system/examples/overview.astro): An overview: figures at the top, then one list seen three ways, with a status in each row.
+- [settings.astro](https://jmh-design.github.io/argil-design-system/examples/settings.astro): A settings page: a form that saves, settings that apply at once, and something that can't be undone.
+
+## Components
+
+### Actions
+
+- Button: A button: anything you press that has words.
+- DropdownMenu: A short list of actions that opens from a button: rename, copy, delete.
+- IconButton: A button with an icon and no words.
+
+### Forms
+
+- Checkbox: A box to tick: agreeing to something, or choosing any number of things.
+- Field: A form field: a label, something to type in, help, and an error.
+- Input: One line to type in.
+- RadioGroup: Choose one of a few, all in view.
+- Select: Choose one from a list, with the browser's own menu: a phone's picker, typing to find one, and every key people expect.
+- Switch: Turns a setting on or off, at once.
+- Textarea: Several lines to type in.
+
+### Overlays
+
+- Definition: A word in a sentence, and what it means.
+- Dialog: A box over the page that has to be dealt with first: confirming, or a short form.
+- Popover: A small box beside the button that opens it: a few links, a few settings.
+- Tooltip: A few words about a control, shown when it's pointed at or reached with Tab.
+
+### Navigation
+
+- NavList: Links to places, a line each, with the one you're at lit: a sidebar, or "On this page".
+- SkipLink: Lets keyboard users jump past the header.
+- Tabs: Two to five views of one thing, one at a time.
+
+### Feedback
+
+- Alert: A message about what's on the page: something went wrong, something's worth knowing.
+- Badge: A word or two on a small block: a status, a count, a topic.
+- Progress: How far along something is: an upload, a long form.
+- Spinner: Something's loading, and there's no telling how long.
+
+### Content
+
+- Accordion: A row you press to open what's under it.
+- Avatar: A person's photo in a circle, or their initials until it loads, or in its place.
+- Byline: Who said it, or who it's about: a photo, a name and what they do.
+- CodeBlock: Code, colored when the site is built, with line numbers and a Copy button.
+- Fact: One label and its value, inside Facts: words, a link, a list.
+- Facts: Labels and their values.
+- Kbd: A key, or keys pressed together.
+- Quote: Someone else's words, and who said them.
+- Results: Results, set large: two to four figures in a row, each with a label over it and what it counts under it.
+- Row: One line of a list, inside Rows: a mark, a label with a note under it, and a date or count at the end.
+- Rows: A list between hairlines.
+- StepPill: A numbered step as a small block, for a process shown at a glance.
+- Steps: Numbered parts in order: a number and a label, with the text beside them.
+- Table: A table.
+- Tags: The topics something covers, as a row of badges.
+- Timeline: Dated steps down a line, oldest first.
+
+### Media
+
+- Carousel: A row that slides past, one step at a time: swipe, scroll, or use the arrows and dots.
+- Glass: Reeded glass with a light behind it, for the top of a card or a page.
+- Icon: The few icons the parts use themselves.
+- ZoomImage: A picture that opens as large as the window.
+
+### Layout
+
+- Card: A box around one thing: a chart, a form, a quote.
+- Grid: Equal columns, as many as fit.
+- Separator: A line between two things.
+- Stack: Things one under another, with the same space between them.
+- VisuallyHidden: Words for screen readers alone.
+
+## Optional
+
+- [Storybook](https://jmh-design.github.io/argil-design-system/): every component, drawn.
+- [Code](https://github.com/JMH-Design/argil-design-system)
+- [npm](https://www.npmjs.com/package/argil-design-system)

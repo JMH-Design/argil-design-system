@@ -1,7 +1,8 @@
 ---
-import { Alert, Button } from '../../../src/index';
+import { Alert, Button, Steps } from '../../../src/index';
 ---
 <Alert title="New version">It has two new layouts.</Alert>
 <Alert variant="success" title="Saved" />
 <Alert variant="warning" title="Not shared yet">Only you can open this page.</Alert>
 <Alert variant="danger" title="Couldn’t save">Check your connection, then try again.<Button slot="action" size="sm" variant="soft">Try again</Button></Alert>
+<Alert variant="warning" title="The form needs a value">To send it:<Steps level={2} items={[{ label: 'Find the receipt' }, { label: 'Add what you paid' }]} /></Alert>

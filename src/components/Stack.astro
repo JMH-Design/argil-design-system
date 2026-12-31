@@ -6,7 +6,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { space, type Space } from '../lib/space';
 import { joinStyle } from '../lib/style';
 
-export interface Props extends HTMLAttributes<'div'> {
+export interface Props extends HTMLAttributes<'div'>, Pick<HTMLAttributes<'form'>, 'action' | 'method' | 'enctype' | 'autocomplete' | 'novalidate' | 'target'> {
   /** The space between, as a step from the scale. Left out, it's a paragraph's. */
   gap?: Space;
   /** Its element. A list keeps its role. */
