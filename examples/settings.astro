@@ -1,0 +1,71 @@
+---
+// A settings page: a form that saves, settings that apply at once, and something that can't be undone.
+import 'argil-design-system/styles.css';
+import 'argil-design-system/base.css';
+import 'argil-design-system/fonts.css';
+import { Button, Card, Dialog, Field, Select, SkipLink, Stack, Switch } from 'argil-design-system';
+
+const alerts = [
+  { name: 'comments', label: 'Comments', description: 'When someone replies to you.', checked: true },
+  { name: 'digest', label: 'Weekly digest', description: 'Every Monday.' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings</title>
+  </head>
+  <body>
+    <SkipLink href="#main" />
+    <main id="main">
+      <h1>Settings</h1>
+
+      <Card as="section" label="Profile" labelAs="h2">
+        <Stack as="form" gap={24} method="post">
+          <Field label="Name" name="name" value="Ada Moreno" autocomplete="name" required />
+          <Field label="Email" name="email" type="email" value="ada@example.com" autocomplete="email" description="Only used to reply." required />
+          <Field label="Country" name="country" required>
+            {(control: object) => <Select {...control} options={['Japan', 'Norway', 'Peru']} value="Peru" autocomplete="country-name" />}
+          </Field>
+          {/* The page's one main button. A div keeps it as wide as its words. */}
+          <div><Button type="submit">Save changes</Button></div>
+        </Stack>
+      </Card>
+
+      {/* Each of these takes effect at once, so they're switches, with no Save button. */}
+      <Card as="section" label="Email me about" labelAs="h2">
+        <Stack gap={20}>{alerts.map((a) => <Switch {...a} />)}</Stack>
+      </Card>
+
+      <Card as="section" label="Delete account" labelAs="h2">
+        <Stack gap={20}>
+          <p>Your drafts and comments go with it. This can’t be undone.</p>
+          <Dialog id="delete-account" button="Delete account" title="Delete your account?" size="sm">
+            <p>Your drafts and comments will be gone for good.</p>
+            <form slot="footer" method="dialog">
+              <Button type="submit" value="cancel" variant="soft">Keep it</Button>
+              <Button type="submit" value="delete" variant="danger">Delete it</Button>
+            </form>
+          </Dialog>
+        </Stack>
+      </Card>
+    </main>
+  </body>
+</html>
+
+<style>
+  main { display: grid; gap: var(--ds-space-40); max-width: var(--ds-width-read); margin-inline: auto; padding: var(--ds-space-64) var(--ds-space-gutter); }
+</style>
+
+<script>
+  // A dialog's returnValue is the value of the button that closed it.
+  const dialog = document.querySelector<HTMLDialogElement>('#delete-account');
+  dialog?.addEventListener('close', () => {
+    if (dialog.returnValue === 'delete') location.assign('/goodbye/');
+  });
+  for (const setting of document.querySelectorAll<HTMLInputElement>('input[role="switch"]')) {
+    setting.addEventListener('change', () => { /* Save setting.name and setting.checked here. */ });
+  }
+</script>

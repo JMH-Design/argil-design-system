@@ -32,6 +32,8 @@ export const serve = async (dir) => {
  const server = createServer((req, res) => {
   let file = join(dir, normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)));
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+  // Browsers ask for this on their own, and an example page leaves its icon to the site.
+  if (req.url === '/favicon.ico') { res.writeHead(204); res.end(); return; }
   if (!file.startsWith(dir) || !existsSync(file)) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
   res.end(readFileSync(file));

@@ -1,0 +1,1586 @@
+# Argil 0.2.0: every component and token
+
+Generated from the code by `npm run docs`. How to put a page together is in AGENTS.md.
+
+```ts
+import { Button } from 'argil-design-system'; // every component is a named import
+```
+
+Every component takes `class`, `style` and any HTML attribute. Shared types:
+
+```ts
+type Space = 0 | 2 | 4 | 6 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64;
+type IconName = 'arrow-right' | 'arrow-left' | 'arrow-down' | 'arrow-up-right' | 'chevron-right' | 'chevron-left' | 'chevron-down' | 'chevron-up' | 'check' | 'minus' | 'plus' | 'x' | 'expand' | 'dots' | 'info' | 'success' | 'warning' | 'danger';
+type Messages = Partial<Record<Exclude<keyof ValidityState, 'valid' | 'customError'>, string>>;
+```
+
+## Actions
+
+### Button
+
+A button: anything you press that has words. With `href` it's a link that looks the same.
+
+```astro
+<Button type="submit">Send</Button>
+<Button href="/work/" variant="text">All work <Icon slot="icon-end" name="arrow-right" /></Button>
+```
+
+Icons go in the slots `icon` (before the words) and `icon-end` (after): any SVG or icon component.
+Turned off, a link loses its address, so neither the mouse nor the keyboard opens it.
+To show it working, set `loading`; in script: button.disabled = true; button.ariaBusy = 'true'.
+
+```ts
+interface ButtonProps {
+  /** Where it goes. With it, the button is a link. */
+  href?: string | URL | null;
+  /** fill: the main action, one to a screen. soft: the others, and a toggle (aria-pressed). text: moving between pages. danger: deletes something. */
+  variant?: 'fill' | 'soft' | 'text' | 'danger';
+  /** sm sits inside a line of text or a bar. Its tap area stays full size. */
+  size?: 'md' | 'sm';
+  /** Can't be pressed, on a link too. */
+  disabled?: boolean | null;
+  /** Can't be pressed because it's working: a spinner takes the icon's place. */
+  loading?: boolean;
+  /** Opens the link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
+  /** How that's said, in your language. */
+  newTabLabel?: string;
+  /** On a real button: submit sends the form it's in. */
+  type?: 'button' | 'submit' | 'reset';
+}
+```
+
+Slots:
+
+```ts
+/** Its words. */
+default: string;
+/** An icon before them. */
+icon?: string;
+/** An icon after them. */
+'icon-end'?: string;
+```
+
+Any other attribute goes on the `<a>` or `<button>`.
+
+### DropdownMenu
+
+A short list of actions that opens from a button: rename, copy, delete. For a list of places, use a Popover with a NavList.
+
+```astro
+<DropdownMenu label="Draft" items={[{ id: 'rename', label: 'Rename' }, 'separator', { id: 'delete', label: 'Delete', danger: true }]} />
+```
+
+Hear what was chosen: menu.addEventListener('ds-menu-select', (e) => e.detail.id)
+Keys: Down opens it, arrows move, Home and End go to the first and last, a letter finds one, Esc closes it.
+Without scripts it opens, and only the links in it do something, so give each action another way in.
+
+```ts
+interface Item {
+  /** What your script hears when it's chosen. */
+  id: string;
+  label: string;
+  /** Where it goes, for one that's a link. */
+  href?: string;
+  disabled?: boolean;
+  /** Deletes something. */
+  danger?: boolean;
+}
+interface DropdownMenuProps {
+  /** What the actions are on. The button says it. */
+  label: string;
+  items: (Item | 'separator')[];
+  /** The button is three dots, and the label is for screen readers. */
+  compact?: boolean;
+  /** Where it sits. Where there's no room, it flips. */
+  placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+}
+```
+
+Any other attribute goes on the `<div>`.
+
+### IconButton
+
+A button with an icon and no words. With `href` it's a link. `label` is its name for screen readers; to show it
+to everyone, put the button in a Tooltip:
+
+```astro
+<Tooltip text="Copy link"><IconButton label="Copy link"><svg>…</svg></IconButton></Tooltip>
+```
+
+```ts
+interface IconButtonProps {
+  /** What it does or where it goes, in words. */
+  label: string;
+  /** Where it goes. With it, the button is a link. */
+  href?: string | URL | null;
+  /** plain: on the page. solid: a raised block, for one that stands alone. glass: on top of a picture. */
+  variant?: 'plain' | 'solid' | 'glass';
+  /** md is 40px, as tall as a Button. sm is 32px, for beside text. Both take a 44px tap. */
+  size?: 'md' | 'sm';
+  /** Can't be pressed, on a link too. */
+  disabled?: boolean | null;
+  /** Opens the link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
+  /** How that's said, in your language. */
+  newTabLabel?: string;
+  /** On a real button: submit sends the form it's in. */
+  type?: 'button' | 'submit' | 'reset';
+}
+```
+
+Slots:
+
+```ts
+/** The icon: any SVG or icon component. */
+default: string;
+```
+
+Any other attribute goes on the `<a>` or `<button>`.
+
+## Forms
+
+### Checkbox
+
+A box to tick: agreeing to something, or choosing any number of things.
+
+```astro
+<Checkbox name="terms" label="I agree to the terms" required />
+```
+
+For a label with a link in it, put it inside: <Checkbox name="terms" required>I agree to the <a href="…">terms</a></Checkbox>
+Errors work as in Field. `class` and `style` go on the box around it, everything else on the checkbox.
+
+```ts
+interface CheckboxProps {
+  /** What ticking it means. */
+  label?: string;
+  /** What the form sends it as, when it's ticked. */
+  name?: string;
+  /** Starts ticked. */
+  checked?: boolean;
+  /** A line of help under it. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+  /** Your own words for the browser's checks. */
+  messages?: Messages;
+  /** Starts half ticked: some of the boxes it stands for are ticked, and some aren't. */
+  indeterminate?: boolean;
+}
+```
+
+Slots:
+
+```ts
+/** The label, when it has more than text. */
+default?: string;
+```
+
+Any other attribute goes on the `<input>`.
+
+### Field
+
+A form field: a label, something to type in, help, and an error. It ties them together for screen readers.
+
+```astro
+<Field label="Email" name="email" type="email" description="Only used to reply." required />
+<Field label="Message" name="message" multiline />
+```
+
+For any other control, put a function inside. It gets the attributes that tie the control to the label, help and error:
+
+```astro
+<Field label="Country" name="country">{(control) => <Select {...control} options={countries} />}</Field>
+```
+
+Errors. When a form is sent, the browser's own checks (required, type, pattern, minlength) show here in place of its
+bubble, and the first field to fix gets the focus. An error goes away as soon as it's typed in. The words are the
+browser's, in the reader's language; `messages` changes them. For an error from a server, pass `error`, or set it in
+script: document.querySelector('ds-field').error = 'That address is taken.'
+Without scripts, the browser shows its own bubble.
+
+`class` and `style` go on the box. Everything else, `id` too, goes on the control.
+
+```ts
+interface FieldProps {
+  /** What to type, in a word or two. */
+  label: string;
+  /** What the form sends it as. */
+  name: string;
+  /** Picks the phone's keyboard, the browser's own check and its picker, if it has one. */
+  type?: ComponentProps<typeof Input>['type'];
+  /** A line of help under it. For a link or other markup, use the slot of the same name. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+  /** Your own words for the browser's checks: { valueMissing: 'We need an address to reply to.' } */
+  messages?: Messages;
+  /** Several lines, in place of one. */
+  multiline?: boolean;
+  /** How many lines tall it starts, with multiline. */
+  rows?: number;
+  /** vertical: the label above. horizontal: beside, from 600px up, for short labels. --ds-field-label-width sets its column. */
+  orientation?: 'vertical' | 'horizontal';
+  /** Keeps the label for screen readers only, where the page already asks the question. */
+  hideLabel?: boolean;
+}
+```
+
+Slots:
+
+```ts
+/** A function that draws another control. It gets the attributes to put on it. */
+default?: string;
+/** Help with markup in it, in place of the option. */
+description?: string;
+```
+
+Any other attribute goes on the `<input>`.
+
+### Input
+
+One line to type in. On its own it needs a name for screen readers (aria-label); Field.astro gives it a label, help and
+errors.
+
+```ts
+interface InputProps {
+  /** Picks the phone's keyboard, the browser's own check and its picker, if it has one. */
+  type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search' | 'number' | 'date' | 'time' | 'datetime-local' | 'month' | 'week';
+}
+```
+
+Any other attribute goes on the `<input>`.
+
+### RadioGroup
+
+Choose one of a few, all in view. For more than about six, use a Select.
+
+```astro
+<RadioGroup label="Plan" name="plan" options={[{ value: 'free', label: 'Free' }, { value: 'team', label: 'Team', description: 'Up to 10 people' }]} value="free" />
+```
+
+Errors work as in Field. `class` and `style` go on the box around it, everything else on the group.
+
+```ts
+interface Option {
+  /** What the form sends. */
+  value: string;
+  label: string;
+  /** A line under its label. */
+  description?: string;
+  disabled?: boolean;
+}
+interface RadioGroupProps {
+  /** What's being chosen. */
+  label: string;
+  /** What the form sends it as. */
+  name: string;
+  options: Option[];
+  /** The one that starts chosen. */
+  value?: string;
+  /** One has to be chosen. */
+  required?: boolean;
+  /** A line of help under the label. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+  /** Your own words for the browser's checks. */
+  messages?: Messages;
+  /** horizontal: side by side, wrapping, for short labels. */
+  orientation?: 'vertical' | 'horizontal';
+}
+```
+
+Any other attribute goes on the `<fieldset>`.
+
+### Select
+
+Choose one from a list, with the browser's own menu: a phone's picker, typing to find one, and every key people expect.
+On its own it needs a name for screen readers (aria-label). In a Field it gets a label, help and errors:
+
+```astro
+<Field label="Country" name="country" required>{(control) => <Select {...control} placeholder="Choose" options={['Norway', 'Peru']} />}</Field>
+```
+
+`class` and `style` go on the box around it, everything else on the select.
+
+```ts
+type Option = string | { value: string; label: string; disabled?: boolean };
+interface SelectProps {
+  /** The choices, or named groups of them: { label: 'Europe', options: ['Norway'] }. */
+  options: (Option | { label: string; options: Option[] })[];
+  /** The one that starts chosen. */
+  value?: string;
+  /** Shown until one is chosen, and can't be chosen again: "Choose a country". */
+  placeholder?: string;
+}
+```
+
+Any other attribute goes on the `<select>`.
+
+### Switch
+
+Turns a setting on or off, at once. In a form that has a Save button, use a Checkbox.
+
+```astro
+<Switch name="motion" label="Reduce motion" checked />
+```
+
+Press it, or drag it. `class` and `style` go on the box around it, everything else on the switch.
+
+```ts
+interface SwitchProps {
+  /** What's on when it's on. It doesn't change with the switch. */
+  label: string;
+  /** What the form sends it as, when it's on. */
+  name?: string;
+  /** Starts on. */
+  checked?: boolean;
+  /** A line of help under it. */
+  description?: string;
+  /** What's wrong and how to fix it, shown from the start. */
+  error?: string;
+}
+```
+
+Any other attribute goes on the `<input>`.
+
+### Textarea
+
+Several lines to type in. It grows with what's typed where the browser can do that, and can be dragged taller elsewhere.
+
+```ts
+interface TextareaProps {
+  /** How many lines tall it starts. */
+  rows?: number;
+}
+```
+
+Any other attribute goes on the `<textarea>`.
+
+## Overlays
+
+### Definition
+
+A word in a sentence, and what it means. Point at it, or press it by mouse, finger or keyboard. Mark a term's first use
+on a page, not every one.
+
+```astro
+<p>We wrote <Definition term="Eval" meaning="A test of how well a model does a task.">evals</Definition> first.</p>
+```
+
+It's a span with a button's role, because a real button can't wrap onto a second line like the words around it. Screen
+readers get the meaning with the word, without opening anything.
+
+```ts
+interface DefinitionProps {
+  /** The word, as a dictionary has it. */
+  term: string;
+  /** What it means, in a sentence. */
+  meaning: string;
+  /** What kind of word it is: "noun". */
+  kind?: string;
+}
+```
+
+Slots:
+
+```ts
+/** The word as it reads in the sentence, such as a plural. Left out, it's the term. */
+default?: string;
+```
+
+Any other attribute goes on the `<span>`.
+
+### Dialog
+
+A box over the page that has to be dealt with first: confirming, or a short form. The browser keeps the keyboard in
+it, closes it on Esc and returns the focus.
+
+```astro
+<Dialog button="Delete" title="Delete this draft?">It can’t be undone.
+  <form slot="footer" method="dialog"><Button type="submit" value="cancel" variant="soft">Keep it</Button><Button type="submit" value="delete" variant="danger">Delete</Button></form>
+</Dialog>
+```
+
+A button of your own can open it, if you give it an id: <Button commandfor="my-dialog" command="show-modal">
+In script: dialog.showModal(), dialog.close(), and its `close` event, where dialog.returnValue is the value of the button that closed it.
+
+```ts
+interface DialogProps {
+  /** What it's about, or what it asks. */
+  title: string;
+  /** Draws the button that opens it, with these words. */
+  button?: string;
+  /** 400, 560 or 800px wide, where there's room. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Off: pressing beside it doesn't close it, for a form that would lose what's typed. Esc and the X still do. */
+  dismissible?: boolean;
+  /** The X's name, in your language. */
+  closeLabel?: string;
+}
+```
+
+Slots:
+
+```ts
+/** What it says. */
+default?: string;
+/** Its buttons. */
+footer?: string;
+```
+
+Any other attribute goes on the `<dialog>`.
+
+### Popover
+
+A small box beside the button that opens it: a few links, a few settings. The page stays usable behind it. The browser
+closes it on Esc or a press elsewhere. No script.
+
+```astro
+<Popover button="Rivers" placement="bottom-start"><NavList label="Rivers" items={rivers} /></Popover>
+```
+
+As a sheet it's as wide as the window, and runs from under its button to the bottom of the screen: for a phone's menu.
+To start it under a whole header, name the header in CSS (anchor-name: --header) and point the sheet at it:
+
+```astro
+<Popover variant="sheet" id="menu" label="Menu" style="position-anchor:--header">…</Popover>
+```
+
+Where a browser has no anchor positioning, a sheet starts at --ds-sheet-top.
+A button of your own can open it, if you give it an id: <Button popovertarget="my-popover">
+
+```ts
+interface PopoverProps {
+  /** Draws the button that opens it, with these words. */
+  button?: string;
+  /** Names it for screen readers, when what's inside has no name of its own. */
+  label?: string;
+  /** card: a small box beside its button. sheet: as wide as the window, down to its foot, with the page behind held still. */
+  variant?: 'card' | 'sheet';
+  /** Where a card sits. start and end line up with the button's edges. Where there's no room, it flips. */
+  placement?: 'bottom-start' | 'bottom' | 'bottom-end' | 'top-start' | 'top' | 'top-end';
+}
+```
+
+Slots:
+
+```ts
+/** What's in it. */
+default: string;
+```
+
+Any other attribute goes on the `<div>`.
+
+### Tooltip
+
+A few words about a control, shown when it's pointed at or reached with Tab. Never the only place something's said: a
+finger can't open it.
+
+```astro
+<Tooltip text="Copy link"><IconButton label="Copy link">…</IconButton></Tooltip>
+```
+
+What's inside has to be a control, so that the keyboard can reach it. For a word's meaning, use Definition.
+
+```ts
+interface TooltipProps {
+  /** What it says. */
+  text: string;
+  /** Where it sits. Where there's no room, it flips. */
+  placement?: 'top' | 'bottom';
+}
+```
+
+Slots:
+
+```ts
+/** The control. */
+default: string;
+```
+
+Any other attribute goes on the `<span>`.
+
+## Navigation
+
+### NavList
+
+Links to places, a line each, with the one you're at lit: a sidebar, or "On this page".
+
+```astro
+<NavList label="Guides" items={[{ href: '/color/', label: 'Color' }]} current="/color/" />
+<NavList label="On this page" spy variant="line" items={[{ href: '#why', label: 'Why' }]} />
+```
+
+```ts
+interface Item {
+  href: string;
+  label: string;
+  /** Small print at the end of the line, such as a count. */
+  note?: string;
+}
+interface NavListProps {
+  items: Item[];
+  /** The href of the page you're on. */
+  current?: string;
+  /** For links to parts of this page: lights the one you're reading as you scroll. */
+  spy?: boolean;
+  /** block: the lit one sits on a block. line: they hang on a hairline, which brightens beside the lit one. */
+  variant?: 'block' | 'line';
+  /** Names it, over the list and for screen readers. */
+  label: string;
+  /** Keeps the label for screen readers only. */
+  hideLabel?: boolean;
+}
+```
+
+Any other attribute goes on the `<nav>`.
+
+### SkipLink
+
+Lets keyboard users jump past the header. Make it the first thing in <body>; it shows once Tab reaches it.
+
+```astro
+<SkipLink href="#main" />
+```
+
+```ts
+interface SkipLinkProps {
+  /** The id of the page's main part, with a #. */
+  href?: string;
+}
+```
+
+Any other attribute goes on the `<a>`.
+
+### Tabs
+
+Tabs: two to five views of one thing, one at a time. Each panel goes in the slot named by its tab's id:
+
+```astro
+<Tabs label="Delivery" items={[{ id: 'standard', label: 'Standard' }, { id: 'express', label: 'Express' }]}>
+  <p slot="standard">…</p>
+  <p slot="express">…</p>
+</Tabs>
+```
+
+Or one function draws them all, and gets the tab and its place:
+
+```astro
+<Tabs label="River" items={rivers}>{(river) => <p>{river.length}</p>}</Tabs>
+```
+
+Keys: Left and Right move between tabs and open them, Home and End go to the first and last, Tab goes into the panel.
+A search on the page finds words in a closed panel and opens it, where the browser can. Without scripts, every panel
+shows, one after another, each under its tab's name.
+In script: tabs.select('express') opens one, and a `ds-tabs-change` event says which opened ({ detail: { id } }).
+
+```ts
+interface Item {
+  /** Its name in code, and its slot's. With `linked`, its #link too. */
+  id: string;
+  /** What the tab says. */
+  label: string;
+  /** Can't be opened. */
+  disabled?: boolean;
+  [extra: string]: unknown;
+}
+interface TabsProps {
+  /** Names the set for screen readers: "Delivery". */
+  label: string;
+  /** A tab for each panel. */
+  items: Item[];
+  /** The id of the tab that's open first. Left out, it's the first that can be. */
+  selected?: string;
+  /** Puts the open tab in the page's address, so a link to #its-id opens it. Then each id has to be the only one on the page. */
+  linked?: boolean;
+}
+```
+
+Slots:
+
+```ts
+/** One function that draws every panel. To write each out instead, put it in the slot named by its tab's id. */
+default?: string;
+```
+
+Any other attribute goes on the `<div>`.
+
+## Feedback
+
+### Alert
+
+A message about what's on the page: something went wrong, something's worth knowing.
+
+```astro
+<Alert variant="danger" title="Couldn’t save">Check your connection, then try again.</Alert>
+```
+
+One that's there from the start needs nothing more. One your script adds should be announced: role="status", or
+role="alert" if it can't wait.
+
+```ts
+interface AlertProps {
+  /** What kind of news it is. */
+  variant?: 'info' | 'success' | 'warning' | 'danger';
+  /** The news, in a few words. */
+  title: string;
+  /** The title's element: a heading when it belongs in the page's outline. */
+  titleAs?: 'p' | 'h2' | 'h3' | 'h4';
+}
+```
+
+Slots:
+
+```ts
+/** What to do about it. */
+default?: string;
+/** Your own icon, in place of the variant's. */
+icon?: string;
+/** A button or a link, under the text, at the end of the block. */
+action?: string;
+```
+
+Any other attribute goes on the `<div>`.
+
+### Badge
+
+A word or two on a small block: a status, a count, a topic. With `href` it opens what it's about.
+
+```astro
+<Badge variant="success" dot>Live</Badge>
+```
+
+Color never says it alone: the words have to. For a row of topics, use Tags.
+
+```ts
+interface BadgeProps {
+  /** What it's saying. neutral names something; the rest are statuses. */
+  variant?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  /** A dot before the words, in the variant's color. */
+  dot?: boolean;
+  /** What it opens. */
+  href?: string | URL | null;
+  /** Opens the link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
+  /** How that's said, in your language. */
+  newTabLabel?: string;
+}
+```
+
+Slots:
+
+```ts
+/** Its words. */
+default: string;
+/** An icon before them. */
+icon?: string;
+```
+
+Any other attribute goes on the `<a>`.
+
+### Progress
+
+How far along something is: an upload, a long form. When there's no telling, use a Spinner.
+
+```astro
+<Progress label="Uploading" value={64} />
+```
+
+In script: progress.value = 80. The blocks, the number and what a screen reader says all follow.
+`class`, `style` and other attributes go on the box around it.
+
+```ts
+interface ProgressProps {
+  /** What's under way: "Uploading". */
+  label: string;
+  /** How much is done, 0 to 100. */
+  value?: number;
+  /** Keeps the label and the number for screen readers only. */
+  hideLabel?: boolean;
+}
+```
+
+Any other attribute goes on the `<div>`.
+
+### Spinner
+
+Something's loading, and there's no telling how long. A Button has its own (`loading`). When you know how far along it is,
+use Progress.
+
+```astro
+<Spinner label="Loading results" />
+```
+
+It announces its label when it's put on the page.
+
+```ts
+interface SpinnerProps {
+  /** What's happening, for screen readers. */
+  label?: string;
+  /** 16, 24 or 40px. */
+  size?: 'sm' | 'md' | 'lg';
+}
+```
+
+Any other attribute goes on the `<span>`.
+
+## Content
+
+### Accordion
+
+A row you press to open what's under it. The browser does the work (<details>): it opens by keyboard, a page search
+finds its text, and it needs no script. Several in a row join into one box. For reference people look up one piece at a
+time, not for a story: readers skip what they can't see.
+
+```astro
+<Accordion label="Shipping" note="3 options" group="faq">…</Accordion>
+```
+
+```ts
+interface AccordionProps {
+  /** What's inside, in a few words. */
+  label: string;
+  /** Small print at the end of the row: a count, a date. */
+  note?: string;
+  /** Starts open. */
+  open?: boolean;
+  /** Of those with the same group, one is open at a time. */
+  group?: string;
+  /** Makes the label a heading of this level, when it belongs in the page's outline. */
+  level?: 2 | 3 | 4 | 5 | 6;
+}
+```
+
+Any other attribute goes on the `<details>`.
+
+### Avatar
+
+A person's photo in a circle, or their initials until it loads, or in its place.
+
+```astro
+<Avatar src={photo} initials="AM" alt="Ada Moreno" />
+```
+
+Beside their name, leave out `alt`: the name already says who it is.
+
+```ts
+interface AvatarProps {
+  /** An imported image, which is made small for you, or an address. */
+  src?: ImageMetadata | string;
+  /** Who it is, when nothing beside it says. */
+  alt?: string;
+  /** Two letters. */
+  initials?: string;
+  /** 28, 40 or 64px. */
+  size?: 'sm' | 'md' | 'lg';
+}
+```
+
+Any other attribute goes on the `<span>`.
+
+### Byline
+
+Who said it, or who it's about: a photo, a name and what they do. Leave out what you don't have.
+
+```astro
+<Byline name="Ada Moreno" role="Content designer" photo={ada} initials="AM" />
+<Byline variant="line" name="Ada Moreno" role="on her blog" />
+```
+
+A way to reach them goes in the slot `action`.
+
+```ts
+interface BylineProps {
+  name: string;
+  /** What they do, or where they said it. */
+  role?: string;
+  /** Their photo: an imported image, or an address. */
+  photo?: ImageMetadata | string;
+  /** Shown until the photo loads, or in its place. */
+  initials?: string;
+  /** row: the role beside the name, wrapping under it. stacked: always under it. line: a sentence, for the source of a quote. */
+  variant?: 'row' | 'stacked' | 'line';
+}
+```
+
+Slots:
+
+```ts
+/** A link or button at the end, such as an IconButton to their profile. */
+action?: string;
+```
+
+Any other attribute goes on the `<div>`.
+
+### CodeBlock
+
+Code, colored when the site is built, with line numbers and a Copy button.
+
+```astro
+<CodeBlock lang="css" file="styles/site.css" code={css} />
+```
+
+The numbers aren't copied or selected.
+
+```ts
+interface CodeBlockProps {
+  /** The code, as text. */
+  code: string;
+  /** What it's written in: any language Astro's Code knows. */
+  lang?: ComponentProps<typeof Code>['lang'];
+  /** The file it's from, shown in the bar in place of the language. */
+  file?: string;
+  /** Its name for screen readers. Left out, it's the file or the language. */
+  label?: string;
+  /** Numbers the lines. Off for a line or two. */
+  numbers?: boolean;
+  /** The button's words, in your language. */
+  labels?: { copy?: string; copied?: string; selected?: string };
+}
+```
+
+Any other attribute goes on the `<div>`.
+
+### Fact
+
+One label and its value, inside Facts: words, a link, a list.
+
+```astro
+<Facts variant="list"><Fact label="Site"><a href="…">example.com</a></Fact></Facts>
+```
+
+```ts
+interface FactProps {
+  /** What the value is. */
+  label: string;
+}
+```
+
+Any other attribute goes on the `<div>`.
+
+### Facts
+
+Labels and their values.
+
+```astro
+<Facts items={[{ label: 'Role', value: 'Product designer' }, { label: 'Year', value: '2026' }]} />
+```
+
+For a value with more in it, such as a link, put a Fact inside. Both can go in one set, items first.
+
+```ts
+interface FactsProps {
+  /** Each label and its value, as text. */
+  items?: { label: string; value: string | number }[];
+  /** row: across, as many as fit, under a line. wrap: the same with no line, for inside a Card. list: one under another, between hairlines. */
+  variant?: 'row' | 'wrap' | 'list';
+}
+```
+
+Slots:
+
+```ts
+/** A Fact for each value that's more than text. */
+default?: string;
+```
+
+Any other attribute goes on the `<dl>`.
+
+### Kbd
+
+A key, or keys pressed together.
+
+```astro
+Press <Kbd>Esc</Kbd> to close.   <Kbd keys={['⌘', 'K']} />
+```
+
+```ts
+interface KbdProps {
+  /** Keys pressed together. For one key, put it inside instead. */
+  keys?: string[];
+}
+```
+
+Any other attribute goes on the `<kbd>`.
+
+### Quote
+
+Someone else's words, and who said them.
+
+```astro
+<Quote text="…" name="Ada Moreno" role="Content designer" photo={ada} />
+<Quote variant="review" rating="5 of 5" name="Sep 25 · Bren" title="Finally" text="…" />
+<Quote variant="pull" text="“…”" name="Ada Moreno" role="on her blog" />
+```
+
+When the words carry marks or links, put a paragraph inside in place of `text`.
+
+```ts
+interface QuoteProps {
+  /** testimonial: who they are, then their words. review: a customer's, with a rating. pull: one line set large. */
+  variant?: 'testimonial' | 'review' | 'pull';
+  /** The words. */
+  text?: string;
+  /** Who said it. On a review, when, too. */
+  name: string;
+  /** What they do, or where they said it. */
+  role?: string;
+  /** Their photo: an imported image, or an address. */
+  photo?: ImageMetadata | string;
+  /** Shown until the photo loads, or in its place. */
+  initials?: string;
+  /** Puts the role on its own line, for a set whose roles differ in length. */
+  stacked?: boolean;
+  /** A review's stars, in words: "5 of 5". */
+  rating?: string;
+  /** A review's title. */
+  title?: string;
+  /** The title's heading level. */
+  level?: 2 | 3 | 4 | 5 | 6;
+  /** Where the words were published. It isn't shown. */
+  cite?: string;
+}
+```
+
+Slots:
+
+```ts
+/** The words in a paragraph, in place of text. */
+default?: string;
+/** A testimonial's link or button beside the name, such as an IconButton to their profile. */
+action?: string;
+```
+
+Any other attribute goes on the `<figure>`.
+
+### Results
+
+Results, set large: two to four figures in a row, each with a label over it and what it counts under it.
+
+```astro
+<Results items={[{ label: 'Before', value: '62%' }, { label: 'After', value: '71%', note: 'First three months', highlight: true }]} />
+```
+
+```ts
+interface Item {
+  label: string;
+  /** The figure, with its unit. */
+  value: string;
+  /** What it counts, or when. */
+  note?: string;
+  /** The one that matters most, in the accent. One to a set. */
+  highlight?: boolean;
+}
+interface ResultsProps {
+  items: Item[];
+}
+```
+
+Any other attribute goes on the `<dl>`.
+
+### Row
+
+One line of a list, inside Rows: a mark, a label with a note under it, and a date or count at the end. With `href` the
+whole line opens it. For more than text in a part, use the slot of the same name.
+
+```astro
+<Row href="/work/" label="Northwind" note="Product designer" meta="2026"><img slot="mark" src="…" alt="" /></Row>
+```
+
+```ts
+interface RowProps {
+  label?: string;
+  /** A line under it. */
+  note?: string;
+  /** A date or a count, at the end of the line. */
+  meta?: string;
+  /** What the line opens. */
+  href?: string;
+}
+```
+
+Slots:
+
+```ts
+/** An icon or a small picture before the label. */
+mark?: string;
+label?: string;
+note?: string;
+meta?: string;
+```
+
+Any other attribute goes on the `<li>`.
+
+### Rows
+
+A list between hairlines. Each line is a Row. One that's a link has a block under it when it's pointed at.
+
+```astro
+<Rows><Row label="Product designer" note="Northwind" meta="2023–2026" /></Rows>
+```
+
+```ts
+interface RowsProps {
+  /** ol when their order matters. */
+  as?: 'ul' | 'ol';
+}
+```
+
+Any other attribute goes on the `<ul>`.
+
+### StepPill
+
+A numbered step as a small block, for a process shown at a glance. For steps with text beside them, use Steps.
+
+```astro
+<StepPill number={1} current>Listen</StepPill>
+```
+
+```ts
+interface StepPillProps {
+  /** Its place in the order. */
+  number: number | string;
+  /** The step you're on. */
+  current?: boolean;
+  /** Makes it a button, when choosing a step does something. */
+  as?: 'span' | 'button';
+}
+```
+
+Any other attribute goes on the `<button>`.
+
+### Steps
+
+Numbered parts in order: a number and a label, with the text beside them.
+
+```astro
+<Steps items={[{ label: 'Listen', text: 'Pull the research together.' }, { label: 'Draft', text: '…' }]} />
+```
+
+For more than text, one function draws what goes beside each label, and gets the step and its place:
+
+```astro
+<Steps items={fixes}>{(fix) => <p>{fix.why}</p>}</Steps>
+```
+
+For steps with dates, use Timeline.
+
+```ts
+interface Item {
+  /** What this part is, in a few words. */
+  label: string;
+  /** A sentence or two. */
+  text?: string;
+  [extra: string]: unknown;
+}
+interface StepsProps {
+  /** The parts, in order. */
+  items: Item[];
+  /** The labels' heading level. They look the same. */
+  level?: 2 | 3 | 4 | 5 | 6;
+}
+```
+
+Slots:
+
+```ts
+/** One function that draws what goes beside each label, in place of its text. */
+default?: string;
+```
+
+Any other attribute goes on the `<ol>`.
+
+### Table
+
+A table. The first cell of each row names the row.
+
+```astro
+<Table label="Rivers" columns={['River', 'Length']} rows={[['Nile', '6,650 km'], ['Amazon', '6,400 km']]} />
+```
+
+For cells with more than text, put the <tr>s inside in place of `rows`: a <th scope="row">, then a <td> each, with
+data-label="Length" for its name on a phone.
+
+```ts
+interface TableProps {
+  /** Names it for screen readers. */
+  label: string;
+  /** The column heads. */
+  columns: string[];
+  /** Each row's cells, as text. */
+  rows?: (string | number)[][];
+  /** Where it's narrow. stack: each row becomes a short block, its values under their heads. scroll: it keeps its columns and slides sideways, for numbers people compare. */
+  narrow?: 'stack' | 'scroll';
+  /** Sets it in the reading face, for a table that's part of a story. */
+  reading?: boolean;
+}
+```
+
+Slots:
+
+```ts
+/** Rows of your own, in place of `rows`. */
+default?: string;
+```
+
+Any other attribute goes on the `<table>`.
+
+### Tags
+
+The topics something covers, as a row of badges.
+
+```astro
+<Tags label="Topics" items={['Gardening', 'Soil']} />
+```
+
+For badges with an icon, put each one inside, in an <li>: <Tags label="Tools"><li><Badge>…</Badge></li></Tags>
+
+```ts
+interface TagsProps {
+  /** A word or two each. */
+  items?: string[];
+  /** Names the set for screen readers, when nothing on the page does. */
+  label?: string;
+}
+```
+
+Slots:
+
+```ts
+/** Badges of your own, each in an <li>, after any items. */
+default?: string;
+```
+
+Any other attribute goes on the `<ul>`.
+
+### Timeline
+
+Dated steps down a line, oldest first. Everything shows at once. The line and its dots fill in as you scroll to them,
+where the browser can do that without a script; elsewhere, and with reduced motion, they start filled.
+
+```astro
+<Timeline items={[{ date: 'Dec 13', label: 'Found', text: '…' }, { date: 'Dec 23', label: 'Fixed', text: '…', current: true }]} />
+```
+
+For more than text, one function draws the rest of each step, and gets the step and its place:
+
+```astro
+<Timeline items={versions}>{(v) => <img … />}</Timeline>
+```
+
+For parts in order with no dates, use Steps.
+
+```ts
+interface Item {
+  /** The date, or the dates it ran. */
+  date: string;
+  /** What happened, in a few words. */
+  label: string;
+  /** A sentence or two. */
+  text?: string;
+  /** The one that holds today, in the accent. */
+  current?: boolean;
+  [extra: string]: unknown;
+}
+interface TimelineProps {
+  /** The steps, oldest first. */
+  items: Item[];
+  /** Sets what the function draws beside the text where there's room, not under it. */
+  split?: boolean;
+  /** The labels' heading level. They look the same. */
+  level?: 2 | 3 | 4 | 5 | 6;
+}
+```
+
+Slots:
+
+```ts
+/** One function that draws the rest of each step. It gets the step and its place. */
+default?: string;
+```
+
+Any other attribute goes on the `<ol>`.
+
+## Media
+
+### Carousel
+
+A row that slides past, one step at a time: swipe, scroll, or use the arrows and dots. It never moves by itself.
+
+```astro
+<Carousel label="Harbor photos" images={[{ src: photo, alt: '…' }]} ratio="4 / 3" />
+```
+
+Or boxes, two at a time where there's room, drawn by one function that gets the item and its place:
+
+```astro
+<Carousel label="What people say" items={quotes} labels={{ item: 'Quote' }}>{(q) => <Card><Quote {...q} /></Card>}</Carousel>
+```
+
+Without scripts it's a strip you scroll. With nowhere to go, there are no arrows or dots.
+
+```ts
+interface Photo {
+  /** An imported image, which is made in each size it's needed in, or an address. */
+  src: ImageMetadata | string;
+  /** What's in it. */
+  alt: string;
+  /** The part to keep when it's cropped to the frame, as CSS object-position. */
+  position?: string;
+  /** How wide it's shown, when that isn't the frame's width: a wide picture cropped to a tall frame. */
+  sizes?: string;
+  /** What pressing it opens, and that in words, which show when it's pointed at. */
+  link?: { href: string; label: string; newTab?: boolean };
+}
+interface Labels {
+  /** What one is called. */
+  item?: string;
+  previous?: string;
+  next?: string;
+  /** Its place. {n} and {count} are filled in; {to} is the last one in view, when there's more than one. */
+  place?: string;
+  places?: string;
+  /** What a screen reader calls the whole thing, and one of its parts. */
+  carousel?: string;
+  slide?: string;
+}
+interface CarouselProps {
+  /** Names the set for screen readers: "Harbor photos". */
+  label: string;
+  /** Pictures, one to a frame. */
+  images?: Photo[];
+  /** In place of images: what each box is drawn from. The function inside draws them. */
+  items?: Record<string, unknown>[];
+  /** The frame's shape for pictures, width / height. */
+  ratio?: string;
+  /** How wide the frame is shown, for picking a file. */
+  sizes?: string;
+  /** Its words, in your language. */
+  labels?: Labels;
+}
+```
+
+Slots:
+
+```ts
+/** With items: one function that draws every box. With images: the icon on a picture that opens something, in place of the arrow. As a function, it gets the picture and its place. */
+default?: string;
+```
+
+Any other attribute goes on the `<div>`.
+
+### Glass
+
+Reeded glass with a light behind it, for the top of a card or a page. The light crosses as you scroll. What you put
+inside sits over it, at the bottom, where the light has faded out, so text there stays readable.
+
+```astro
+<Glass style="--ds-glass-light: var(--ds-color-info)"><h2>Northwind</h2></Glass>
+```
+
+Yours to set: --ds-glass-light, --ds-glass-shade (a second, deeper light) and --ds-glass-ground, in any CSS color.
+It's decoration: screen readers don't hear of it. With reduced motion it's still. Without scripts or WebGL it's drawn
+in plain CSS. The idea of a light behind reeded glass was inspired by tenity.com; the code is our own.
+
+```ts
+interface GlassProps {
+  /** How wide each rod of glass is, in px. */
+  rod?: number;
+  /** Which way the light crosses. Alternate it down a page of cards. */
+  direction?: 'left' | 'right';
+}
+```
+
+Slots:
+
+```ts
+/** What sits over it. */
+default?: string;
+```
+
+Any other attribute goes on the `<div>`.
+
+### Icon
+
+The few icons the parts use themselves. For anything else, put any SVG or icon component where these go: a button's
+`icon` slot takes whatever you give it. It's as tall as the text beside it, and takes its color.
+
+```astro
+<Button>Next <Icon slot="icon-end" name="arrow-right" /></Button>
+```
+
+An icon of your own leans in a button as these do, if it has data-icon="arrow-right" (or -left, -down, -up-right).
+Hidden from screen readers unless it has a label.
+
+```ts
+interface IconProps {
+  /** Which one. */
+  name: IconName;
+  /** What it means, for screen readers, when no words beside it say so. */
+  label?: string;
+}
+```
+
+Any other attribute goes on the `<svg>`.
+
+### ZoomImage
+
+A picture that opens as large as the window. The large file is fetched when it's opened, never with the page.
+
+```astro
+<ZoomImage src={photo} alt="Dunes at dusk" caption="Dunes, 2026" />
+```
+
+Esc, the X or a press beside the picture closes it. Until the large file is here, the small one stands in for it.
+
+```ts
+interface ZoomImageProps {
+  /** An imported image, which is made in each size it's needed in, or an address. */
+  src: ImageMetadata | string;
+  /** The file to open, when it's another one: a sharper copy, or a wider crop. */
+  full?: ImageMetadata | string;
+  /** With a `full` cut to another shape: its width in px. */
+  fullWidth?: number;
+  /** Its height in px. */
+  fullHeight?: number;
+  /** The part of this picture `full` shows, as shares of its width and height: left, top, width, height. */
+  crop?: [number, number, number, number];
+  /** What the picture shows. It names the button too. */
+  alt: string;
+  /** Its own width in px. Needed with an address. */
+  width?: number;
+  /** Its own height in px. Needed with an address. */
+  height?: number;
+  /** With an address: other sizes of it. */
+  srcset?: string;
+  /** How wide it's shown, for picking a file: "(min-width: 760px) 720px, 100vw". */
+  sizes?: string;
+  /** The mark in the corner that says it opens. Off where the pictures are plainly a set to open. */
+  mark?: boolean;
+  /** Words over the open picture. */
+  caption?: string;
+  /** eager for a picture near the top of the page. */
+  loading?: 'lazy' | 'eager';
+  /** The words around the picture, in your language. */
+  labels?: { open?: string; close?: string };
+}
+```
+
+Any other attribute goes on the `<button>`.
+
+## Layout
+
+### Card
+
+A box around one thing: a chart, a form, a quote. It sets no space between what's inside; put a Stack in it for that.
+
+```astro
+<Card label="Results" as="section">…</Card>
+```
+
+--ds-card-padding changes its padding.
+
+```ts
+interface CardProps {
+  /** raised: a lighter ground and a hairline. plain: the shape alone, for a box that paints its own. */
+  variant?: 'raised' | 'plain';
+  /** Names it, in a row along its top. */
+  label?: string;
+  /** The label's element: a heading when it belongs in the page's outline. */
+  labelAs?: 'p' | 'h2' | 'h3' | 'h4';
+  /** Its element. A section or article with a label takes it as its name. */
+  as?: 'div' | 'section' | 'article' | 'li';
+}
+```
+
+Any other attribute goes on the `<div>`.
+
+### Grid
+
+Equal columns, as many as fit. It goes by the room it has, not the window, so the same grid works across a page, in a
+reading column or in a tab.
+
+```astro
+<Grid as="ul" columns={3} gap={20}>…</Grid>
+```
+
+```ts
+interface GridProps {
+  /** The most across. */
+  columns?: number;
+  /** The narrowest a column gets before there's one fewer, in px. */
+  min?: number;
+  /** The space between, as a step from the scale. */
+  gap?: Space;
+  /** The space between rows, when it isn't the same. With one row, it only shows once the columns stack. */
+  rowGap?: Space;
+  /** Its element. A list keeps its role. */
+  as?: 'div' | 'section' | 'ul' | 'ol';
+}
+```
+
+Any other attribute goes on the `<div>`.
+
+### Separator
+
+A line between two things.
+
+```astro
+<Separator />   <Separator orientation="vertical" />
+```
+
+```ts
+interface SeparatorProps {
+  /** vertical stands between things in a row, as tall as they are. */
+  orientation?: 'horizontal' | 'vertical';
+  /** Leaves it out for screen readers, where the line is only for looks. */
+  decorative?: boolean;
+}
+```
+
+Any other attribute goes on the `<hr>`.
+
+### Stack
+
+Things one under another, with the same space between them. It sets nothing around itself.
+
+```astro
+<Stack gap={32}><Tabs … /><Accordion … /></Stack>
+```
+
+```ts
+interface StackProps {
+  /** The space between, as a step from the scale. Left out, it's a paragraph's. */
+  gap?: Space;
+  /** Its element. A list keeps its role. */
+  as?: 'div' | 'section' | 'ul' | 'ol' | 'form';
+}
+```
+
+Any other attribute goes on the `<div>`.
+
+### VisuallyHidden
+
+Words for screen readers alone.
+
+```astro
+<VisuallyHidden>Page 2 of 5</VisuallyHidden>
+```
+
+```ts
+interface VisuallyHiddenProps {
+  /** Its element, such as a heading that the design doesn't show. */
+  as?: 'span' | 'p' | 'h1' | 'h2' | 'h3';
+}
+```
+
+Any other attribute goes on the `<span>`.
+
+## Tokens
+
+Use a color by its job. The raw palette isn't listed, because only the roles read it.
+
+- `--ds-font-family-reading`: Paragraphs and titles.
+- `--ds-font-family-ui`: Anything you operate.
+- `--ds-font-family-mono`: Numbers and code.
+- `--ds-font-size-display`: One line that has the screen to itself.
+- `--ds-font-size-h1`: A page's title.
+- `--ds-font-size-h2`: A section's title.
+- `--ds-font-size-h3`: A title inside a section, and the lead paragraph.
+- `--ds-font-size-body`: Every paragraph and list.
+- `--ds-font-size-label`: Small-caps labels.
+- `--ds-font-size-small`: Controls and captions.
+- `--ds-font-size-meta`: Tags, table heads and dates.
+- `--ds-font-weight-title`
+- `--ds-font-weight-regular`
+- `--ds-font-weight-medium`
+- `--ds-font-weight-bold`
+- `--ds-font-leading-title`
+- `--ds-font-leading-lead`
+- `--ds-font-leading-body`
+- `--ds-font-leading-ui`
+- `--ds-font-leading-data`
+- `--ds-text-control`: What you operate, and captions.
+- `--ds-text-control-strong`: Names, and what's chosen.
+- `--ds-text-meta`: Table heads and credits.
+- `--ds-text-meta-strong`: Tags.
+- `--ds-text-data`: Dates, counts and code.
+- `--ds-space-2`
+- `--ds-space-4`
+- `--ds-space-6`
+- `--ds-space-8`
+- `--ds-space-12`
+- `--ds-space-16`
+- `--ds-space-20`
+- `--ds-space-24`
+- `--ds-space-32`
+- `--ds-space-40`
+- `--ds-space-48`
+- `--ds-space-64`
+- `--ds-space-sub`: Between the parts of a section.
+- `--ds-space-section`: Between sections.
+- `--ds-space-gutter`: The sides of a page. Never less than the phone's safe area.
+- `--ds-width-read`: Text, and most of what sits with it.
+- `--ds-width-wide`: Galleries and wide figures.
+- `--ds-width-page`: The widest a page gets.
+- `--ds-control-sm`
+- `--ds-control-md`
+- `--ds-control-lg`
+- `--ds-control-tap`: The least a finger should have.
+- `--ds-radius-sm`: Text with a focus ring.
+- `--ds-radius-inner`: A block inside a control or a menu: the chosen tab, an item.
+- `--ds-radius-md`: Controls, and what sits inside a card.
+- `--ds-radius-lg`: Cards and dialogs.
+- `--ds-radius-full`: Things that are round: a dot, a face, a thin track. Not controls.
+- `--ds-duration-press`: A press, and a block that follows the pointer.
+- `--ds-duration-exit`
+- `--ds-duration-hover`: A color changing.
+- `--ds-duration-move`: A block moving to what you chose, and things opening.
+- `--ds-duration-slow`
+- `--ds-duration-reveal`
+- `--ds-ease-out`: Things arriving.
+- `--ds-ease-snap`: Controls answering.
+- `--ds-ease-exit`: Things leaving.
+- `--ds-layer-sticky`
+- `--ds-layer-popup`
+- `--ds-layer-tooltip`
+- `--ds-color-background`: The page.
+- `--ds-color-sunk`: Where you type or slide, a step below whatever it sits on.
+- `--ds-color-surface`: A card or a panel.
+- `--ds-color-raised`: What you press, and the block under what you chose.
+- `--ds-color-hover`: Something raised, pointed at.
+- `--ds-color-text`: Titles, names and key facts.
+- `--ds-color-text-muted`: Reading text.
+- `--ds-color-text-subtle`: Labels and dates.
+- `--ds-color-border`: A hairline that only decorates. Too faint to mark a control.
+- `--ds-color-border-control`: The edge of a field, checkbox, radio or switch: at least 3 to 1 on every ground. A button needs none, its words show where it is.
+- `--ds-color-border-strong`: A pointed-at edge.
+- `--ds-color-primary`: The main action's fill.
+- `--ds-color-on-primary`
+- `--ds-color-accent`: The one accent: focus, links, and the words of what's on, chosen or done. Never a large fill.
+- `--ds-color-on-accent`
+- `--ds-color-accent-subtle`: A quiet fill behind text about it.
+- `--ds-color-link`
+- `--ds-color-focus`
+- `--ds-color-danger`: Something is wrong, or can't be undone. Always with words.
+- `--ds-color-on-danger`: Text and icons on a solid fill of it.
+- `--ds-color-danger-subtle`: A quiet fill behind text about it.
+- `--ds-color-success`: It worked. Always with words.
+- `--ds-color-on-success`: Text and icons on a solid fill of it.
+- `--ds-color-success-subtle`: A quiet fill behind text about it.
+- `--ds-color-warning`: Worth a look before going on. Always with words.
+- `--ds-color-on-warning`: Text and icons on a solid fill of it.
+- `--ds-color-warning-subtle`: A quiet fill behind text about it.
+- `--ds-color-info`: Good to know.
+- `--ds-color-on-info`: Text and icons on a solid fill of it.
+- `--ds-color-info-subtle`: A quiet fill behind text about it.
+- `--ds-color-glass`: A control on top of a picture, with an 8px blur.
+- `--ds-color-scrim`: Behind a dialog.
+- `--ds-shadow-raised`: What you press or chose: a lit top edge, and a little lift.
+- `--ds-shadow-pressed`: The same, pushed down.
+- `--ds-shadow-media`: A faint line around a picture.
+- `--ds-shadow-lifted`: A screen lifted off the page.
+- `--ds-shadow-popup`: Menus, popovers and dialogs.

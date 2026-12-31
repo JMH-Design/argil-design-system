@@ -1,0 +1,72 @@
+---
+// A long read: a byline, a list of its sections that follows the reader, code, a pull quote and a defined word.
+import 'argil-design-system/styles.css';
+import 'argil-design-system/base.css';
+import 'argil-design-system/fonts.css';
+import { Byline, CodeBlock, Definition, NavList, Quote, SkipLink, Stack } from 'argil-design-system';
+
+const sections = [
+  { href: '#before', label: 'Before' },
+  { href: '#change', label: 'The change' },
+  { href: '#after', label: 'After' },
+];
+const code = `const hours = open.filter((day) => day.staffed);
+render(hours);`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why we close on Mondays</title>
+  </head>
+  <body>
+    <SkipLink href="#main" />
+    <div class="page">
+      <main id="main">
+        <article>
+          <Stack gap={24} as="section" aria-label="Introduction">
+            <h1>Why we close on Mondays</h1>
+            <p class="lead">A small museum, a broken timetable, and the week we stopped guessing.</p>
+            <Byline name="Ada Moreno" role="Visitor manager" initials="AM" />
+          </Stack>
+
+          <section id="before">
+            <h2>Before</h2>
+            <p>For years the hours on the door and the hours on the website disagreed. People came on Mondays, tried the handle, and left.</p>
+            <p>Nobody had written the hours down in one place, so nobody could say which were right.</p>
+          </section>
+
+          <section id="change">
+            <h2>The change</h2>
+            <p>We made the staff rota the <Definition term="Source of truth" meaning="The one place a fact is kept, which everything else reads.">source of truth</Definition>. The website now reads it, and so does the screen by the door.</p>
+            <CodeBlock lang="js" file="hours.js" code={code} />
+          </section>
+
+          <Quote variant="pull" text="“If it isn’t on the rota, we aren’t open.”" name="Bren Okoye" role="Front desk" />
+
+          <section id="after">
+            <h2>After</h2>
+            <p>The door and the website haven’t disagreed since. We still close on Mondays, but now everyone knows.</p>
+          </section>
+        </article>
+      </main>
+      {/* On a phone it isn't shown: the headings do its job. */}
+      <aside><NavList label="On this page" variant="line" spy items={sections} /></aside>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-48); max-width: var(--ds-width-wide); margin-inline: auto; padding: var(--ds-space-64) var(--ds-space-gutter); }
+  article { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-sub); max-width: var(--ds-width-read); }
+  article > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-20); }
+  [id] { scroll-margin-top: var(--ds-space-32); }
+  .lead { font-size: var(--ds-font-size-h3); line-height: var(--ds-font-leading-lead); color: var(--ds-color-text); }
+  aside { display: none; }
+  @media (width >= 1024px) {
+    .page { grid-template-columns: minmax(0, 1fr) 200px; }
+    aside { display: block; }
+    aside > * { position: sticky; top: var(--ds-space-32); }
+  }
+</style>

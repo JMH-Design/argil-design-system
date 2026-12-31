@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strictest",
   "compilerOptions": { "allowJs": true, "checkJs": false, "exactOptionalPropertyTypes": false, "noPropertyAccessFromIndexSignature": false },
-  "include": ["src", "playground/src", "playground/.astro/types.d.ts", "scripts", "stories"],
+  "include": ["src", "examples", "playground/src", "playground/.astro/types.d.ts", "scripts", "stories"],
   "exclude": ["playground/dist"]
 }
