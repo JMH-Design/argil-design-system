@@ -109,6 +109,15 @@ describe('overlays', { concurrency: atOnce(4) }, () => {
     await settles(async () => assert.ok(Math.abs(await img.evaluate((i) => i.getBoundingClientRect().width / i.getBoundingClientRect().height) - 1.6) < 0.01, 'the wide picture, in a wide window'));
   });
 
+  for (const [width, name] of [[1280, '--stand-in'], [390, '--narrow-stand-in']]) inEach(`ZoomImage finds the picture that stands in from the page, not from the stylesheet, at ${width}px`, '/parts/zoomimage/', { viewport: { width, height: 844 } }, async (page) => {
+    // A relative address, as a site built to run in any folder has. The stylesheet is in another folder.
+    const [shown, wanted] = await page.locator('.ds-zoom-has-narrow').evaluate((stage, name) => {
+      stage.style.setProperty(name, 'url("./small.png")');
+      return [getComputedStyle(stage.querySelector('img')).backgroundImage, `url("${new URL('./small.png', document.baseURI)}")`];
+    }, name);
+    assert.equal(shown, wanted);
+  });
+
   inEach('ZoomImage can be brought closer when it is shown small, and starts over when it closes', '/parts/zoomimage/', { viewport: { width: 844, height: 340 } }, async (page, engine) => {
     // Its file is 1200 wide. On a tall, narrow window it's fitted to the width.
     await page.setViewportSize({ width: 400, height: 1000 });

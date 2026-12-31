@@ -19,6 +19,19 @@ inEach('a documentation page is dark all the way through', `${url}/iframe.html?i
   const light = await page.$$eval('.sbdocs-wrapper, .docs-story, .sbdocs-preview, .docblock-argstable-body td', (all) => all.filter((e) => { const [r, , , a = 1] = getComputedStyle(e).backgroundColor.match(/[\d.]+/g).map(Number); return a > 0 && r > 90; }).map((e) => e.className));
   assert.deepEqual(light, []);
 });
+// Storybook's addresses are relative, so a picture looked for in the wrong folder logs a 404, which fails the test.
+for (const width of [1280, 390]) inEach(`every ZoomImage finds its pictures at ${width}px`, `${url}/iframe.html?id=media-zoomimage--examples&viewMode=story&globals=a11y.manual:!true`, { only: ['chrome'], viewport: { width, height: 844 } }, async (page) => {
+  await page.waitForSelector('.ds-zoom');
+  for (const button of await page.locator('.ds-zoom').all()) {
+    await button.click();
+    const img = page.locator('.ds-zoom-view[open] .ds-zoom-stage img');
+    await page.waitForFunction(() => { const i = document.querySelector('.ds-zoom-view[open] img'); return i.complete && i.naturalWidth > 0; });
+    const small = await img.evaluate((i) => getComputedStyle(i).backgroundImage.slice(5, -2));
+    assert.equal(await page.evaluate(async (u) => (await fetch(u)).status, small), 200, `${small} is there`);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('.ds-zoom-view[open]'));
+  }
+});
 // a11y.manual keeps Storybook's own axe from running at the same moment as this one.
 describe('stories', { concurrency: atOnce(4) }, () => {
   for (const { id } of stories) inEach(id, `${url}/iframe.html?id=${id}&viewMode=story&globals=a11y.manual:!true`, { only: ['chrome'] }, async (page) => {

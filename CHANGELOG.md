@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0, a minor version can change how a component is used.
 
+## Unreleased
+
+- An open `ZoomImage` finds the small picture that stands in while the large one loads when its address is relative. Before, it was looked for in the stylesheet's folder.
+
 ## 0.3.1
 
 - The Zoom in button of an open `ZoomImage` is out of sight until someone tabs to it. A press on the picture does the same, and the cursor says so.

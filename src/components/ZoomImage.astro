@@ -113,7 +113,8 @@ const opens = { commandfor: `${id}-view`, command: 'show-modal', 'aria-haspopup'
   <div class:list={['ds-zoom-stage', wide.ratio > 1.3 && 'ds-zoom-wide', phone && 'ds-zoom-has-narrow', narrow?.swipe && 'ds-zoom-narrow-swipe']} style={joinStyle(stage)} tabindex="0" role="group" aria-label={alt}>
     <picture>
       {phone && <source media={NARROW} srcset={phone.large} width={phone.width} height={phone.height} />}
-      <img src={wide.large} alt={alt} width={wide.width} height={wide.height} loading="lazy" decoding="async" />
+      {/* The style is here, not in dialog.css: there, a relative address would be looked for from the stylesheet's folder. */}
+      <img src={wide.large} alt={alt} width={wide.width} height={wide.height} loading="lazy" decoding="async" style="background-image:var(--stand-in)" />
     </picture>
   </div>
 </dialog>

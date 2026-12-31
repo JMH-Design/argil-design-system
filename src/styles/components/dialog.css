@@ -40,7 +40,7 @@
   .ds-zoom-closer[aria-pressed="true"] path { d: path("M5.5 12h13"); }
   /* As large as the window, whatever the file's own size. */
   .ds-zoom-stage { --ds-focus-offset: -2px; flex: 1; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; container-type: size; }
-  .ds-zoom-stage img { flex: none; width: min(100cqw, 100cqh * var(--ratio)); height: auto; max-width: none; aspect-ratio: var(--ratio); margin: auto; background: var(--stand-in) var(--stand-in-place, center / contain) no-repeat; }
+  .ds-zoom-stage img { flex: none; width: min(100cqw, 100cqh * var(--ratio)); height: auto; max-width: none; aspect-ratio: var(--ratio); margin: auto; background: var(--stand-in-place, center / contain) no-repeat; }
   /* On a phone held upright, a wide picture fills the height and is swiped across: fitted to the width, it's too small. */
   @media (max-width: 600px) and (orientation: portrait) { .ds-zoom-wide img { width: calc(100cqh * var(--ratio)); } }
   /* The phone's own picture, where there is one (NARROW in ZoomImage.astro). */
