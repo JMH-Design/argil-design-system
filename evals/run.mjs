@@ -4,7 +4,7 @@
 //   node evals/run.mjs before argil-design-system@0.1.0 README.md --set held-out --times 3
 // The agent can read and write in its project, and run its build and its type check. It can't see this repo or the web.
 import { execFile, execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,19 +41,22 @@ const agent = (dir, task, model) => new Promise((done) => {
 
 const jobs = Array.from({ length: Number(values.times) }, (_, n) => tasks.filter((t) => t.set === values.set).flatMap((task) => values.models.split(',').map((model) => ({ task, model, n: n + 1 })))).flat();
 const results = [];
+let stopped;
 const work = async () => {
   for (let job; (job = jobs.shift());) {
     const id = `${job.task.id}-${job.model.split('-')[1]}-${job.n}`, dir = join(out, id), saved = join(out, `${id}.json`);
     if (existsSync(saved)) { results.push(JSON.parse(readFileSync(saved, 'utf8'))); continue; }
     execFileSync('cp', process.platform === 'darwin' ? ['-Rc', base, dir] : ['-R', '--reflink=auto', base, dir]);
     const said = await agent(dir, job.task, job.model);
-    const result = { id, task: job.task.id, model: job.model, run: job.n, finished: !said.is_error, turns: said.num_turns, seconds: Math.round((said.duration_ms ?? 0) / 1000), dollars: said.total_cost_usd, ...(await score(dir, job.task.id, join(out, id))) };
-    if (said.is_error) result.said = said.result ?? said.subtype;
+    // An agent that was cut off didn't build a page, good or bad. Stop, save nothing, and carry on from here next time.
+    if (said.is_error) { jobs.length = 0; rmSync(dir, { recursive: true }); stopped = `${id}: ${said.result ?? said.subtype}`; return; }
+    const result = { id, task: job.task.id, model: job.model, run: job.n, turns: said.num_turns, seconds: Math.round((said.duration_ms ?? 0) / 1000), dollars: said.total_cost_usd, ...(await score(dir, job.task.id, join(out, id))) };
     writeFileSync(saved, JSON.stringify(result, null, 2));
     results.push(result);
-    console.log(id.padEnd(22), String(result.total).padStart(3), 'mistakes', JSON.stringify(Object.fromEntries(Object.entries(result.counts).filter(([, v]) => v))), `${result.seconds}s $${result.dollars?.toFixed(2)}`, result.finished ? '' : `NOT FINISHED: ${result.said}`);
+    console.log(id.padEnd(22), String(result.total).padStart(3), 'mistakes', JSON.stringify(Object.fromEntries(Object.entries(result.counts).filter(([, v]) => v))), `${result.seconds}s $${result.dollars?.toFixed(2)}`);
   }
 };
 await Promise.all(Array.from({ length: Number(values.at) }, work));
 const sum = (f) => results.reduce((a, r) => a + f(r), 0);
 console.log(`${name}: ${results.length} pages, ${(sum((r) => r.total) / results.length).toFixed(1)} mistakes a page, ${results.filter((r) => !r.total).length} with none, $${sum((r) => r.dollars ?? 0).toFixed(2)}`);
+if (stopped) { console.error(`Stopped, with pages still to build. ${stopped}`); process.exit(1); }

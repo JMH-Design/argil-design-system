@@ -71,7 +71,7 @@ const serve = (dir) => new Promise((ready) => {
 
 const seen = async (dir, task, shot) => {
   const server = await serve(join(dir, 'dist')), browser = await chromium.launch({ channel: 'chrome' });
-  const found = { accessibility: [], sideways: [], errors: [], missing: [], mainButtons: [] };
+  const found = { accessibility: [], sideways: [], errors: [], missing: [], mainButtons: [], spacing: [] };
   try {
     for (const [name, width, height] of [['laptop', 1280, 800], ['phone', 390, 844]]) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), page = await context.newPage();
@@ -85,6 +85,22 @@ const seen = async (dir, task, shot) => {
       const tops = await page.evaluate(() => [...document.querySelectorAll('.ds-button-fill')].filter((b) => !b.closest('dialog, [popover]') && b.checkVisibility()).map((b) => b.getBoundingClientRect().top + scrollY));
       const most = Math.max(0, ...tops.map((t) => tops.filter((u) => u >= t && u < t + height).length));
       if (most > 1) found.mainButtons.push(...Array(most - 1).fill(`${name}: ${most} in one view`));
+      // A heading belongs with what's under it, so it neither touches it nor drifts away; and accordions in a row are one box.
+      // Added after the first round: its pages passed every other count with a heading's own text a screen away.
+      if (name === 'laptop') found.spacing.push(...await page.evaluate(() => {
+        const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && !e.closest('dialog, [popover], .ds-visually-hidden') && e.getClientRects().length;
+        const all = [...document.querySelectorAll('main *')].filter(shown), wrong = [];
+        for (const h of document.querySelectorAll('main :is(h1, h2, h3, h4)')) {
+          if (!shown(h) || h.closest('[class*="ds-"]:not(.ds-stack, .ds-grid, .ds-card)') || /ds-/.test(h.className)) continue;
+          const low = h.getBoundingClientRect().bottom;
+          const next = all.slice(all.indexOf(h) + 1).find((e) => !h.contains(e) && !e.contains(h) && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().top >= low - 4);
+          const gap = next && Math.round(next.getBoundingClientRect().top - low);
+          if (next && (gap < 6 || gap > 56)) wrong.push(`${gap}px under "${h.textContent.trim().slice(0, 40)}"`);
+        }
+        const rows = all.filter((e) => e.matches('details.ds-accordion, .ds-accordion'));
+        for (const [i, a] of rows.entries()) { const gap = Math.round((rows[i + 1]?.getBoundingClientRect().top ?? 0) - a.getBoundingClientRect().bottom); if (rows[i + 1] && a.parentElement === rows[i + 1].parentElement && gap > 8) { wrong.push(`${gap}px between accordions`); break; } }
+        return wrong;
+      }));
       if (name === 'laptop') for (const [role, label, least] of task.needs) {
         const roles = role instanceof RegExp ? ['button', 'link'] : [role];
         let count = 0;

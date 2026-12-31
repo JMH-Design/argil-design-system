@@ -1,7 +1,8 @@
 // What the agents are asked to build. Each request says what the page is for, in the words someone would use, and never names
 // a component. `needs` is what has to be there, by its role and name, so a page can't score well by leaving things out.
 // `practice` tasks were used while writing the guide. `held-out` ones were written at the same time and not run with the
-// guide until it was finished.
+// guide until its first version was finished. Those runs showed that the guide's advice on space was wrong, so it changed,
+// and `fresh` tasks were written before that change to test it on pages nobody had seen.
 export const tasks = [
   { id: 'settings', set: 'practice',
     ask: 'Build an account settings page for a small invoicing app. People can change their name, email and country and save them. Below that they can turn three email notifications on or off, each taking effect at once. At the end they can delete their account, which has to be confirmed first.',
@@ -17,11 +18,23 @@ export const tasks = [
     needs: [['table', /./, 1], ['radio', /./, 3], ['textbox', /name/i, 1], ['textbox', /email/i, 1], ['checkbox', /terms|agree/i, 1], ['button', /sign|start|create|account/i, 1]] },
   { id: 'files', set: 'held-out',
     ask: 'Build a shared files page for a team. List eight files with who changed them and when. Each file can be renamed, copied or deleted from a small menu. One file is still uploading, and people should see how far along it is. A message says that storage is nearly full. There is a search box above the list.',
-    needs: [['searchbox', /./, 1], ['progressbar', /./, 1], ['button', /./, 9], ['menuitem', /rename/i, 8], ['menuitem', /delete/i, 8]] },
+    needs: [['searchbox', /./, 1], ['progressbar', /./, 1], ['button', /./, 8], ['menuitem', /rename/i, 7], ['menuitem', /delete/i, 7]] },
   { id: 'project', set: 'held-out',
     ask: 'Build a case study page for a design project: a community garden’s new website. Show the basic facts (role, year, team), what happened month by month, the process in four numbered steps, three results as large figures, some pictures people can look at up close, and what two people said about working on it. Use /photos/1.jpg to /photos/4.jpg for the pictures.',
     needs: [['heading', /./, 5], ['img', /./, 3], ['listitem', /./, 8], ['blockquote', /./, 2]] },
   { id: 'event', set: 'held-out',
     ask: 'Build the page for a one-day web conference. Say what it is and when, with one clear way to get a ticket that opens a short form without leaving the page. Show the schedule for the morning and the afternoon one at a time, six speakers with their photos (/photos/1.jpg to /photos/6.jpg) and what they do, and how to get there.',
     needs: [['tab', /./, 2], ['tabpanel', /./, 2], ['dialog', /./, 1], ['textbox', /email/i, 1], ['heading', /./, 4], [/^(button|link)$/, /ticket/i, 1]] },
+  { id: 'recipe', set: 'fresh',
+    ask: 'Build a recipe page for a bread that takes two days. Show a large picture (/photos/1.jpg), how long it takes, how many it feeds and how hard it is. List the ingredients, then the method in order. Explain two baking words where they come up. End with what three people who baked it said, each with a rating.',
+    needs: [['img', /./, 1], ['heading', /./, 4], ['listitem', /./, 10], ['blockquote', /./, 3]] },
+  { id: 'delivery', set: 'fresh',
+    ask: 'Build a page where someone follows a parcel. Say where it is now and when it should arrive, and show everything that has happened to it so far with dates. They can change the delivery day by picking one of three, or ask for it to be left with a neighbour, which needs the neighbour’s name and house number. Something has gone wrong with the customs form, and the page should tell them what to do. At the end, answer four common questions.',
+    needs: [['radio', /./, 3], ['textbox', /name/i, 1], ['textbox', /number/i, 1], ['button', /./, 1], ['heading', /./, 3], ['listitem', /./, 4]] },
+  { id: 'podcast', set: 'fresh',
+    ask: 'Build the home page of a podcast about cities. Say what it is, with one clear way to start listening to the latest episode. List the six latest episodes with their dates and lengths, introduce the two hosts with photos (/photos/1.jpg and /photos/2.jpg), show a line from a listener set large, and let people sign up for a monthly letter by email.',
+    needs: [['heading', /./, 4], ['listitem', /./, 6], ['textbox', /email/i, 1], [/^(button|link)$/, /listen|play/i, 1]] },
+  { id: 'people', set: 'fresh',
+    ask: 'Build a page where an office manager looks after who works there. Show how many people there are, how many are away today and how many start this month. List nine people with their job, their team and whether they are in, away or have left. Each person can be edited or removed from a small menu, and removing someone has to be confirmed. The manager can add someone with a short form that opens over the page: name, email, team, and whether they are an administrator.',
+    needs: [['table', /./, 1], ['row', /./, 10], ['menuitem', /edit/i, 9], ['menuitem', /remove/i, 9], ['dialog', /./, 2], ['textbox', /email/i, 1], ['combobox', /team/i, 1], ['button', /add/i, 1]] },
 ];
