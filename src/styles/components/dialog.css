@@ -35,6 +35,8 @@
   .ds-zoom-bar > span { flex: 1; }
   .ds-zoom-bar .ds-icon-button { --ds-focus-offset: -3px; margin-inline-end: -10px; }
   .ds-zoom-closer[hidden] { display: none; }
+  /* A press on the picture does the same, and the cursor says so. Seen only by someone who tabs to it. */
+  .ds-zoom-closer:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ds-zoom-closer[aria-pressed="true"] path { d: path("M5.5 12h13"); }
   /* As large as the window, whatever the file's own size. */
   .ds-zoom-stage { --ds-focus-offset: -2px; flex: 1; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; container-type: size; }

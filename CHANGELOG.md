@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0, a minor version can change how a component is used.
 
+## Unreleased
+
+- The Zoom in button of an open `ZoomImage` is out of sight until someone tabs to it. A press on the picture does the same, and the cursor says so.
+
 ## 0.3.0
 
 - `ZoomImage` takes a `narrow` picture, for phones: a phone's version of a screen, or a closer crop.

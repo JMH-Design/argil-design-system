@@ -1335,7 +1335,7 @@ A picture that opens as large as the window. The large file is fetched when it's
 ```
 
 A picture made for a wide window can bring another for a phone: `narrow`. Both need to fit the one `alt`.
-Open, a picture shown much smaller than its file can be brought closer: a press on it, or the button beside the X.
+Open, a picture shown much smaller than its file can be brought closer: a press on it, and the cursor says so. Someone who tabs gets a button for it.
 Esc, the X or a press beside the picture closes it. Until the large file is here, the small one stands in for it.
 
 ```ts

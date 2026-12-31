@@ -109,7 +109,7 @@ describe('overlays', { concurrency: atOnce(4) }, () => {
     await settles(async () => assert.ok(Math.abs(await img.evaluate((i) => i.getBoundingClientRect().width / i.getBoundingClientRect().height) - 1.6) < 0.01, 'the wide picture, in a wide window'));
   });
 
-  inEach('ZoomImage can be brought closer when it is shown small, and starts over when it closes', '/parts/zoomimage/', { viewport: { width: 844, height: 340 } }, async (page) => {
+  inEach('ZoomImage can be brought closer when it is shown small, and starts over when it closes', '/parts/zoomimage/', { viewport: { width: 844, height: 340 } }, async (page, engine) => {
     // Its file is 1200 wide. On a tall, narrow window it's fitted to the width.
     await page.setViewportSize({ width: 400, height: 1000 });
     await page.addStyleTag({ content: '.ds-zoom-stage:not([data-closer]) img { width: 300px !important; }' });
@@ -117,7 +117,11 @@ describe('overlays', { concurrency: atOnce(4) }, () => {
     const closer = page.getByRole('button', { name: 'Zoom in' }), img = page.locator('.ds-zoom-view[open] .ds-zoom-stage img'), width = () => img.evaluate((i) => Math.round(i.getBoundingClientRect().width));
     await closer.waitFor();
     assert.equal(await closer.getAttribute('aria-pressed'), 'false');
-    await closer.click();
+    const wide = () => closer.evaluate((b) => b.offsetWidth);
+    assert.ok(await wide() < 4, `the button is out of sight, not ${await wide()}px wide`);
+    await tabKey(page, engine, true);
+    await settles(async () => assert.ok(await wide() > 20, 'the button is in sight for the keyboard'));
+    await page.keyboard.press('Enter');
     assert.equal(await closer.getAttribute('aria-pressed'), 'true');
     const near = await width();
     assert.ok(near > 500, `${near}px, the size it was made at`);
