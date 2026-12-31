@@ -18,6 +18,17 @@ describe('each part', { concurrency: atOnce(5) }, () => { for (const name of nam
   });
   inEach(`${name} mirrors for right-to-left without a sideways scroll`, at.replace(/\/$/, '-rtl/'), { viewport: { width: 390, height: 800 } }, async (page) => { await axe(page); await noSideways(page); });
 } });
+for (const [at, end] of [['/parts/alert/', 'right'], ['/parts/alert-rtl/', 'left']]) inEach(`an Alert’s action is under its text, at the end (${at})`, at, async (page) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { under, toEnd, toBottom } = await page.$eval('.ds-alert:has(.ds-alert-action)', (alert, end) => {
+      const [block, text, button] = [alert, alert.querySelector('.ds-alert-text'), alert.querySelector('.ds-alert-action > *')].map((e) => e.getBoundingClientRect());
+      return { under: button.top >= text.bottom, toEnd: Math.abs(block[end] - button[end]), toBottom: block.bottom - button.bottom };
+    }, end);
+    assert.ok(under, `under the text at ${width}px`);
+    assert.ok(Math.abs(toEnd - toBottom) < 1, `in the corner at ${width}px: ${toEnd} from the end, ${toBottom} from the bottom`);
+  }
+});
 inEach('a class, a style and an attribute reach every part', '/test/passed/', async (page) => {
   const found = await page.$$eval('[data-part]', (all) => all.map((control) => {
     // On a form part the attribute goes on the control, and the class on the box.

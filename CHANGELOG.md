@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0, a minor version can change how a component is used.
 
+## Unreleased
+
+- `Alert` puts its `action` under the title and the text, at the end of the block. Before, it sat beside them.
+
 ## 0.1.0
 
 The first version.
