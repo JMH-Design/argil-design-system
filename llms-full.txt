@@ -1,4 +1,4 @@
-# Argil 0.3.0: every component and token
+# Argil 0.3.1: every component and token
 
 Generated from the code by `npm run docs`. How to put a page together is in AGENTS.md.
 

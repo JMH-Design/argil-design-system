@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0, a minor version can change how a component is used.
 
-## Unreleased
+## 0.3.1
 
 - The Zoom in button of an open `ZoomImage` is out of sight until someone tabs to it. A press on the picture does the same, and the cursor says so.
 
