@@ -4,3 +4,4 @@ import dunes from '../assets/dunes.png';
 ---
 <ZoomImage src={dunes} alt="Dunes at dusk" caption="Dunes, drawn from numbers" />
 <ZoomImage src={dunes} alt="Dunes at dusk, the top half" mark={false} full={dunes.src} fullWidth={dunes.width} fullHeight={dunes.height / 2} crop={[0, 0, 1, 0.5]} style="max-width:240px;margin-top:24px" />
+<ZoomImage src={dunes} alt="Dunes, closer on a phone" narrow={{ src: dunes.src, width: dunes.width, height: dunes.height, full: dunes.src, fullWidth: dunes.height / 2, fullHeight: dunes.height, crop: [0, 0, 0.5, 1], swipe: true }} style="max-width:240px;margin-top:24px" />

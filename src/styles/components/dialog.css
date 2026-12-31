@@ -21,7 +21,9 @@
   .ds-dialog::backdrop { background: var(--ds-color-scrim); }
 
   .ds-zoom { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--ds-radius-lg); background: none; color: inherit; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
-  .ds-zoom > img { display: block; width: 100%; height: auto; border-radius: inherit; box-shadow: var(--ds-shadow-media); }
+  .ds-zoom picture, .ds-zoom-stage picture { display: contents; }
+  .ds-zoom picture { border-radius: inherit; }
+  .ds-zoom img { display: block; width: 100%; height: auto; border-radius: inherit; box-shadow: var(--ds-shadow-media); }
   /* Says the picture opens. A finger always sees it; a mouse sees it on the picture it's over. */
   .ds-zoom-mark { position: absolute; inset-inline-end: var(--ds-space-12); inset-block-end: var(--ds-space-12); display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--ds-radius-inner); background: var(--ds-color-glass); color: var(--ds-color-text); font-size: .875rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity var(--ds-duration-hover) var(--ds-ease-snap); }
   @media (hover: hover) { .ds-zoom:not(:hover, :focus-visible) > .ds-zoom-mark { opacity: 0; } }
@@ -30,10 +32,23 @@
   .ds-zoom-view[open] { display: flex; flex-direction: column; }
   .ds-zoom-view::backdrop { background: var(--ds-color-background); }
   .ds-zoom-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-16); min-height: 52px; font: var(--ds-text-control); color: var(--ds-color-text-muted); }
+  .ds-zoom-bar > span { flex: 1; }
   .ds-zoom-bar .ds-icon-button { --ds-focus-offset: -3px; margin-inline-end: -10px; }
+  .ds-zoom-closer[hidden] { display: none; }
+  .ds-zoom-closer[aria-pressed="true"] path { d: path("M5.5 12h13"); }
   /* As large as the window, whatever the file's own size. */
   .ds-zoom-stage { --ds-focus-offset: -2px; flex: 1; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; container-type: size; }
-  .ds-zoom-stage > img { flex: none; width: min(100cqw, 100cqh * var(--ratio)); height: auto; max-width: none; aspect-ratio: var(--ratio); margin: auto; background: var(--stand-in) var(--stand-in-place, center / contain) no-repeat; }
+  .ds-zoom-stage img { flex: none; width: min(100cqw, 100cqh * var(--ratio)); height: auto; max-width: none; aspect-ratio: var(--ratio); margin: auto; background: var(--stand-in) var(--stand-in-place, center / contain) no-repeat; }
   /* On a phone held upright, a wide picture fills the height and is swiped across: fitted to the width, it's too small. */
-  @media (max-width: 600px) and (orientation: portrait) { .ds-zoom-wide > img { width: calc(100cqh * var(--ratio)); } }
+  @media (max-width: 600px) and (orientation: portrait) { .ds-zoom-wide img { width: calc(100cqh * var(--ratio)); } }
+  /* The phone's own picture, where there is one (NARROW in ZoomImage.astro). */
+  @media (max-width: 767px) {
+    .ds-zoom-has-narrow img { --ratio: var(--narrow-ratio); --stand-in: var(--narrow-stand-in); --stand-in-place: var(--narrow-stand-in-place); width: min(100cqw, 100cqh * var(--narrow-ratio)); }
+    .ds-zoom-narrow-swipe img { width: max(100cqw, 100cqh * var(--narrow-ratio)); }
+  }
+  /* On a phone held sideways, a picture is as wide as it can be read at, and scrolled down. */
+  @media (max-height: 500px) and (orientation: landscape) { .ds-zoom-stage img { width: min(100cqw, 420px); } .ds-zoom-wide img { width: 100cqw; } }
+  /* Brought closer, to the size it was made at. The script sets --closer. */
+  .ds-zoom-stage[data-closer] img { width: var(--closer); cursor: zoom-out; }
+  .ds-zoom-stage[data-can-closer]:not([data-closer]) img { cursor: zoom-in; }
 }

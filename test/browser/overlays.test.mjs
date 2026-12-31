@@ -95,6 +95,48 @@ describe('overlays', { concurrency: atOnce(4) }, () => {
     await page.click('#menu button[popovertarget]'); await page.waitForFunction(() => document.activeElement.matches('.ds-menu-item'));
     assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'solid');
   });
+  inEach('ZoomImage opens its narrow picture on a phone, tall enough to swipe', '/parts/zoomimage/', { viewport: { width: 390, height: 844 } }, async (page) => {
+    const button = page.getByRole('button', { name: 'View full screen: Dunes, closer on a phone' });
+    await button.click();
+    const img = page.locator('.ds-zoom-view[open] .ds-zoom-stage img');
+    await img.evaluate((i) => i.decode());
+    const { ratio, wide, tall } = await img.evaluate((i) => { const r = i.getBoundingClientRect(), s = i.closest('.ds-zoom-stage'); return { ratio: r.width / r.height, wide: r.width > s.clientWidth, tall: Math.abs(r.height - s.clientHeight) < 2 }; });
+    assert.ok(Math.abs(ratio - 0.5) < 0.01, `drawn in the narrow picture's shape, not ${ratio}`);
+    assert.ok(wide || tall, 'as tall as the screen');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await button.click();
+    await settles(async () => assert.ok(Math.abs(await img.evaluate((i) => i.getBoundingClientRect().width / i.getBoundingClientRect().height) - 1.6) < 0.01, 'the wide picture, in a wide window'));
+  });
+
+  inEach('ZoomImage can be brought closer when it is shown small, and starts over when it closes', '/parts/zoomimage/', { viewport: { width: 844, height: 340 } }, async (page) => {
+    // Its file is 1200 wide. On a tall, narrow window it's fitted to the width.
+    await page.setViewportSize({ width: 400, height: 1000 });
+    await page.addStyleTag({ content: '.ds-zoom-stage:not([data-closer]) img { width: 300px !important; }' });
+    await page.getByRole('button', { name: 'View full screen: Dunes at dusk', exact: true }).click();
+    const closer = page.getByRole('button', { name: 'Zoom in' }), img = page.locator('.ds-zoom-view[open] .ds-zoom-stage img'), width = () => img.evaluate((i) => Math.round(i.getBoundingClientRect().width));
+    await closer.waitFor();
+    assert.equal(await closer.getAttribute('aria-pressed'), 'false');
+    await closer.click();
+    assert.equal(await closer.getAttribute('aria-pressed'), 'true');
+    const near = await width();
+    assert.ok(near > 500, `${near}px, the size it was made at`);
+    await img.click({ position: { x: 200, y: 200 } });
+    assert.equal(await width(), 300);
+    await img.click({ position: { x: 250, y: 100 } });
+    assert.equal(await width(), near);
+    await page.keyboard.press('Escape');
+    await settles(async () => assert.equal(await closer.count(), 0));
+    await page.getByRole('button', { name: 'View full screen: Dunes at dusk', exact: true }).click();
+    assert.equal(await width(), 300);
+  });
+
+  inEach('ZoomImage has nothing to bring closer when it is already large', '/parts/zoomimage/', async (page) => {
+    await page.getByRole('button', { name: 'View full screen: Dunes at dusk', exact: true }).click();
+    await page.locator('.ds-zoom-view[open] img').evaluate((i) => i.decode());
+    assert.equal(await page.getByRole('button', { name: 'Zoom in' }).count(), 0);
+  });
+
   inEach('Dialog comes from the side its button is on', '/parts/dialog/', async (page) => {
     const from = () => page.$eval('#delete', (d) => parseInt(d.style.getPropertyValue('--from'), 10));
     const button = page.locator('button:has-text("Delete") >> nth=0');
@@ -175,6 +217,7 @@ describe('overlays', { concurrency: atOnce(4) }, () => {
     await page.locator('#sheet').waitFor({ state: 'hidden' });
   });
   inEach('ZoomImage opens, fetching the large file only then', '/parts/zoomimage/', async (page) => {
+    assert.deepEqual(await page.locator('.ds-zoom').first().evaluate((b) => [b, b.querySelector('img')].map((e) => getComputedStyle(e).borderRadius === '0px')), [false, false], 'the picture has its button’s corners');
     const large = await page.getAttribute('.ds-zoom-stage img >> nth=0', 'src'), asked = () => page.evaluate((u) => performance.getEntriesByType('resource').some((r) => r.name.endsWith(u)), large);
     assert.equal(await asked(), false);
     await page.locator('.ds-zoom').first().click();
