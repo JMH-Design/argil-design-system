@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0, a minor version can change how a component is used.
 
-## Unreleased
+## 0.3.0
 
 - `ZoomImage` takes a `narrow` picture, for phones: a phone's version of a screen, or a closer crop.
 - An open `ZoomImage` shown much smaller than its file can be brought closer, by pressing it or the new button beside the X. Its words are `labels.closer`.

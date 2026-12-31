@@ -1,6 +1,6 @@
 # Argil Design System
 
-> Argil, a dark, accessible design system for reading and writing, built for Astro. 46 components, set through CSS variables, with scripts only where the browser needs help.
+> Argil, a dark, accessible design system for Astro, made for people and coding agents. 46 components, set through CSS variables, with scripts only where the browser needs help.
 
 Install it with `npm install argil-design-system`. The same files are in the package, so an agent working in a project can read them from `node_modules/argil-design-system/`.
 

@@ -9,7 +9,7 @@ Argil is potter's clay: plain blocks that take the shape you give them. It's a d
 - **Yours to change.** Every color, size and space is a CSS variable, and your styles win without `!important`.
 - **It stays out of the way.** The stylesheet touches nothing but its own classes. There are no dependencies besides Astro.
 
-It's at version 0.1, so details can still change. The [changelog](CHANGELOG.md) says when they do.
+It hasn't reached version 1.0, so details can still change. The [changelog](CHANGELOG.md) says when they do.
 
 ## Install
 

@@ -1,7 +1,7 @@
 {
   "name": "argil-design-system",
-  "version": "0.2.0",
-  "description": "Argil, a dark, accessible design system for reading and writing, built for Astro.",
+  "version": "0.3.0",
+  "description": "Argil, a dark, accessible design system for Astro, made for people and coding agents.",
   "keywords": [
     "argil",
     "astro",
