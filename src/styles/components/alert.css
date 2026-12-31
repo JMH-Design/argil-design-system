@@ -12,6 +12,7 @@
   .ds-alert-title { margin: 0; font: var(--ds-text-control-strong); letter-spacing: 0; color: var(--ds-color-text); }
   .ds-alert-body { margin-top: var(--ds-space-4); }
   .ds-alert-body > :where(p) { margin: 0; }
-  .ds-alert-body > :where(p + p) { margin-top: var(--ds-space-8); }
+  /* A list has room above it whether it follows a paragraph or plain words. The extra class is to win over a component's own margin. */
+  .ds-alert .ds-alert-body > :is(p + p, ul, ol, dl) { margin-block: var(--ds-space-8) 0; }
   @media (forced-colors: active) { .ds-alert { border-color: CanvasText; } }
 }
